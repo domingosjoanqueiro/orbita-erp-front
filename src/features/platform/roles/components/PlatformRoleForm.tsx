@@ -316,9 +316,6 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
                           <span className={styles.permissionName}>
                             {permission.name}
                           </span>
-                          <span className={styles.permissionCode}>
-                            {permission.code}
-                          </span>
                         </label>
                       );
                     })}

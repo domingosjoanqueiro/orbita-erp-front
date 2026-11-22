@@ -5,6 +5,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Edit, LogOut, Plus, RotateCcw, UserPlus, Users } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
+import { FullNameInput } from '@/shared/components/ui/FullNameInput/FullNameInput';
 import { Modal } from '@/shared/components/ui/Modal/Modal';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import { useToast } from '@/shared/contexts/ToastContext';
@@ -380,9 +381,11 @@ const EmployeeDialog: React.FC<{ initial: Partial<Employee>; onClose: () => void
                         <div className={schedules.formGrid}>
                             {step === 0 && (
                                 <>
-                                    {field('firstName', 'Nome *')}
-                                    {field('lastName', 'Apelido *')}
-                                    {field('middleName', 'Segundo nome')}
+                                    <FullNameInput
+                                        value={{ firstName: values.firstName ?? '', middleName: values.middleName ?? '', lastName: values.lastName ?? '' }}
+                                        onChange={(parts) => setValues(prev => ({ ...prev, ...parts }))}
+                                        error={errors.firstName ?? errors.lastName}
+                                    />
                                     <label className={schedules.field} style={{ maxWidth: 'none' }}>
                                         <span className={schedules.fieldLabel}>Género *</span>
                                         <select className={schedules.nativeSelect} value={values.gender ?? 'FEMALE'} onChange={event => set('gender', event.target.value)}>

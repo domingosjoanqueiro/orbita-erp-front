@@ -27,6 +27,7 @@ import {
     Heart,
     GraduationCap,
 } from 'lucide-react';
+import { FullNameInput } from '@/shared/components/ui/FullNameInput/FullNameInput';
 import { Input } from '@/shared/components/ui/Input/Input';
 import { Select } from '@/shared/components/ui/Select/Select';
 import { Textarea } from '@/shared/components/ui/Textarea/Textarea';
@@ -613,44 +614,16 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                         </div>
 
                         <div className={styles.fields}>
-                            <div className={styles.field}>
-                                <Input
-                                    label="Nome *"
-                                    placeholder="Ex: João"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedValues.firstName || ''}
-                                    onChange={(e) => setValue('firstName', e.target.value)}
-                                    error={errors.firstName?.message}
-                                    fullWidth
+                            <FullNameInput
+                                value={{ firstName: watchedValues.firstName, middleName: watchedValues.middleName ?? '', lastName: watchedValues.lastName }}
+                                onChange={(parts) => {
+                                    setValue('firstName', parts.firstName);
+                                    setValue('middleName', parts.middleName);
+                                    setValue('lastName', parts.lastName);
+                                }}
+                                error={errors.firstName?.message ?? errors.lastName?.message}
                                     disabled={readOnly}
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Input
-                                    label="Apelido *"
-                                    placeholder="Ex: Silva"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedValues.lastName || ''}
-                                    onChange={(e) => setValue('lastName', e.target.value)}
-                                    error={errors.lastName?.message}
-                                    fullWidth
-                                    disabled={readOnly}
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Input
-                                    label="Segundo nome"
-                                    placeholder="Ex: Carlos"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedValues.middleName || ''}
-                                    onChange={(e) => setValue('middleName', e.target.value)}
-                                    error={errors.middleName?.message}
-                                    fullWidth
-                                    disabled={readOnly}
-                                />
-                            </div>
+                            />
 
                             <div className={styles.field}>
                                 <Input

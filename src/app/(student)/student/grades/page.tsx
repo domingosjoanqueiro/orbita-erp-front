@@ -2,8 +2,8 @@
 
 import React, { Suspense, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { ChevronDown, Clock, GraduationCap, Info } from 'lucide-react';
-import { useStudentGrades } from '@/features/student-portal/hooks/useStudentPortal';
+import { ChevronDown, Clock, FileCheck2, GraduationCap, Info } from 'lucide-react';
+import { useStudentExams, useStudentGrades } from '@/features/student-portal/hooks/useStudentPortal';
 import {
   Badge,
   EmptyState,
@@ -211,8 +211,53 @@ function GradesContent() {
         )}
       </section>
 
+      <ExamSection />
+
       <p className={local.legend}>Escala de 0 a 20 · positiva a partir de 10 valores.</p>
     </>
+  );
+}
+
+// Exame e classificação final (só aparece em classes com exame)
+function ExamSection() {
+  const { data } = useStudentExams();
+  if (!data?.hasExam) return null;
+  const rows = data.subjects.filter(s => s.annualAverage !== null || s.examScore !== null);
+
+  return (
+    <section className={styles.section} aria-label="Exame e classificação final">
+      <div className={`${styles.card} ${local.examCard}`}>
+        <div className={local.examHead}>
+          <span className={local.examIcon}><FileCheck2 size={18} /></span>
+          <div>
+            <strong>Exame e classificação final</strong>
+            <small>
+              {data.gradeName} · média do ano × {100 - data.examWeight}% + exame × {data.examWeight}%
+            </small>
+          </div>
+        </div>
+        {rows.length === 0 ? (
+          <p className={local.examEmpty}>Ainda não há notas publicadas nem exames lançados.</p>
+        ) : (
+          <ul className={local.examList}>
+            {rows.map(s => (
+              <li key={s.subjectUuid} className={local.examRow}>
+                <span className={local.examSubject}>
+                  {s.subjectName}
+                  {s.isProvisional && <em>provisória</em>}
+                </span>
+                <span className={local.examCell}><small>Média do ano</small>{formatScore(s.annualAverage)}</span>
+                <span className={local.examCell}><small>Exame</small>{formatScore(s.examScore)}</span>
+                <span className={`${local.examFinal} ${s.isApproved === null ? '' : s.isApproved ? local.examOk : local.examBad}`}>
+                  <small>Final</small>{formatScore(s.finalScore)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className={local.examNote}>A classificação é provisória enquanto houver períodos por publicar.</p>
+      </div>
+    </section>
   );
 }
 

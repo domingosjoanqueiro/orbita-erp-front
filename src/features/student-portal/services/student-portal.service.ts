@@ -3,6 +3,7 @@
 import { ApiService } from '@/shared/services/api/api.service';
 import { extractApiData } from '@/shared/utils/api.utils';
 import type {
+    StudentExams,
     AcademicPeriod,
     AttendanceStatus,
     StudentAttendance,
@@ -30,6 +31,10 @@ class StudentPortalService extends ApiService {
         return extractApiData<StudentGrades>(
             await this.get<unknown>(`${this.basePath}/grades`, { params: { period } })
         );
+    }
+
+    async exams(): Promise<StudentExams> {
+        return extractApiData<StudentExams>(await this.get<unknown>(`${this.basePath}/exams`));
     }
 
     async attendance(params: { page?: number; limit?: number; status?: AttendanceStatus } = {}): Promise<StudentAttendance> {

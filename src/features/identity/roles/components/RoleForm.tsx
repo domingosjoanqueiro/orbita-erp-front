@@ -24,6 +24,19 @@ import type { Role } from '../types/role.types';
 import type { Permission } from '@/features/identity/permissions/types/permission.types';
 import styles from './RoleForm.module.css';
 
+// Nomes dos grupos de permissões em português
+const MODULE_LABELS: Record<string, string> = {
+  Academic: 'Académico',
+  'Academic Years': 'Anos letivos',
+  Companies: 'Escola',
+  Finance: 'Financeiro',
+  HR: 'Recursos Humanos',
+  Permissions: 'Permissões',
+  Roles: 'Perfis de acesso',
+  Users: 'Utilizadores',
+  geral: 'Geral',
+};
+
 interface RoleFormProps {
   role?: Role | null;
   permissions?: Permission[];
@@ -235,10 +248,10 @@ export const RoleForm: React.FC<RoleFormProps> = ({
       let response;
       if (isEditing && role) {
         response = await roleService.update(role.uuid, payload);
-        showSuccess('Role atualizada', `Role ${response.name} foi atualizada`);
+        showSuccess('Perfil atualizado', `${response.name} foi atualizado`);
       } else {
         response = await roleService.create(payload);
-        showSuccess('Role criada', `Role ${response.name} foi criada`);
+        showSuccess('Perfil criado', `${response.name} foi criado`);
       }
 
 
@@ -287,14 +300,14 @@ export const RoleForm: React.FC<RoleFormProps> = ({
         <div className={styles.section}>
           <h4 className={styles.sectionTitle}>
             <Shield size={16} />
-            Informações da Role
+            Informações do perfil
           </h4>
 
           <div className={styles.fields}>
             <div className={styles.field}>
               <Input
-                label="Nome da Role"
-                placeholder="Ex: Administrador, Gerente..."
+                label="Nome do perfil"
+                placeholder="Ex.: Tesouraria, Direção pedagógica"
                 value={watchedValues.name || ''}
                 onChange={(e) => setValue('name', e.target.value)}
                 error={errors.name?.message}
@@ -305,7 +318,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
             <div className={styles.field}>
               <Textarea
                 label="Descrição"
-                placeholder="Descreva o propósito desta role"
+                placeholder="Para que serve este perfil"
                 value={watchedValues.description || ''}
                 onChange={(e) => setValue('description', e.target.value)}
                 fullWidth
@@ -386,7 +399,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
                     >
                       <div className={styles.moduleHeaderLeft}>
                         <span className={styles.moduleName}>
-                          {module.charAt(0).toUpperCase() + module.slice(1)}
+                          {MODULE_LABELS[module] ?? module.charAt(0).toUpperCase() + module.slice(1)}
                         </span>
                         <span className={styles.moduleCount}>
                           {perms.length}
@@ -424,12 +437,9 @@ export const RoleForm: React.FC<RoleFormProps> = ({
                                   onChange={() => { }}
                                   className={styles.checkbox}
                                 />
-                                <span className={styles.permissionName}>
+                                <span className={styles.permissionName} title={perm.description ?? undefined}>
                                   {perm.name || perm.code}
                                 </span>
-                                <Badge variant="neutral" size="sm">
-                                  {perm.code}
-                                </Badge>
                               </div>
                             );
                           })}
@@ -458,7 +468,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
           isLoading={isSubmitting || isFormSubmitting}
           icon={<CheckCircle size={18} />}
         >
-          {isEditing ? 'Atualizar' : 'Criar'} Role
+          {isEditing ? 'Guardar alterações' : 'Criar perfil'}
         </Button>
       </div>
     </form>

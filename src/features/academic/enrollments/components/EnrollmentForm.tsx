@@ -27,6 +27,7 @@ import {
     Search,
     Edit,
 } from 'lucide-react';
+import { FullNameInput } from '@/shared/components/ui/FullNameInput/FullNameInput';
 import { Input } from '@/shared/components/ui/Input/Input';
 import { Select } from '@/shared/components/ui/Select/Select';
 import { Textarea } from '@/shared/components/ui/Textarea/Textarea';
@@ -1044,41 +1045,15 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                             <>
                                 <h4 className={styles.sectionHeading}>Dados obrigatórios</h4>
                                 <div className={styles.fields}>
-                                    <div className={styles.field}>
-                                        <Input
-                                            label="Nome *"
-                                            placeholder="Ex: João"
-                                            leftIcon={<User size={16} />}
-                                            value={watchedStudent.firstName || ''}
-                                            onChange={(e) => setStudentValue('firstName', e.target.value)}
-                                            error={studentErrors.firstName?.message}
-                                            fullWidth
-                                        />
-                                    </div>
-        
-                                    <div className={styles.field}>
-                                        <Input
-                                            label="Apelido *"
-                                            placeholder="Ex: Silva"
-                                            leftIcon={<User size={16} />}
-                                            value={watchedStudent.lastName || ''}
-                                            onChange={(e) => setStudentValue('lastName', e.target.value)}
-                                            error={studentErrors.lastName?.message}
-                                            fullWidth
-                                        />
-                                    </div>
-        
-                                    <div className={styles.field}>
-                                        <Input
-                                            label="Segundo nome"
-                                            placeholder="Ex: Carlos"
-                                            leftIcon={<User size={16} />}
-                                            value={watchedStudent.middleName || ''}
-                                            onChange={(e) => setStudentValue('middleName', e.target.value)}
-                                            error={studentErrors.middleName?.message}
-                                            fullWidth
-                                        />
-                                    </div>
+                                    <FullNameInput
+                                        value={{ firstName: watchedStudent.firstName, middleName: watchedStudent.middleName ?? '', lastName: watchedStudent.lastName }}
+                                        onChange={(parts) => {
+                                            setStudentValue('firstName', parts.firstName);
+                                            setStudentValue('middleName', parts.middleName);
+                                            setStudentValue('lastName', parts.lastName);
+                                        }}
+                                        error={studentErrors.firstName?.message ?? studentErrors.lastName?.message}
+                                    />
         
                                     <div className={styles.field}>
                                         <Input

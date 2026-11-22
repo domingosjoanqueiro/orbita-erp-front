@@ -1,0 +1,22 @@
+.wrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preview,
+.hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.preview strong {
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.hint {
+  color: #D97706;
+}

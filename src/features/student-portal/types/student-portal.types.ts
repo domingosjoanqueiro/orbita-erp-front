@@ -117,3 +117,23 @@ export interface StudentAttendance {
     }[];
     meta: { page: number; limit: number; total: number; totalPages: number };
 }
+
+// Exame e classificação final (classes com exame)
+export interface StudentExamSubject {
+    subjectUuid: string;
+    subjectName: string;
+    periodScores: Record<string, number | null>;
+    annualAverage: number | null;
+    examScore: number | null;
+    finalScore: number | null;
+    isApproved: boolean | null;
+    isProvisional: boolean;
+}
+
+export interface StudentExams {
+    hasExam: boolean;
+    gradeName?: string;
+    examWeight: number;
+    periods: { academicPeriod: string; displayName: string }[];
+    subjects: StudentExamSubject[];
+}

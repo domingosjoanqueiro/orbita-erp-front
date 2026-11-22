@@ -161,3 +161,111 @@
     font-size: 1.25rem;
   }
 }
+
+/* Exame e classificação final */
+.examCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.examHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.examHead strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.examHead small {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.examIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #EA580C;
+  background: color-mix(in srgb, #EA580C 12%, transparent);
+}
+
+.examList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.examRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 60px 64px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.examSubject {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.examSubject em {
+  display: block;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #D97706;
+}
+
+.examCell,
+.examFinal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.examCell small,
+.examFinal small {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.examFinal {
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.examOk {
+  color: #059669;
+  background: color-mix(in srgb, #059669 12%, transparent);
+}
+
+.examBad {
+  color: #DC2626;
+  background: color-mix(in srgb, #DC2626 10%, transparent);
+}
+
+.examEmpty,
+.examNote {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}

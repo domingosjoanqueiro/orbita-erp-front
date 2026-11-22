@@ -54,6 +54,14 @@ export function useStudentGrades(period?: AcademicPeriod) {
     });
 }
 
+// Exame e classificação final (só em classes com exame)
+export function useStudentExams() {
+    return useQuery({
+        queryKey: [...studentPortalKeys.all, 'exams'] as const,
+        queryFn: () => studentPortalService.exams(),
+    });
+}
+
 // Lista de presenças com "carregar mais" (o resumo vem em cada página)
 export function useStudentAttendanceFeed(status?: AttendanceStatus, limit = 20) {
     return useInfiniteQuery({
