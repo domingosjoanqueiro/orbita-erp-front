@@ -43,7 +43,7 @@ class SchoolLevelService extends ApiService {
   }
 
   async update(uuid: string, data: UpdateSchoolLevelRequest): Promise<SchoolLevel> {
-    const response = await this.put<any>(`${this.basePath}/${uuid}`, data);
+    const response = await this.patch<any>(`${this.basePath}/${uuid}`, data);
     return extractApiData<SchoolLevel>(response);
   }
 

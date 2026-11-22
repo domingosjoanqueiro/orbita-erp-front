@@ -37,6 +37,7 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { platformUsersService } from '@/features/platform/services/platform-users.service';
 import { PlatformUserForm } from '@/features/platform/components/PlatformUserForm';
 import type { PlatformUser, PlatformUserFilters } from '@/features/platform/types/platform-user.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -87,7 +88,7 @@ export default function PlatformUsersPage() {
   const [selectedUser, setSelectedUser] = useState<PlatformUser | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [viewMode, setViewMode] = useState<ViewMode>('table');
   
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
@@ -105,7 +106,6 @@ export default function PlatformUsersPage() {
       search: searchTerm || undefined,
     });
     
-    console.log('📊 Resposta da API:', response);
     
     let usersArray: PlatformUser[] = [];
     let totalItems = 0;
@@ -158,8 +158,8 @@ export default function PlatformUsersPage() {
     setUsers(normalizedUsers);
     setTotal(totalItems || normalizedUsers.length);
   } catch (error: any) {
-    console.error('Erro ao carregar usuários:', error);
-    showError('Erro', error.response?.data?.message || 'Não foi possível carregar os usuários');
+    console.error('Erro ao carregar utilizadores:', error);
+    showError('Erro', error.response?.data?.message || 'Não foi possível carregar os utilizadores');
     setUsers([]);
     setTotal(0);
   } finally {
@@ -180,6 +180,15 @@ export default function PlatformUsersPage() {
     setSelectedUser(null);
     setIsModalOpen(true);
   };
+
+  // Atalho do painel (ex.: /companies?new=1) abre logo o formulário
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('new') === '1') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- abre o formulário pedido no link
+      handleCreate();
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
 
   const handleEdit = (user: PlatformUser) => {
     setSelectedUser(user);
@@ -222,11 +231,11 @@ export default function PlatformUsersPage() {
 
       if (type === 'delete') {
         await platformUsersService.remove(userUuid!);
-        showSuccess('Usuário excluído', `${userName} foi removido com sucesso`);
+        showSuccess('Utilizador eliminado', `${userName} foi removido com sucesso`);
       } else if (type === 'toggle') {
         await platformUsersService.toggleStatus(userUuid!, !isActive);
         const newStatus = isActive ? 'desativado' : 'ativado';
-        showSuccess(`Usuário ${newStatus}`, `${userName} foi ${newStatus} com sucesso`);
+        showSuccess(`Utilizador ${newStatus}`, `${userName} foi ${newStatus} com sucesso`);
       } else if (type === 'reset') {
         const result = await platformUsersService.resetPassword(userUuid!);
         showSuccess('Senha redefinida', `Nova senha: ${result.temporaryPassword}`);
@@ -257,14 +266,14 @@ export default function PlatformUsersPage() {
       <div className={styles.emptyIconWrapper}>
         <Users size={48} className={styles.emptyIcon} />
       </div>
-      <h3 className={styles.emptyTitle}>Nenhum usuário encontrado</h3>
+      <h3 className={styles.emptyTitle}>Nenhum utilizador encontrado</h3>
       <p className={styles.emptySubtext}>
         {searchTerm || filters.isActive !== undefined
           ? 'Tente ajustar seus filtros para encontrar o que procura'
-          : 'Comece criando seu primeiro usuário da plataforma'}
+          : 'Comece criando seu primeiro utilizador da plataforma'}
       </p>
       <Button icon={<Plus size={18} />} onClick={handleCreate}>
-        Criar usuário
+        Criar utilizador
       </Button>
     </div>
   );
@@ -319,7 +328,7 @@ export default function PlatformUsersPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(user)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -373,7 +382,7 @@ export default function PlatformUsersPage() {
         <table className={styles.table}>
           <thead>
             <tr>
-              <th className={styles.th}>Usuário</th>
+              <th className={styles.th}>Utilizador</th>
               <th className={styles.th}>Email</th>
               <th className={styles.th}>Roles</th>
               <th className={styles.th}>Status</th>
@@ -437,7 +446,7 @@ export default function PlatformUsersPage() {
                     <button
                       className={styles.actionButton}
                       onClick={() => handleDelete(user)}
-                      title="Excluir"
+                      title="Eliminar"
                     >
                       <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -456,8 +465,8 @@ export default function PlatformUsersPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Usuários da Plataforma</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <h1 className={styles.title}>Utilizadores da Plataforma</h1>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -481,13 +490,13 @@ export default function PlatformUsersPage() {
             <Users size={20} />
           </div>
           <div>
-            <h1 className={styles.title}>Usuários da Plataforma</h1>
+            <h1 className={styles.title}>Utilizadores da Plataforma</h1>
             <p className={styles.subtitle}>
-              Gerencie os administradores da plataforma
+              Gestão dos administradores da plataforma
             </p>
           </div>
           <span className={styles.totalCount}>
-            {total} usuários
+            {total} utilizadores
           </span>
         </div>
         <div className={styles.headerActions}>
@@ -496,7 +505,7 @@ export default function PlatformUsersPage() {
             onClick={handleCreate}
             className={styles.createButton}
           >
-            Novo Usuário
+            Novo Utilizador
           </Button>
         </div>
       </div>
@@ -508,7 +517,7 @@ export default function PlatformUsersPage() {
             <Search size={16} className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Pesquisar usuários..."
+              placeholder="Pesquisar utilizadores..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -543,7 +552,7 @@ export default function PlatformUsersPage() {
         <div className={styles.toolbarRight}>
           <span className={styles.lastUpdate}>
             <Clock size={12} />
-            {total} usuários encontrados
+            {total} utilizadores encontrados
           </span>
         </div>
       </div>
@@ -605,6 +614,21 @@ export default function PlatformUsersPage() {
       {/* Content */}
       {viewMode === 'cards' ? renderCardsView() : renderTableView()}
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="utilizadores"
+          />
+        </div>
+      )}
+
       {/* Confirm Dialog */}
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
@@ -612,21 +636,21 @@ export default function PlatformUsersPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Usuário'
+            ? 'Eliminar Utilizador'
             : confirmDialog.type === 'toggle'
             ? confirmDialog.isActive
-              ? 'Desativar Usuário'
-              : 'Ativar Usuário'
+              ? 'Desativar Utilizador'
+              : 'Ativar Utilizador'
             : 'Resetar Senha'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir o usuário "${confirmDialog.userName}"? Esta ação não pode ser desfeita.`
+            ? `Tem certeza que deseja eliminar o utilizador "${confirmDialog.userName}"? Esta ação não pode ser desfeita.`
             : confirmDialog.type === 'toggle'
             ? confirmDialog.isActive
-              ? `Tem certeza que deseja desativar o usuário "${confirmDialog.userName}"?`
-              : `Tem certeza que deseja ativar o usuário "${confirmDialog.userName}"?`
-            : `Tem certeza que deseja resetar a senha do usuário "${confirmDialog.userName}"? Uma nova senha temporária será gerada.`
+              ? `Tem certeza que deseja desativar o utilizador "${confirmDialog.userName}"?`
+              : `Tem certeza que deseja ativar o utilizador "${confirmDialog.userName}"?`
+            : `Tem certeza que deseja resetar a senha do utilizador "${confirmDialog.userName}"? Uma nova senha temporária será gerada.`
         }
         type={
           confirmDialog.type === 'delete' 
@@ -637,7 +661,7 @@ export default function PlatformUsersPage() {
         }
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.type === 'toggle'
             ? confirmDialog.isActive
               ? 'Desativar'
@@ -651,7 +675,7 @@ export default function PlatformUsersPage() {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={selectedUser ? 'Editar Usuário' : 'Novo Usuário'}
+        title={selectedUser ? 'Editar Utilizador' : 'Novo Utilizador'}
         size="lg"
       >
         <PlatformUserForm
@@ -660,10 +684,10 @@ export default function PlatformUsersPage() {
             setIsModalOpen(false);
             setSelectedUser(null);
             showSuccess(
-              selectedUser ? 'Usuário atualizado' : 'Usuário criado',
+              selectedUser ? 'Utilizador atualizado' : 'Utilizador criado',
               selectedUser 
                 ? `${selectedUser.firstName} ${selectedUser.lastName} foi atualizado com sucesso`
-                : 'Novo usuário criado com sucesso'
+                : 'Novo utilizador criado com sucesso'
             );
             loadUsers();
           }}

@@ -139,14 +139,14 @@ export default function StudentsPage() {
             setStudents(list);
             setTotal(response.total);
             setTotalPages(Math.max(1, response.totalPages));
-            // página vazia depois de excluir o último da página: recua uma
+            // página vazia depois de eliminar o último da página: recua uma
             if (list.length === 0 && (filters.page ?? 1) > 1) {
                 setFilters(prev => ({ ...prev, page: Math.max(1, (prev.page ?? 1) - 1) }));
             }
             return list;
         } catch (error) {
             if (current !== requestId.current) return [];
-            showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar os estudantes'));
+            showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar os alunos'));
             setStudents([]);
             setTotal(0);
             return [];
@@ -228,7 +228,7 @@ export default function StudentsPage() {
             startLoading();
             if (type === 'delete') {
                 await studentService.remove(student.uuid);
-                showSuccess('Estudante excluído', `${student.fullName} foi removido.`);
+                showSuccess('Aluno eliminado', `${student.fullName} foi removido.`);
                 if (detailsStudent?.uuid === student.uuid) setDetailsStudent(null);
                 setConfirmDialog({ isOpen: false, type: 'delete' });
                 await loadStudents();
@@ -236,7 +236,7 @@ export default function StudentsPage() {
                 await studentService.toggleStatus(student.uuid, !student.isActive);
                 const newStatus = student.isActive ? 'desativado' : 'ativado';
                 showSuccess(
-                    `Estudante ${newStatus}`,
+                    `Aluno ${newStatus}`,
                     student.user
                         ? `${student.fullName} foi ${newStatus}; o acesso ao portal acompanha o estado.`
                         : `${student.fullName} foi ${newStatus}.`
@@ -257,7 +257,7 @@ export default function StudentsPage() {
     const columns = [
         {
             key: 'name',
-            header: 'Estudante',
+            header: 'Aluno',
             render: (item: StudentWithUser) => (
                 <div className={styles.studentCell}>
                     <div className={styles.studentIcon}>
@@ -348,7 +348,7 @@ export default function StudentsPage() {
                     {canDelete && (<button
                         className={styles.actionButton}
                         onClick={() => handleDelete(item)}
-                        title="Excluir"
+                        title="Eliminar"
                     >
                         <Trash2 size={16} className={styles.actionDanger} />
                     </button>)}
@@ -364,15 +364,15 @@ export default function StudentsPage() {
             <div className={styles.emptyIconWrapper}>
                 <Users size={48} className={styles.emptyIcon} />
             </div>
-            <h3 className={styles.emptyTitle}>Nenhum estudante</h3>
+            <h3 className={styles.emptyTitle}>Nenhum aluno</h3>
             <p className={styles.emptySubtext}>
                 {hasActiveFilters
                     ? 'Tente ajustar os filtros para encontrar o que procura'
-                    : 'Comece por registar um estudante'}
+                    : 'Comece por registar um aluno'}
             </p>
             {canCreate && !hasActiveFilters && (
                 <Button icon={<Plus size={18} />} onClick={handleCreate}>
-                    Novo Estudante
+                    Novo Aluno
                 </Button>
             )}
         </div>
@@ -429,7 +429,7 @@ export default function StudentsPage() {
                                 {canDelete && (<button
                                     className={styles.iconButton}
                                     onClick={() => handleDelete(student)}
-                                    title="Excluir"
+                                    title="Eliminar"
                                 >
                                     <Trash2 size={16} className={styles.actionDanger} />
                                 </button>)}
@@ -510,7 +510,7 @@ export default function StudentsPage() {
                 <Table
                     columns={columns}
                     data={items}
-                    emptyMessage="Nenhum estudante encontrado"
+                    emptyMessage="Nenhum aluno encontrado"
                 />
             </div>
         );
@@ -521,7 +521,7 @@ export default function StudentsPage() {
             <div className={styles.page}>
                 <div className={styles.header}>
                     <div>
-                        <h1 className={styles.title}>Estudantes</h1>
+                        <h1 className={styles.title}>Alunos</h1>
                         <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
@@ -546,17 +546,17 @@ export default function StudentsPage() {
                         <Users size={24} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Estudantes</h1>
+                        <h1 className={styles.title}>Alunos</h1>
                         <p className={styles.subtitle}>
-                            Gerencie os estudantes da instituição
+                            Gestão dos alunos da instituição
                         </p>
                     </div>
-                    <span className={styles.totalCount}>{total} estudantes</span>
+                    <span className={styles.totalCount}>{total} alunos</span>
                 </div>
                 {canCreate && (
                     <div className={styles.headerActions}>
                         <Button icon={<Plus size={18} />} onClick={handleCreate} className={styles.createButton}>
-                            Novo Estudante
+                            Novo Aluno
                         </Button>
                     </div>
                 )}
@@ -569,10 +569,10 @@ export default function StudentsPage() {
                         <Search size={16} className={styles.searchIcon} />
                         <input
                             type="text"
-                            placeholder="Pesquisar por nome ou nº de estudante..."
+                            placeholder="Pesquisar por nome ou nº de aluno..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            aria-label="Pesquisar estudantes"
+                            aria-label="Pesquisar alunos"
                             className={styles.searchInput}
                         />
                     </div>
@@ -604,7 +604,7 @@ export default function StudentsPage() {
                 <div className={styles.toolbarRight}>
                     <span className={styles.lastUpdate}>
                         <Clock size={12} />
-                        {total} estudantes encontrados
+                        {total} alunos encontrados
                     </span>
                 </div>
             </div>
@@ -686,7 +686,7 @@ export default function StudentsPage() {
                         limit={filters.limit || 10}
                         onPageChange={(page) => setFilters(prev => ({ ...prev, page }))}
                         onLimitChange={(limit) => updateFilters({ limit })}
-                        itemLabel="estudantes"
+                        itemLabel="alunos"
                         disabled={isLoading}
                     />
                 )}
@@ -699,22 +699,22 @@ export default function StudentsPage() {
                 onConfirm={handleConfirmAction}
                 title={
                     confirmDialog.type === 'delete'
-                        ? 'Excluir Estudante'
+                        ? 'Eliminar Aluno'
                         : confirmDialog.student?.isActive
-                            ? 'Desativar Estudante'
-                            : 'Ativar Estudante'
+                            ? 'Desativar Aluno'
+                            : 'Ativar Aluno'
                 }
                 message={
                     confirmDialog.type === 'delete'
-                        ? `Tem a certeza que deseja excluir o estudante "${confirmDialog.student?.fullName}"? O acesso ao portal também deixa de funcionar.`
+                        ? `Tem a certeza que deseja eliminar o aluno "${confirmDialog.student?.fullName}"? O acesso ao portal também deixa de funcionar.`
                         : confirmDialog.student?.isActive
-                            ? `Tem a certeza que deseja desativar o estudante "${confirmDialog.student?.fullName}"?${confirmDialog.student?.user ? ' O acesso ao portal também fica desativado.' : ''}`
-                            : `Tem a certeza que deseja ativar o estudante "${confirmDialog.student?.fullName}"?${confirmDialog.student?.user ? ' O acesso ao portal volta a ficar ativo.' : ''}`
+                            ? `Tem a certeza que deseja desativar o aluno "${confirmDialog.student?.fullName}"?${confirmDialog.student?.user ? ' O acesso ao portal também fica desativado.' : ''}`
+                            : `Tem a certeza que deseja ativar o aluno "${confirmDialog.student?.fullName}"?${confirmDialog.student?.user ? ' O acesso ao portal volta a ficar ativo.' : ''}`
                 }
                 type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
                 confirmText={
                     confirmDialog.type === 'delete'
-                        ? 'Excluir'
+                        ? 'Eliminar'
                         : confirmDialog.student?.isActive
                             ? 'Desativar'
                             : 'Ativar'
@@ -726,8 +726,8 @@ export default function StudentsPage() {
             <Modal
                 isOpen={isModalOpen}
                 onClose={closeForm}
-                title={editingStudent ? 'Editar Estudante' : 'Novo Estudante'}
-                size="lg"
+                title={editingStudent ? 'Editar Aluno' : 'Novo Aluno'}
+                size="xl"
             >
                 {isModalOpen && (
                     <StudentForm

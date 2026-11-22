@@ -28,7 +28,7 @@
 }
 
 .summaryValue small {
-  font-size: 0.85rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--sp-text-3);
 }
@@ -41,7 +41,7 @@
   border-radius: 16px;
   background: var(--tone-warning-soft);
   color: var(--tone-warning);
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   line-height: 1.4;
 }
 
@@ -121,7 +121,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   min-width: 0;
 }
@@ -131,23 +131,23 @@
   border-radius: 6px;
   background: var(--sp-surface-2);
   color: var(--sp-text-2);
-  font-size: 0.6875rem;
+  font-size: 0.7857rem;
   font-weight: 700;
 }
 
 .assessmentScore {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   white-space: nowrap;
 }
 
 .footnote {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--sp-text-3);
 }
 
 .legend {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--sp-text-3);
 }
 

@@ -79,13 +79,13 @@
 }
 
 .title {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .message {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -148,4 +148,51 @@
     padding: var(--spacing-sm);
     border-radius: var(--radius-md);
   }
+}
+/* ============================================================
+   Orbita: avisos
+   ============================================================ */
+.toast,
+.toastSuccess,
+.toastError,
+.toastWarning,
+.toastInfo {
+  border: 1px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 14px;
+  gap: 12px;
+}
+
+.iconWrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toastSuccess .iconWrapper { background: rgba(16, 185, 129, 0.12); }
+.toastError .iconWrapper { background: rgba(239, 68, 68, 0.1); }
+.toastWarning .iconWrapper { background: rgba(245, 158, 11, 0.12); }
+.toastInfo .iconWrapper { background: var(--primary-soft); }
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.message {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.progressBar {
+  height: 2px;
+  opacity: 0.6;
 }

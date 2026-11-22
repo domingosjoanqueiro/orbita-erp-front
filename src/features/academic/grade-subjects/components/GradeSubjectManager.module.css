@@ -46,7 +46,7 @@
 }
 
 .loadingContainer p {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-tertiary);
   margin: 0;
 }
@@ -91,7 +91,7 @@
 }
 
 .subtitle {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -143,12 +143,11 @@
 
 .statItem:hover {
   border-color: var(--border-color);
-  transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
 
 .statLabel {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -164,7 +163,7 @@
 
 .statHighlight {
   color: var(--primary);
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   padding: 0 8px;
   border-radius: var(--radius-sm);
 }
@@ -196,7 +195,7 @@
 
 .searchWrapper:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
 }
 
 .searchIcon {
@@ -209,7 +208,7 @@
   padding: 0.5rem 0.75rem;
   border: none;
   background: none;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
   outline: none;
 }
@@ -224,7 +223,7 @@
 }
 
 .toolbarActions button {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   padding: 0.375rem 0.875rem;
 }
 
@@ -256,7 +255,7 @@
 }
 
 .workloadInputLabel {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -274,14 +273,14 @@
 
 .workloadFieldInput input {
   padding: 0.375rem 0.5rem;
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   height: 38px;
   text-align: center;
   border-radius: var(--radius-md);
 }
 
 .workloadInputHelp {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-tertiary);
   white-space: nowrap;
   background: var(--bg-primary);
@@ -350,13 +349,12 @@
 .subjectCard:hover {
   border-color: var(--primary-light);
   background: var(--bg-hover);
-  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
 .subjectCard.selected {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.04);
+  background: rgba(79, 70, 229, 0.04);
   box-shadow: 0 0 0 1px var(--primary), var(--shadow-sm);
 }
 
@@ -410,7 +408,7 @@
 }
 
 .subjectName {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -419,7 +417,7 @@
 }
 
 .subjectCode {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   font-family: 'Courier New', monospace;
   font-weight: 500;
@@ -477,7 +475,7 @@
 }
 
 .subjectCard.selected .workloadInputRow {
-  background: rgba(37, 99, 235, 0.04);
+  background: rgba(79, 70, 229, 0.04);
   border-color: var(--primary-light);
 }
 
@@ -493,7 +491,7 @@
 
 .workloadIndividualInput input {
   padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   height: 30px;
   text-align: center;
   border-radius: var(--radius-sm);
@@ -503,11 +501,11 @@
 
 .workloadIndividualInput input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 .workloadInputRowLabel {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-tertiary);
   flex-shrink: 0;
   font-weight: 500;
@@ -541,7 +539,7 @@
 
 .emptyState p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-secondary);
   max-width: 300px;
 }
@@ -561,7 +559,7 @@
 }
 
 .footerInfo {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -699,7 +697,7 @@
   }
 
   .subjectName {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 
   .workloadInputRow {
@@ -715,7 +713,7 @@
 
   .workloadIndividualInput input {
     height: 28px;
-    font-size: 0.688rem;
+    font-size: 0.7857rem;
   }
 
   .footer {
@@ -758,11 +756,11 @@
   }
 
   .statLabel {
-    font-size: 0.563rem;
+    font-size: 0.7143rem;
   }
 
   .statValue {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
   }
 
   .subjectCard {
@@ -779,11 +777,11 @@
   }
 
   .subjectName {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
   }
 
   .subjectCode {
-    font-size: 0.563rem;
+    font-size: 0.7143rem;
   }
 
   .workloadInputRow {
@@ -806,11 +804,11 @@
   }
 
   .emptyState p {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 
   .footerInfo {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
   }
 }
 
@@ -830,7 +828,7 @@
 
 [data-theme="dark"] .subjectCard.selected {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(79, 70, 229, 0.08);
 }
 
 [data-theme="dark"] .subjectCard.selected .subjectIcon {
@@ -840,7 +838,7 @@
 
 [data-theme="dark"] .searchWrapper:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
 [data-theme="dark"] .workloadInputContainer {
@@ -854,7 +852,7 @@
 }
 
 [data-theme="dark"] .subjectCard.selected .workloadInputRow {
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(79, 70, 229, 0.06);
   border-color: var(--primary);
 }
 
@@ -891,11 +889,11 @@
 
 [data-theme="dark"] .workloadIndividualInput input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
 [data-theme="dark"] .statHighlight {
-  background: rgba(37, 99, 235, 0.15);
+  background: rgba(79, 70, 229, 0.15);
 }
 
 /* ============================================================
@@ -939,7 +937,7 @@
   color: var(--success);
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
 }
 
@@ -948,16 +946,16 @@
   color: var(--warning);
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
 }
 
 .badgeInfo {
-  background: rgba(37, 99, 235, 0.12);
+  background: rgba(79, 70, 229, 0.12);
   color: var(--primary);
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
 }
 
@@ -966,4 +964,77 @@
   color: var(--primary);
   font-weight: 700;
   font-size: 1.1em;
+}
+
+/* === Orbita: componentes de lista === */
+.searchWrapper {
+  height: 40px;
+  max-width: 440px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchWrapper:focus-within,
+[data-theme="dark"] .searchWrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.searchInput {
+  font-size: 0.9375rem;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.emptyState {
+  border-radius: 16px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-secondary);
+}
+
+/* === Orbita: estado vazio === */
+.emptyState {
+  padding: 56px 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--area-tone, #4F46E5) 7%, transparent), transparent 70%),
+    var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyIconWrapper {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 10%, transparent);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--area-tone, #4F46E5) 5%, transparent);
+}
+
+.emptyIcon {
+  width: 34px;
+  height: 34px;
+  color: var(--area-tone, #4F46E5);
+  opacity: 1;
+}
+
+.emptyTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.emptySubtext {
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-tertiary);
 }

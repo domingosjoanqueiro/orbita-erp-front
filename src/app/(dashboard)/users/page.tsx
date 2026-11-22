@@ -1,257 +1,283 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { 
-  Plus, 
-  Search, 
-  Filter, 
-  MoreVertical,
-  UserRound,
-  Mail,
-  Calendar,
-  Shield,
-  Building2,
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  Plus,
+  Search,
+  Filter,
   ChevronDown,
   ChevronUp,
-  ArrowUpRight,
-  Users as UsersIcon,
-  Sparkles,
   Clock,
   CheckCircle,
   XCircle,
-  AlertCircle,
+  Edit,
+  Trash2,
   Power,
   PowerOff,
+  UserRound,
+  Users as UsersIcon,
 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
-import { Input } from '@/shared/components/ui/Input/Input';
 import { Badge } from '@/shared/components/ui/Badge/Badge';
+import { Table } from '@/shared/components/ui/Table/Table';
 import { Modal } from '@/shared/components/ui/Modal/Modal';
+import { ConfirmDialog } from '@/shared/components/ui/ConfirmDialog/ConfirmDialog';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import { SkeletonCard } from '@/shared/components/ui/Skeleton/SkeletonCard';
-import { useLoading } from '@/shared/contexts/LoadingContext';
+import { useToast } from '@/shared/contexts/ToastContext';
+import { useAuth } from '@/shared/contexts/AuthContext';
+import { useDebounce } from '@/shared/hooks/useDebounce';
+import { usePermission } from '@/shared/hooks/usePermission';
+import { getApiErrorMessage } from '@/shared/utils/api.utils';
+import { userService } from '@/features/identity/users/services/user.service';
 import { UserForm } from '@/features/identity/users/components/UserForm';
 import type { User, UserFilters } from '@/features/identity/users/types/user.types';
 import styles from './page.module.css';
 
-// Dados mockados com os tipos corretos
-const mockUsers: User[] = [
-  {
-    id: '1',
-    name: 'João Silva',
-    email: 'joao.silva@orbita.com',
-    roleId: '1',
-    role: {
-      id: '1',
-      name: 'Administrador',
-      permissions: [
-        { id: '1', name: 'users.read', resource: 'users', action: 'read' },
-        { id: '2', name: 'users.write', resource: 'users', action: 'write' },
-      ]
-    },
-    companyId: '1',
-    isActive: true,
-    mustChangePassword: false,
-    createdAt: '2024-01-15T10:00:00',
-    updatedAt: '2024-12-09T14:30:00',
-  },
-  {
-    id: '2',
-    name: 'Maria Santos',
-    email: 'maria.santos@orbita.com',
-    roleId: '2',
-    role: {
-      id: '2',
-      name: 'Gerente',
-      permissions: [
-        { id: '3', name: 'students.read', resource: 'students', action: 'read' },
-        { id: '4', name: 'students.write', resource: 'students', action: 'write' },
-      ]
-    },
-    companyId: '1',
-    isActive: true,
-    mustChangePassword: false,
-    createdAt: '2024-02-20T09:00:00',
-    updatedAt: '2024-12-09T13:00:00',
-  },
-  {
-    id: '3',
-    name: 'Pedro Oliveira',
-    email: 'pedro.oliveira@orbita.com',
-    roleId: '3',
-    role: {
-      id: '3',
-      name: 'Usuário',
-      permissions: []
-    },
-    companyId: '2',
-    isActive: false,
-    mustChangePassword: true,
-    createdAt: '2024-03-10T11:00:00',
-    updatedAt: '2024-12-01T10:00:00',
-  },
-];
+const formatDate = (date: string | null) => {
+  if (!date) return '—';
+  return new Date(date).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+};
 
-// Mock de empresas e roles para filtros
-const mockCompanies = [
-  { id: '1', name: 'Orbita Educação' },
-  { id: '2', name: 'Orbita Tech' },
-];
+const StatusBadge = ({ active }: { active: boolean }) => (
+  <Badge variant={active ? 'success' : 'error'} size="sm">
+    <span className={styles.statusBadge}>
+      {active ? <CheckCircle size={12} /> : <XCircle size={12} />}
+      {active ? 'Ativo' : 'Inativo'}
+    </span>
+  </Badge>
+);
 
-const mockRoles = [
-  { id: '1', name: 'Administrador' },
-  { id: '2', name: 'Gerente' },
-  { id: '3', name: 'Usuário' },
-];
+type ConfirmState = { isOpen: boolean; type: 'delete' | 'toggle'; user?: User };
 
 export default function UsersPage() {
-  const { startLoading, stopLoading, isLoading } = useLoading();
+  const { showSuccess, showError } = useToast();
+  const { user: currentUser } = useAuth();
+  const { hasPermission } = usePermission();
+  const canCreate = hasPermission('users.create');
+  const canUpdate = hasPermission('users.update');
+  const canDelete = hasPermission('users.delete');
+
   const [users, setUsers] = useState<User[]>([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loaded, setLoaded] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [filters, setFilters] = useState<UserFilters>({ page: 1, limit: 10 });
+  const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearch = useDebounce(searchTerm, 400);
+  const [showFilters, setShowFilters] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
+  const [confirm, setConfirm] = useState<ConfirmState>({ isOpen: false, type: 'delete' });
+
+  const loadUsers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await userService.getAll({
+        ...filters,
+        search: debouncedSearch.trim() || undefined,
+      });
+      setUsers(result.data);
+      setTotal(result.total);
+      setTotalPages(Math.max(1, result.totalPages));
+      // página vazia depois de eliminar o último da página: recua uma
+      if (result.data.length === 0 && (filters.page ?? 1) > 1) {
+        setFilters((prev) => ({ ...prev, page: Math.max(1, (prev.page ?? 1) - 1) }));
+      }
+    } catch (error) {
+      showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar os utilizadores.'));
+      setUsers([]);
+      setTotal(0);
+    } finally {
+      setLoading(false);
+      setLoaded(true);
+    }
+  }, [filters, debouncedSearch, showError]);
 
   useEffect(() => {
-    const loadUsers = async () => {
-      startLoading();
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setUsers(mockUsers);
-      stopLoading();
-    };
     loadUsers();
-  }, []);
+  }, [loadUsers]);
 
-  const handleCreate = () => {
+  // Nova pesquisa volta à primeira página
+  useEffect(() => {
+    setFilters((prev) => (prev.page === 1 ? prev : { ...prev, page: 1 }));
+  }, [debouncedSearch]);
+
+  const openCreate = () => {
     setSelectedUser(null);
     setIsModalOpen(true);
   };
 
-  const handleEdit = (user: User) => {
+  const openEdit = (user: User) => {
     setSelectedUser(user);
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Tem certeza que deseja excluir este usuário?')) {
-      startLoading();
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setUsers(users.filter(u => u.id !== id));
-      stopLoading();
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedUser(null);
+  };
+
+  const handleConfirm = async () => {
+    const target = confirm.user;
+    if (!target) return;
+    setLoading(true);
+    try {
+      if (confirm.type === 'delete') {
+        await userService.remove(target.uuid);
+        showSuccess('Utilizador eliminado', `${target.firstName} ${target.lastName} foi removido.`);
+      } else {
+        await userService.toggleStatus(target.uuid, !target.isActive);
+        showSuccess(
+          target.isActive ? 'Utilizador desativado' : 'Utilizador ativado',
+          `${target.firstName} ${target.lastName}`
+        );
+      }
+      setConfirm({ isOpen: false, type: 'delete' });
+      await loadUsers();
+    } catch (error) {
+      showError('Erro', getApiErrorMessage(error));
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleToggleActive = async (id: string) => {
-    startLoading();
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setUsers(users.map(u => 
-      u.id === id 
-        ? { ...u, isActive: !u.isActive }
-        : u
-    ));
-    stopLoading();
-  };
+  const isSelf = (user: User) => user.uuid === currentUser?.uuid;
 
-  const filteredUsers = users.filter(user => {
-    const matchesSearch = user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          user.email.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesActive = filters.isActive === undefined || user.isActive === filters.isActive;
-    const matchesRole = !filters.roleId || user.roleId === filters.roleId;
-    const matchesCompany = !filters.companyId || user.companyId === filters.companyId;
-    return matchesSearch && matchesActive && matchesRole && matchesCompany;
-  });
+  const columns = [
+    {
+      key: 'name',
+      header: 'Utilizador',
+      render: (item: User) => (
+        <div className={styles.subjectCell}>
+          <div className={styles.subjectIcon}>
+            <span className={styles.avatarInitials}>
+              {`${item.firstName.charAt(0)}${item.lastName.charAt(0)}`.toUpperCase()}
+            </span>
+          </div>
+          <div className={styles.userMeta}>
+            <span className={styles.subjectName}>
+              {item.firstName} {item.lastName}
+              {isSelf(item) && <span className={styles.userSub}> (a sua conta)</span>}
+            </span>
+            <span className={styles.userSub}>@{item.username}</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'email',
+      header: 'Email',
+      render: (item: User) => <span className={styles.mutedCell}>{item.email || '—'}</span>,
+    },
+    {
+      key: 'lastLoginAt',
+      header: 'Último acesso',
+      render: (item: User) => <span className={styles.mutedCell}>{formatDate(item.lastLoginAt)}</span>,
+    },
+    {
+      key: 'status',
+      header: 'Estado',
+      render: (item: User) => <StatusBadge active={item.isActive} />,
+    },
+    {
+      key: 'actions',
+      header: 'Ações',
+      align: 'right' as const,
+      render: (item: User) => (
+        <div className={styles.actions}>
+          {canUpdate && !isSelf(item) && (
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={() => setConfirm({ isOpen: true, type: 'toggle', user: item })}
+              title={item.isActive ? 'Desativar' : 'Ativar'}
+            >
+              {item.isActive
+                ? <PowerOff size={16} className={styles.actionInactive} />
+                : <Power size={16} className={styles.actionActive} />}
+            </button>
+          )}
+          {canUpdate && (
+            <button type="button" className={styles.actionButton} onClick={() => openEdit(item)} title="Editar">
+              <Edit size={16} />
+            </button>
+          )}
+          {canDelete && !isSelf(item) && (
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={() => setConfirm({ isOpen: true, type: 'delete', user: item })}
+              title="Eliminar"
+            >
+              <Trash2 size={16} className={styles.actionDanger} />
+            </button>
+          )}
+        </div>
+      ),
+    },
+  ];
 
-  const getStatusBadge = (isActive: boolean) => {
-    return (
-      <Badge variant={isActive ? 'success' : 'error'} size="sm">
-        <span className={styles.statusBadge}>
-          {isActive ? <CheckCircle size={12} /> : <XCircle size={12} />}
-          {isActive ? 'Ativo' : 'Inativo'}
-        </span>
-      </Badge>
-    );
-  };
+  const hasFilters = !!debouncedSearch || filters.isActive !== undefined;
 
-  const getCompanyName = (companyId: string) => {
-    return mockCompanies.find(c => c.id === companyId)?.name || companyId;
-  };
-
-  const getRoleName = (roleId: string) => {
-    return mockRoles.find(r => r.id === roleId)?.name || roleId;
-  };
-
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  if (isLoading) {
+  if (!loaded) {
     return (
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Usuários</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <h1 className={styles.title}>Utilizadores</h1>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
-        <div className={styles.toolbar}>
-          <SkeletonCard variant="default" />
-        </div>
-        <div className={styles.tableContainer}>
-          <SkeletonCard variant="table" />
+        <div className={styles.cardsGrid}>
+          {[...Array(3)].map((_, i) => (
+            <SkeletonCard key={i} variant="default" />
+          ))}
         </div>
       </div>
     );
   }
 
+  const target = confirm.user;
+  const targetName = target ? `${target.firstName} ${target.lastName}` : '';
+
   return (
     <div className={styles.page}>
-      {/* Header */}
       <div className={styles.header}>
         <div className={styles.headerLeft}>
           <div className={styles.headerIcon}>
-            <UsersIcon size={20} />
+            <UsersIcon size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Usuários</h1>
-            <p className={styles.subtitle}>
-              Gerencie todos os usuários do sistema
-            </p>
+            <h1 className={styles.title}>Utilizadores</h1>
+            <p className={styles.subtitle}>Contas de acesso ao sistema da escola</p>
           </div>
-          <span className={styles.totalCount}>
-            {filteredUsers.length} usuários
-          </span>
+          <span className={styles.totalCount}>{total} {total === 1 ? 'utilizador' : 'utilizadores'}</span>
         </div>
-        <div className={styles.headerActions}>
-          <Button
-            icon={<Plus size={18} />}
-            onClick={handleCreate}
-            className={styles.createButton}
-          >
-            Novo Usuário
-          </Button>
-        </div>
+        {canCreate && (
+          <div className={styles.headerActions}>
+            <Button icon={<Plus size={18} />} onClick={openCreate} className={styles.createButton}>
+              Novo Utilizador
+            </Button>
+          </div>
+        )}
       </div>
 
-      {/* Toolbar */}
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
           <div className={styles.searchWrapper}>
             <Search size={16} className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Pesquisar usuários..."
+              placeholder="Pesquisar por nome ou email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}
             />
           </div>
-          <button 
+          <button
+            type="button"
             className={`${styles.filterButton} ${showFilters ? styles.active : ''}`}
             onClick={() => setShowFilters(!showFilters)}
           >
@@ -263,75 +289,28 @@ export default function UsersPage() {
         <div className={styles.toolbarRight}>
           <span className={styles.lastUpdate}>
             <Clock size={12} />
-            Atualizado agora
+            {loading ? 'A atualizar...' : `${total} encontrados`}
           </span>
         </div>
       </div>
 
-      {/* Filters */}
       {showFilters && (
         <div className={styles.filtersPanel}>
           <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Status</label>
+            <label className={styles.filterLabel}>Estado</label>
             <div className={styles.filterOptions}>
-              <button
-                className={`${styles.filterChip} ${filters.isActive === undefined ? styles.active : ''}`}
-                onClick={() => setFilters({ ...filters, isActive: undefined })}
-              >
-                Todos
-              </button>
-              <button
-                className={`${styles.filterChip} ${filters.isActive === true ? styles.active : ''}`}
-                onClick={() => setFilters({ ...filters, isActive: true })}
-              >
-                Ativos
-              </button>
-              <button
-                className={`${styles.filterChip} ${filters.isActive === false ? styles.active : ''}`}
-                onClick={() => setFilters({ ...filters, isActive: false })}
-              >
-                Inativos
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Role</label>
-            <div className={styles.filterOptions}>
-              <button
-                className={`${styles.filterChip} ${!filters.roleId ? styles.active : ''}`}
-                onClick={() => setFilters({ ...filters, roleId: undefined })}
-              >
-                Todas
-              </button>
-              {mockRoles.map(role => (
+              {[
+                { label: 'Todos', value: undefined },
+                { label: 'Ativos', value: true },
+                { label: 'Inativos', value: false },
+              ].map((option) => (
                 <button
-                  key={role.id}
-                  className={`${styles.filterChip} ${filters.roleId === role.id ? styles.active : ''}`}
-                  onClick={() => setFilters({ ...filters, roleId: role.id })}
+                  key={option.label}
+                  type="button"
+                  className={`${styles.filterChip} ${filters.isActive === option.value ? styles.active : ''}`}
+                  onClick={() => setFilters((prev) => ({ ...prev, isActive: option.value, page: 1 }))}
                 >
-                  {role.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Empresa</label>
-            <div className={styles.filterOptions}>
-              <button
-                className={`${styles.filterChip} ${!filters.companyId ? styles.active : ''}`}
-                onClick={() => setFilters({ ...filters, companyId: undefined })}
-              >
-                Todas
-              </button>
-              {mockCompanies.map(company => (
-                <button
-                  key={company.id}
-                  className={`${styles.filterChip} ${filters.companyId === company.id ? styles.active : ''}`}
-                  onClick={() => setFilters({ ...filters, companyId: company.id })}
-                >
-                  {company.name}
+                  {option.label}
                 </button>
               ))}
             </div>
@@ -339,139 +318,74 @@ export default function UsersPage() {
         </div>
       )}
 
-      {/* Table */}
-      <div className={styles.tableContainer}>
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.th}>Usuário</th>
-                <th className={styles.th}>Email</th>
-                <th className={styles.th}>Role</th>
-                <th className={styles.th}>Empresa</th>
-                <th className={styles.th}>Status</th>
-                <th className={styles.th}>Criado em</th>
-                <th className={styles.th} style={{ textAlign: 'right' }}>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredUsers.map((user) => (
-                <tr key={user.id} className={styles.tr}>
-                  <td className={styles.td}>
-                    <div className={styles.userCell}>
-                      <div className={styles.userAvatar}>
-                        {user.name.charAt(0)}
-                      </div>
-                      <div>
-                        <div className={styles.userName}>{user.name}</div>
-                        {user.mustChangePassword && (
-                          <span className={styles.passwordBadge}>
-                            <AlertCircle size={10} />
-                            Trocar senha
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </td>
-                  <td className={styles.td}>
-                    <div className={styles.emailCell}>
-                      <Mail size={14} />
-                      <span>{user.email}</span>
-                    </div>
-                  </td>
-                  <td className={styles.td}>
-                    <div className={styles.roleCell}>
-                      <span className={styles.roleName}>
-                        {getRoleName(user.roleId)}
-                      </span>
-                      {user.role?.permissions && user.role.permissions.length > 0 && (
-                        <span className={styles.permissionCount}>
-                          {user.role.permissions.length} perms
-                        </span>
-                      )}
-                    </div>
-                  </td>
-                  <td className={styles.td}>
-                    <div className={styles.companyCell}>
-                      <Building2 size={14} />
-                      <span>{getCompanyName(user.companyId)}</span>
-                    </div>
-                  </td>
-                  <td className={styles.td}>
-                    {getStatusBadge(user.isActive)}
-                  </td>
-                  <td className={styles.td}>
-                    <div className={styles.createdAtCell}>
-                      <Clock size={12} />
-                      <span>{formatDate(user.createdAt)}</span>
-                    </div>
-                  </td>
-                  <td className={styles.td} style={{ textAlign: 'right' }}>
-                    <div className={styles.actions}>
-                      <button
-                        className={styles.actionButton}
-                        onClick={() => handleToggleActive(user.id)}
-                        title={user.isActive ? 'Desativar' : 'Ativar'}
-                      >
-                        {user.isActive ? (
-                          <PowerOff size={16} className={styles.actionInactive} />
-                        ) : (
-                          <Power size={16} className={styles.actionActive} />
-                        )}
-                      </button>
-                      <button
-                        className={styles.actionButton}
-                        onClick={() => handleEdit(user)}
-                        title="Editar"
-                      >
-                        <UserRound size={16} />
-                      </button>
-                      <button
-                        className={styles.actionButton}
-                        onClick={() => handleDelete(user.id)}
-                        title="Excluir"
-                      >
-                        <XCircle size={16} className={styles.actionDanger} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {filteredUsers.length === 0 && (
+      <div className={styles.content}>
+        {users.length === 0 ? (
           <div className={styles.emptyState}>
-            <div className={styles.emptyIcon}>👥</div>
-            <h3 className={styles.emptyTitle}>Nenhum usuário encontrado</h3>
+            <div className={styles.emptyIconWrapper}>
+              <UserRound size={48} className={styles.emptyIcon} />
+            </div>
+            <h3 className={styles.emptyTitle}>Nenhum utilizador</h3>
             <p className={styles.emptySubtext}>
-              Tente ajustar seus filtros ou criar um novo usuário
+              {hasFilters ? 'Tente ajustar a pesquisa ou os filtros.' : 'Comece por criar o primeiro utilizador.'}
             </p>
-            <Button icon={<Plus size={18} />} onClick={handleCreate}>
-              Criar usuário
-            </Button>
+            {canCreate && !hasFilters && (
+              <Button icon={<Plus size={18} />} onClick={openCreate}>
+                Novo Utilizador
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className={styles.tableContainer}>
+            <Table columns={columns} data={users} />
           </div>
         )}
       </div>
 
-      {/* Modal */}
+      {total > 0 && (
+        <div className={styles.paginationWrapper}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={totalPages}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="utilizadores"
+            disabled={loading}
+          />
+        </div>
+      )}
+
+      <ConfirmDialog
+        isOpen={confirm.isOpen}
+        onClose={() => setConfirm({ isOpen: false, type: 'delete' })}
+        onConfirm={handleConfirm}
+        title={confirm.type === 'delete' ? 'Eliminar utilizador' : target?.isActive ? 'Desativar utilizador' : 'Ativar utilizador'}
+        message={
+          confirm.type === 'delete'
+            ? `Tem a certeza de que pretende eliminar "${targetName}"? Esta ação não pode ser desfeita.`
+            : target?.isActive
+              ? `"${targetName}" deixará de conseguir entrar no sistema.`
+              : `"${targetName}" voltará a conseguir entrar no sistema.`
+        }
+        type={confirm.type === 'delete' ? 'danger' : 'warning'}
+        confirmText={confirm.type === 'delete' ? 'Eliminar' : target?.isActive ? 'Desativar' : 'Ativar'}
+        isLoading={loading}
+      />
+
       <Modal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={selectedUser ? 'Editar Usuário' : 'Novo Usuário'}
+        onClose={closeModal}
+        title={selectedUser ? 'Editar utilizador' : 'Novo utilizador'}
         size="lg"
       >
         <UserForm
           user={selectedUser}
           onSuccess={() => {
-            setIsModalOpen(false);
-            setSelectedUser(null);
+            closeModal();
+            loadUsers();
           }}
-          onCancel={() => {
-            setIsModalOpen(false);
-            setSelectedUser(null);
-          }}
+          onCancel={closeModal}
         />
       </Modal>
     </div>

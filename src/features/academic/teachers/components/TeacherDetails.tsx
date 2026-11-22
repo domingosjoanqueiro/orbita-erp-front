@@ -159,7 +159,7 @@ export const TeacherDetails: React.FC<TeacherDetailsProps> = ({
                 <div className={styles.header}>
                     <div className={styles.headerLeft}>
                         <div className={styles.avatar}>
-                            <User size={32} />
+                            {teacher.fullName.split(" ").filter(Boolean).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase()}
                         </div>
                         <div className={styles.headerInfo}>
                             <h2 className={styles.studentName}>{teacher.fullName}</h2>
@@ -373,7 +373,7 @@ export const TeacherDetails: React.FC<TeacherDetailsProps> = ({
                         )}
                         {onDelete && (
                             <Button variant="danger" onClick={onDelete} icon={<Trash2 size={18} />}>
-                                Excluir
+                                Eliminar
                             </Button>
                         )}
                     </div>

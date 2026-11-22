@@ -8,32 +8,74 @@ import {
   CheckCircle, 
   XCircle,
   Clock,
-  TrendingUp,
-  TrendingDown,
-  Calendar,
   ArrowUpRight,
   Mail,
-  Globe,
   Crown,
-  Sparkles,
   Zap,
   Activity,
   BarChart3,
-  PieChart,
   Download,
   RefreshCw,
   GraduationCap, // Adicionar este import
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { usePlatformAuth } from '@/shared/contexts/PlatformAuthContext';
+import { companyService } from '@/shared/services/core/company.service';
 import { useLoading } from '@/shared/contexts/LoadingContext';
 import { useToast } from '@/shared/contexts/ToastContext';
 import { platformDashboardService } from '@/features/platform/services/dashboard.service';
 import { SkeletonCard } from '@/shared/components/ui/Skeleton/SkeletonCard';
 import type { PlatformStats, PlatformActivity } from '@/features/platform/types/dashboard.types';
+import { StatCard } from '@/shared/components/ui/StatCard/StatCard';
 import styles from './page.module.css';
 
 export default function SuperAdminDashboard() {
   const { user } = usePlatformAuth();
+  const router = useRouter();
+  const [exporting, setExporting] = useState(false);
+
+  // Exporta todas as escolas para CSV (abre no Excel)
+  const exportCompanies = async () => {
+    try {
+      setExporting(true);
+      const response: unknown = await companyService.getAll({ page: 1, limit: 1000 } as never);
+      const pick = (value: unknown): Record<string, unknown>[] => {
+        if (Array.isArray(value)) return value as Record<string, unknown>[];
+        if (value && typeof value === 'object') {
+          for (const key of ['data', 'items', 'companies']) {
+            const inner = pick((value as Record<string, unknown>)[key]);
+            if (inner.length) return inner;
+          }
+        }
+        return [];
+      };
+      const rows = pick(response);
+      const columns: [string, (c: Record<string, unknown>) => unknown][] = [
+        ['Nome', (c) => c.name],
+        ['NUIT', (c) => c.tax_number ?? c.taxNumber],
+        ['Email', (c) => c.email],
+        ['Telefone', (c) => c.phone],
+        ['Província', (c) => c.province],
+        ['Cidade', (c) => c.city],
+        ['Utilizadores', (c) => c.usersCount],
+        ['Estado', (c) => (c.is_active ?? c.isActive) ? 'Ativa' : 'Inativa'],
+        ['Criada em', (c) => String(c.created_at ?? c.createdAt ?? '').slice(0, 10)],
+      ];
+      const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [columns.map(([h]) => cell(h)).join(';'), ...rows.map((r) => columns.map(([, get]) => cell(get(r))).join(';'))].join('\r\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `escolas-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      showError('Erro', 'Não foi possível exportar as escolas');
+    } finally {
+      setExporting(false);
+    }
+  };
   const { startLoading, stopLoading, isLoading } = useLoading();
   const { showError } = useToast();
 
@@ -44,9 +86,10 @@ export default function SuperAdminDashboard() {
   const loadData = async () => {
     try {
       startLoading();
+      // As atividades são complementares: se falharem, as estatísticas continuam a aparecer
       const [statsData, activitiesData] = await Promise.all([
         platformDashboardService.getStats(),
-        platformDashboardService.getActivities(),
+        platformDashboardService.getActivities().catch(() => ({ data: [] as PlatformActivity[] })),
       ]);
 
       setStats(statsData);
@@ -88,7 +131,7 @@ export default function SuperAdminDashboard() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Super Admin</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.statsGrid}>
@@ -114,10 +157,10 @@ export default function SuperAdminDashboard() {
           </div>
           <div>
             <h1 className={styles.title}>
-              Bem-vindo, {user?.firstName || 'Admin'}! 👋
+              Visão geral
             </h1>
             <p className={styles.subtitle}>
-              Painel de controle da plataforma Orbita
+              Bem-vindo, {user?.firstName || 'Admin'} · todas as escolas da plataforma Orbita
             </p>
           </div>
         </div>
@@ -125,7 +168,7 @@ export default function SuperAdminDashboard() {
           <div className={styles.headerStats}>
             <span className={styles.headerStat}>
               <Clock size={14} />
-              Atualizado: {lastUpdated.toLocaleTimeString('pt-BR')}
+              Atualizado às {lastUpdated.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}
             </span>
           </div>
           <button className={styles.refreshButton} onClick={loadData}>
@@ -135,63 +178,36 @@ export default function SuperAdminDashboard() {
         </div>
       </div>
 
-      {/* Stats Grid */}
+      {/* Indicadores (valores reais da API) */}
       <div className={styles.statsGrid}>
-        <div className={styles.statCard}>
-          <div className={styles.statIcon} style={{ background: '#2563EB20', color: '#2563EB' }}>
-            <Building2 size={24} />
-          </div>
-          <div>
-            <span className={styles.statValue}>{formatNumber(stats?.totalCompanies || 0)}</span>
-            <span className={styles.statLabel}>Total de Empresas</span>
-          </div>
-          <div className={styles.statTrend}>
-            <TrendingUp size={12} className={styles.trendUp} />
-            <span className={styles.trendText}>+12% este mês</span>
-          </div>
-        </div>
-
-        <div className={styles.statCard}>
-          <div className={styles.statIcon} style={{ background: '#10B98120', color: '#10B981' }}>
-            <CheckCircle size={24} />
-          </div>
-          <div>
-            <span className={styles.statValue}>{formatNumber(stats?.activeCompanies || 0)}</span>
-            <span className={styles.statLabel}>Empresas Ativas</span>
-          </div>
-          <div className={styles.statTrend}>
-            <TrendingUp size={12} className={styles.trendUp} />
-            <span className={styles.trendText}>{stats?.activeCompanies ? Math.round((stats.activeCompanies / stats.totalCompanies) * 100) : 0}% do total</span>
-          </div>
-        </div>
-
-        <div className={styles.statCard}>
-          <div className={styles.statIcon} style={{ background: '#8B5CF620', color: '#8B5CF6' }}>
-            <Users size={24} />
-          </div>
-          <div>
-            <span className={styles.statValue}>{formatNumber(stats?.totalUsers || 0)}</span>
-            <span className={styles.statLabel}>Usuários Totais</span>
-          </div>
-          <div className={styles.statTrend}>
-            <TrendingUp size={12} className={styles.trendUp} />
-            <span className={styles.trendText}>+8% este mês</span>
-          </div>
-        </div>
-
-        <div className={styles.statCard}>
-          <div className={styles.statIcon} style={{ background: '#F59E0B20', color: '#F59E0B' }}>
-            <UserPlus size={24} />
-          </div>
-          <div>
-            <span className={styles.statValue}>{formatNumber(stats?.totalSystemUsers || 0)}</span>
-            <span className={styles.statLabel}>Admin da Plataforma</span>
-          </div>
-          <div className={styles.statTrend}>
-            <TrendingUp size={12} className={styles.trendUp} />
-            <span className={styles.trendText}>+2 este mês</span>
-          </div>
-        </div>
+        <StatCard
+          title="Escolas"
+          value={formatNumber(stats?.totalCompanies || 0)}
+          icon={<Building2 size={20} />}
+          color="blue"
+          subtitle={`${stats?.inactiveCompanies || 0} inativa(s)`}
+        />
+        <StatCard
+          title="Escolas ativas"
+          value={formatNumber(stats?.activeCompanies || 0)}
+          icon={<CheckCircle size={20} />}
+          color="green"
+          subtitle={`${stats?.totalCompanies ? Math.round(((stats.activeCompanies || 0) / stats.totalCompanies) * 100) : 0}% do total`}
+        />
+        <StatCard
+          title="Utilizadores das escolas"
+          value={formatNumber(stats?.totalUsers || 0)}
+          icon={<Users size={20} />}
+          color="purple"
+          subtitle={`${formatNumber(stats?.totalStudents || 0)} alunos · ${formatNumber(stats?.totalTeachers || 0)} professores`}
+        />
+        <StatCard
+          title="Equipa da plataforma"
+          value={formatNumber(stats?.totalSystemUsers || 0)}
+          icon={<UserPlus size={20} />}
+          color="orange"
+          subtitle="Super-administradores"
+        />
       </div>
 
       {/* Main Grid */}
@@ -201,9 +217,9 @@ export default function SuperAdminDashboard() {
           <div className={styles.cardHeader}>
             <div className={styles.cardHeaderLeft}>
               <Building2 size={16} />
-              <h2 className={styles.cardTitle}>Empresas Recentes</h2>
+              <h2 className={styles.cardTitle}>Escolas recentes</h2>
             </div>
-            <button className={styles.cardAction}>
+            <button type="button" className={styles.cardAction} onClick={() => router.push('/companies')}>
               Ver todas <ArrowUpRight size={14} />
             </button>
           </div>
@@ -237,7 +253,7 @@ export default function SuperAdminDashboard() {
             ))}
             {(!stats?.recentCompanies || stats.recentCompanies.length === 0) && (
               <div className={styles.emptyState}>
-                <span>Nenhuma empresa recente</span>
+                <span>Nenhuma escola recente</span>
               </div>
             )}
           </div>
@@ -248,11 +264,8 @@ export default function SuperAdminDashboard() {
           <div className={styles.cardHeader}>
             <div className={styles.cardHeaderLeft}>
               <Activity size={16} />
-              <h2 className={styles.cardTitle}>Atividades Recentes</h2>
+              <h2 className={styles.cardTitle}>Atividade recente</h2>
             </div>
-            <button className={styles.cardAction}>
-              Ver todas <ArrowUpRight size={14} />
-            </button>
           </div>
           <div className={styles.cardContent}>
             {activities.map((activity) => (
@@ -271,7 +284,7 @@ export default function SuperAdminDashboard() {
                 </div>
                 <div className={styles.listItemRight}>
                   <span className={styles.listItemDate}>
-                    {activity.time}
+                    {new Date(activity.time).toLocaleString('pt-PT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
               </div>
@@ -289,24 +302,24 @@ export default function SuperAdminDashboard() {
       <div className={styles.quickActions}>
         <div className={styles.quickActionsHeader}>
           <Zap size={16} />
-          <h2 className={styles.quickActionsTitle}>Ações Rápidas</h2>
+          <h2 className={styles.quickActionsTitle}>Ações rápidas</h2>
         </div>
         <div className={styles.quickActionsGrid}>
-          <button className={styles.quickAction}>
+          <button type="button" className={styles.quickAction} onClick={() => router.push('/companies?new=1')}>
             <Building2 size={20} />
-            <span>Nova Empresa</span>
+            <span>Nova escola</span>
           </button>
-          <button className={styles.quickAction}>
+          <button type="button" className={styles.quickAction} onClick={() => router.push('/users-platform?new=1')}>
             <UserPlus size={20} />
-            <span>Novo Admin</span>
+            <span>Novo administrador</span>
           </button>
-          <button className={styles.quickAction}>
+          <button type="button" className={styles.quickAction} onClick={() => router.push('/roles-platform')}>
             <BarChart3 size={20} />
-            <span>Relatórios</span>
+            <span>Perfis de acesso</span>
           </button>
-          <button className={styles.quickAction}>
+          <button type="button" className={styles.quickAction} onClick={exportCompanies} disabled={exporting}>
             <Download size={20} />
-            <span>Exportar Dados</span>
+            <span>{exporting ? 'A exportar…' : 'Exportar escolas (CSV)'}</span>
           </button>
         </div>
       </div>

@@ -1,9 +1,10 @@
 /* src/app/(dashboard)/academic/my-classes/page.module.css */
 
 .page {
-    max-width: 1400px;
+    width: 100%;
+  max-width: var(--page-max-width);
     margin: 0 auto;
-    padding: var(--spacing-lg);
+
     animation: fadeIn 0.4s ease;
 }
 
@@ -27,9 +28,9 @@
     padding: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
     border-radius: var(--radius-xl);
-    background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 45%, #4C1D95 100%);
+    background: var(--gradient-primary);
     color: #FFFFFF;
-    box-shadow: 0 12px 32px rgba(109, 40, 217, 0.28);
+    box-shadow: 0 12px 32px rgba(79, 70, 229, 0.28);
 }
 
 /* Círculos decorativos */
@@ -79,7 +80,7 @@
 
 .heroEyebrow {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -95,7 +96,7 @@
 
 .heroSubtitle {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     opacity: 0.85;
 }
 
@@ -128,7 +129,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     opacity: 0.85;
 }
 
@@ -154,7 +155,6 @@
 }
 
 .classCard:hover {
-    transform: translateY(-4px);
     border-color: rgba(139, 92, 246, 0.45);
     box-shadow: 0 16px 36px rgba(109, 40, 217, 0.16);
 }
@@ -189,7 +189,7 @@
 
 /* Paleta rotativa das bandas */
 .band0 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
-.band1 { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.band1 { background: linear-gradient(135deg, #3B82F6, var(--primary-hover)); }
 .band2 { background: linear-gradient(135deg, #10B981, #047857); }
 .band3 { background: linear-gradient(135deg, #F59E0B, #C2410C); }
 .band4 { background: linear-gradient(135deg, #EC4899, #BE185D); }
@@ -206,7 +206,7 @@
 
 .gradeName {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -227,7 +227,7 @@
     padding: 2px 10px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.2);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
 }
 
@@ -239,7 +239,7 @@
     border-radius: 999px;
     background: #FFFFFF;
     color: #6D28D9;
-    font-size: 0.7rem;
+    font-size: 0.7857rem;
     font-weight: 700;
     white-space: nowrap;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
@@ -283,7 +283,7 @@
 }
 
 .cardStatLabel {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-secondary);
 }
 
@@ -296,7 +296,7 @@
 }
 
 .subjectsLabel {
-    font-size: 0.7rem;
+    font-size: 0.7857rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -325,7 +325,7 @@
     align-items: center;
     gap: var(--spacing-sm);
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     color: var(--text-primary);
 }
 
@@ -351,7 +351,7 @@
     border: 1px solid var(--border-color);
     background: var(--bg-primary);
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
     text-decoration: none;
     transition: all var(--transition-fast);
@@ -359,8 +359,8 @@
 
 .actionLink:hover {
     color: #FFFFFF;
-    background: #7C3AED;
-    border-color: #7C3AED;
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .cardFooter {
@@ -376,18 +376,17 @@
     padding: 0.7rem 1rem;
     border: none;
     border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    background: var(--gradient-primary);
     color: #FFFFFF;
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .studentsButton:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 22px rgba(109, 40, 217, 0.35);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35);
 }
 
 /* ============================================================
@@ -446,8 +445,8 @@
     border-radius: var(--radius-lg);
     border: 1px solid rgba(59, 130, 246, 0.3);
     background: rgba(59, 130, 246, 0.08);
-    color: #1D4ED8;
-    font-size: 0.875rem;
+    color: var(--primary-hover);
+    font-size: 0.9286rem;
 }
 
 /* ============================================================
@@ -477,7 +476,7 @@
     border-radius: 999px;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
     color: var(--text-secondary);
 }
@@ -498,7 +497,7 @@
 }
 
 .searchBox:focus-within {
-    border-color: #8B5CF6;
+    border-color: var(--primary);
 }
 
 .searchInput {
@@ -509,7 +508,7 @@
     outline: none;
     background: transparent;
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
 }
 
 .studentGrid {
@@ -546,7 +545,7 @@
     justify-content: center;
     flex-shrink: 0;
     color: #FFFFFF;
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 800;
 }
 
@@ -557,7 +556,7 @@
 }
 
 .studentName {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 700;
     color: var(--text-primary);
     white-space: nowrap;
@@ -566,14 +565,14 @@
 }
 
 .studentMeta {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
 }
 
 .studentIndex {
     margin-left: auto;
-    font-size: 0.7rem;
+    font-size: 0.7857rem;
     font-weight: 700;
     color: var(--text-tertiary);
 }
@@ -590,7 +589,7 @@
 
 @media (max-width: 640px) {
     .page {
-        padding: var(--spacing-md);
+
     }
 
     .hero {
@@ -657,7 +656,7 @@
   border-radius: 12px;
   background: var(--bg-primary);
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
 }
 

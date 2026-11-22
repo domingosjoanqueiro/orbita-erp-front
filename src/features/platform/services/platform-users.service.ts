@@ -43,8 +43,10 @@ class PlatformUsersService extends ApiService {
     return this.delete(`${this.basePath}/${uuid}`);
   }
 
-  async resetPassword(uuid: string): Promise<{ success: boolean; temporaryPassword: string }> {
-    return this.post(`${this.basePath}/${uuid}/reset-password`);
+  // A API responde { success, message, data: { temporaryPassword } }
+  async resetPassword(uuid: string): Promise<{ temporaryPassword: string }> {
+    const response = await this.post<{ data?: { temporaryPassword: string } }>(`${this.basePath}/${uuid}/reset-password`);
+    return { temporaryPassword: response?.data?.temporaryPassword ?? '' };
   }
 }
 

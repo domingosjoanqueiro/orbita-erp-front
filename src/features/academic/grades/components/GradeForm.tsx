@@ -28,6 +28,9 @@ import styles from './GradeForm.module.css';
 
 interface GradeFormProps {
   grade?: Grade | null;
+  // Ciclo e ordem sugeridos (ex.: ao criar a partir da árvore da estrutura de ensino)
+  defaultProgramUuid?: string;
+  defaultOrder?: number;
   onSuccess: () => void;
   onCancel: () => void;
 }
@@ -35,7 +38,7 @@ interface GradeFormProps {
 const createSchema = z.object({
   name: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres').max(100, 'Nome deve ter no máximo 100 caracteres'),
   code: z.string().min(2, 'Código deve ter no mínimo 2 caracteres').max(20, 'Código deve ter no máximo 20 caracteres'),
-  programUuid: z.string().min(1, 'Programa é obrigatório'),
+  programUuid: z.string().min(1, 'Escolha o ciclo'),
   order: z.string().min(1, 'Ordem é obrigatória').regex(/^\d+$/, 'A ordem deve ser um número'),
   isTerminal: z.boolean().default(false),
   description: z.string().max(255, 'Descrição deve ter no máximo 255 caracteres').optional(),
@@ -44,7 +47,7 @@ const createSchema = z.object({
 const updateSchema = z.object({
   name: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres').max(100, 'Nome deve ter no máximo 100 caracteres').optional(),
   code: z.string().min(2, 'Código deve ter no mínimo 2 caracteres').max(20, 'Código deve ter no máximo 20 caracteres').optional(),
-  programUuid: z.string().min(1, 'Programa é obrigatório').optional(),
+  programUuid: z.string().min(1, 'Escolha o ciclo').optional(),
   order: z.string().min(1, 'Ordem é obrigatória').regex(/^\d+$/, 'A ordem deve ser um número').optional(),
   isTerminal: z.boolean().optional(),
   description: z.string().max(255, 'Descrição deve ter no máximo 255 caracteres').optional(),
@@ -55,6 +58,8 @@ type UpdateFormData = z.infer<typeof updateSchema>;
 
 export const GradeForm: React.FC<GradeFormProps> = ({
   grade,
+  defaultProgramUuid,
+  defaultOrder,
   onSuccess,
   onCancel,
 }) => {
@@ -100,8 +105,8 @@ export const GradeForm: React.FC<GradeFormProps> = ({
     } : {
       name: '',
       code: '',
-      programUuid: '',
-      order: '',
+      programUuid: defaultProgramUuid ?? '',
+      order: defaultOrder ? String(defaultOrder) : '',
       isTerminal: false,
       description: '',
     },
@@ -132,8 +137,8 @@ export const GradeForm: React.FC<GradeFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar classe:', error);
-      let errorMessage = 'Erro ao salvar classe. Tente novamente.';
+      console.error('Erro ao guardar classe:', error);
+      let errorMessage = 'Erro ao guardar classe. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -187,9 +192,9 @@ export const GradeForm: React.FC<GradeFormProps> = ({
           </div>
           <div className={styles.field}>
             <Select
-              label="Programa"
+              label="Ciclo / curso"
               options={programOptions}
-              placeholder={loadingPrograms ? 'Carregando...' : 'Selecione um programa'}
+              placeholder={loadingPrograms ? 'A carregar...' : 'Selecione um programa'}
               value={watchedValues.programUuid || ''}
               onChange={(e) => setValue('programUuid', e.target.value)}
               error={errors.programUuid?.message}

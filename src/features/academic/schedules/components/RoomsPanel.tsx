@@ -119,11 +119,11 @@ export const RoomsPanel: React.FC<{ canManage: boolean }> = ({ canManage }) => {
         try {
             setBusy(true);
             await scheduleService.removeRoom(toDelete.uuid);
-            showSuccess('Sala excluída', `${toDelete.code} · ${toDelete.name}`);
+            showSuccess('Sala eliminada', `${toDelete.code} · ${toDelete.name}`);
             setToDelete(null);
             await load();
         } catch (error) {
-            showError('Não foi possível excluir', getApiErrorMessage(error, 'Tente novamente.'));
+            showError('Não foi possível eliminar', getApiErrorMessage(error, 'Tente novamente.'));
             setToDelete(null);
         } finally {
             setBusy(false);
@@ -221,7 +221,7 @@ export const RoomsPanel: React.FC<{ canManage: boolean }> = ({ canManage }) => {
                                                     >
                                                         {room.isActive ? 'Desativar' : 'Ativar'}
                                                     </Button>
-                                                    <Button size="sm" variant="outline" icon={<Trash2 size={14} />} onClick={() => setToDelete(room)} aria-label="Excluir" />
+                                                    <Button size="sm" variant="outline" icon={<Trash2 size={14} />} onClick={() => setToDelete(room)} aria-label="Eliminar" />
                                                 </div>
                                             </td>
                                         )}
@@ -304,10 +304,10 @@ export const RoomsPanel: React.FC<{ canManage: boolean }> = ({ canManage }) => {
                 isOpen={!!toDelete}
                 onClose={() => setToDelete(null)}
                 onConfirm={remove}
-                title="Excluir sala"
-                message={`Excluir a sala "${toDelete?.code} · ${toDelete?.name}"? Se já tiver aulas no horário, desative-a em vez de excluir.`}
+                title="Eliminar sala"
+                message={`Eliminar a sala "${toDelete?.code} · ${toDelete?.name}"? Se já tiver aulas no horário, desative-a em vez de eliminar.`}
                 type="danger"
-                confirmText="Excluir"
+                confirmText="Eliminar"
                 isLoading={busy}
             />
         </div>

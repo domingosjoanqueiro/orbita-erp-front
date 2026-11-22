@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   padding-bottom: var(--spacing-sm);
@@ -89,7 +89,7 @@
 }
 
 .toggleHelp {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
   margin: var(--spacing-xs) 0 0 var(--spacing-xl);
 }
@@ -102,7 +102,7 @@
 }
 
 .permissionCount {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   color: var(--text-secondary);
   padding: 2px 10px;
@@ -149,12 +149,12 @@
 
 .moduleName {
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
 }
 
 .moduleCount {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -166,7 +166,7 @@
   border: none;
   background: var(--bg-primary);
   border-radius: var(--radius-sm);
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
@@ -200,7 +200,7 @@
 }
 
 .permissionItem.selected {
-  background: rgba(139, 92, 246, 0.08);
+  background: rgba(79, 70, 229, 0.08);
 }
 
 .permissionItem input[type="checkbox"] {
@@ -211,18 +211,18 @@
 }
 
 .permissionName {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
 }
 
 .permissionCode {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-tertiary);
   font-family: monospace;
 }
 
 .errorMessage {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--error);
 }
 
@@ -235,7 +235,7 @@
   border: 1px solid rgba(245, 158, 11, 0.2);
   border-radius: var(--radius-md);
   color: #B45309;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .warningBox svg {
@@ -263,4 +263,19 @@
     flex-wrap: wrap;
     gap: var(--spacing-xs);
   }
+}
+
+/* === Orbita: secções de formulário === */
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sectionTitle svg {
+  display: none;
 }

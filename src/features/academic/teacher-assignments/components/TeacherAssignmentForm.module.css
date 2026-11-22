@@ -84,7 +84,7 @@
 }
 
 .progressStep.active:not(:last-child)::after {
-    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    background: var(--gradient-primary);
 }
 
 .progressStepCircle {
@@ -103,22 +103,22 @@
 }
 
 .progressStep.active .progressStepCircle {
-    background: #8B5CF6;
-    border-color: #8B5CF6;
+    background: var(--primary);
+    border-color: var(--primary);
     color: white;
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
 }
 
 .progressStep.current .progressStepCircle {
-    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
-    border-color: #6D28D9;
+    background: var(--gradient-primary);
+    border-color: var(--primary);
     color: white;
-    box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.4);
     transform: scale(1.1);
 }
 
 .progressStepLabel {
-    font-size: 0.625rem;
+    font-size: 0.7143rem;
     color: var(--text-tertiary);
     font-weight: 500;
     text-align: center;
@@ -131,7 +131,7 @@
 }
 
 .progressStep.current .progressStepLabel {
-    color: #8B5CF6;
+    color: var(--primary);
     font-weight: 600;
 }
 
@@ -191,7 +191,7 @@
 }
 
 .stepDescription {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     color: var(--text-secondary);
     margin: 2px 0 0;
 }
@@ -217,7 +217,7 @@
 }
 
 .fieldHint {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     margin: 0;
 }
@@ -230,7 +230,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 500;
     color: var(--text-primary);
     cursor: pointer;
@@ -244,7 +244,7 @@
 }
 
 .toggleHelp {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     margin: 0;
     padding-left: 2rem;
@@ -263,7 +263,7 @@
 }
 
 .summaryTitle {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
     font-weight: 600;
     color: var(--text-primary);
     margin: 0 0 var(--spacing-sm) 0;
@@ -282,7 +282,7 @@
 }
 
 .summaryLabel {
-    font-size: 0.625rem;
+    font-size: 0.7143rem;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -290,7 +290,7 @@
 }
 
 .summaryValue {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
     font-weight: 500;
     color: var(--text-primary);
     display: flex;
@@ -373,7 +373,7 @@
     }
 
     .progressStepLabel {
-        font-size: 0.563rem;
+        font-size: 0.7143rem;
     }
 }
 

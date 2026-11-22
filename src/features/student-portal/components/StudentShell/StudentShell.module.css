@@ -11,12 +11,12 @@
   --sp-text-3: #9A9DB8;
   --sp-accent: #4F46E5;
   --sp-accent-soft: #EEF0FF;
-  --sp-gradient: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%);
+  --sp-gradient: linear-gradient(135deg, var(--primary) 0%, #4F46E5 55%, #7C3AED 100%);
   --sp-shadow: 0 1px 2px rgba(18, 20, 43, 0.04), 0 8px 24px rgba(18, 20, 43, 0.06);
 
   --tone-excellent: #059669;
   --tone-excellent-soft: #E7F8F1;
-  --tone-good: #2563EB;
+  --tone-good: var(--primary);
   --tone-good-soft: #E9F0FF;
   --tone-warning: #C2690B;
   --tone-warning-soft: #FEF3E2;
@@ -167,7 +167,7 @@
   border: 2px solid var(--sp-bg);
   background: #EF4444;
   color: #FFFFFF;
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   font-weight: 700;
   line-height: 13px;
   text-align: center;
@@ -182,7 +182,7 @@
   border-radius: 50%;
   background: var(--sp-gradient);
   color: #FFFFFF;
-  font-size: 0.8rem;
+  font-size: 0.8929rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -229,7 +229,7 @@
 }
 
 .tabLabel {
-  font-size: 0.6875rem;
+  font-size: 0.7857rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -316,7 +316,7 @@
   }
 
   .railBrand span {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     opacity: 0.8;
   }
 
@@ -364,7 +364,7 @@
   }
 
   .railProfileText span {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     opacity: 0.8;
   }
 
@@ -374,7 +374,7 @@
     padding: 6px 10px;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.14);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
   }
 
@@ -417,7 +417,7 @@
     border-radius: 999px;
     background: #EF4444;
     color: #FFFFFF;
-    font-size: 0.7rem;
+    font-size: 0.7857rem;
     font-weight: 700;
     text-align: center;
   }
@@ -441,7 +441,7 @@
     background: transparent;
     color: rgba(255, 255, 255, 0.85);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.9286rem;
     font-weight: 600;
     cursor: pointer;
     text-align: left;
@@ -467,7 +467,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #4F46E5 55%, #7C3AED 100%);
   color: #FFFFFF;
 }
 

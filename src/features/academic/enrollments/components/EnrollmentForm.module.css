@@ -36,7 +36,7 @@
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: var(--primary);
   border-radius: 2px;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -49,9 +49,9 @@
   top: -2px;
   width: 8px;
   height: 8px;
-  background: #F59E0B;
+  background: var(--primary);
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.4);
 }
 
 .progressSteps {
@@ -84,7 +84,7 @@
 }
 
 .progressStep.active:not(:last-child)::after {
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: var(--gradient-primary);
 }
 
 .progressStepCircle {
@@ -103,22 +103,22 @@
 }
 
 .progressStep.active .progressStepCircle {
-  background: #F59E0B;
-  border-color: #F59E0B;
+  background: var(--primary);
+  border-color: var(--primary);
   color: white;
-  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
 }
 
 .progressStep.current .progressStepCircle {
-  background: linear-gradient(135deg, #F59E0B, #D97706);
-  border-color: #D97706;
+  background: var(--gradient-primary);
+  border-color: var(--primary);
   color: white;
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 30px rgba(79, 70, 229, 0.4);
   transform: scale(1.1);
 }
 
 .progressStepLabel {
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--text-tertiary);
   font-weight: 500;
   text-align: center;
@@ -131,7 +131,7 @@
 }
 
 .progressStep.current .progressStepLabel {
-  color: #F59E0B;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -193,11 +193,11 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.1));
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(217, 119, 6, 0.1));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #F59E0B;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .stepDescription {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-secondary);
   margin: 2px 0 0;
 }
@@ -250,9 +250,9 @@
 }
 
 .studentTypeOption.active {
-  border-color: #F59E0B;
-  background: rgba(245, 158, 11, 0.05);
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+  border-color: var(--primary);
+  background: rgba(79, 70, 229, 0.05);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
 }
 
 .studentTypeOption.active .studentTypeCheck {
@@ -272,20 +272,20 @@
 }
 
 .studentTypeOption.active .studentTypeIcon {
-  background: #F59E0B;
+  background: var(--primary);
   color: white;
 }
 
 .studentTypeLabel {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .studentTypeDesc {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
   margin-top: 2px;
 }
@@ -295,7 +295,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  color: #F59E0B;
+  color: var(--primary);
 }
 
 /* ============================================================
@@ -320,8 +320,8 @@
 }
 
 .searchWrapper:focus-within {
-  border-color: #F59E0B;
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
 }
 
 .searchIcon {
@@ -334,7 +334,7 @@
   padding: 1rem 0;
   border: none;
   background: none;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
   outline: none;
 }
@@ -397,19 +397,19 @@
 }
 
 .searchResultName {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .searchResultNumber {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   font-family: 'Courier New', monospace;
 }
 
 .searchResultEmail {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-tertiary);
 }
 
@@ -447,11 +447,11 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -463,13 +463,13 @@
 }
 
 .selectedStudentName {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .selectedStudentNumber {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
   font-family: 'Courier New', monospace;
 }
@@ -526,7 +526,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
   cursor: pointer;
@@ -535,12 +535,12 @@
 .toggleLabel input[type="checkbox"] {
   width: 1.125rem;
   height: 1.125rem;
-  accent-color: #F59E0B;
+  accent-color: var(--primary);
   cursor: pointer;
 }
 
 .toggleHelp {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-tertiary);
   margin: 0;
   padding-left: 2rem;
@@ -570,7 +570,7 @@
   width: 24px;
   height: 24px;
   border: 3px solid var(--bg-secondary);
-  border-top: 3px solid #F59E0B;
+  border-top: 3px solid var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -598,11 +598,11 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -619,12 +619,12 @@
 }
 
 .accessRoleLabel {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
 .accessDescription {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.6;
@@ -635,7 +635,7 @@
 }
 
 .accessSubtext {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-tertiary);
 }
 
@@ -656,14 +656,14 @@
 }
 
 .accessMissingTitle {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 4px 0;
 }
 
 .accessMissingText {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   margin: 0 0 var(--spacing-md) 0;
 }
@@ -746,20 +746,20 @@
 }
 
 .credentialsStudentLabel {
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .credentialsStudentValue {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .credentialsSubtitle {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -789,7 +789,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -798,7 +798,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
   font-family: 'Courier New', monospace;
@@ -831,9 +831,9 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-md);
-  background: rgba(245, 158, 11, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   border-radius: var(--radius-md);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--warning);
 }
 
@@ -956,7 +956,7 @@
   }
 
   .progressStepLabel {
-    font-size: 0.563rem;
+    font-size: 0.7143rem;
   }
 
   .progressStep:not(:last-child)::after {
@@ -1001,7 +1001,7 @@
   }
 
   .stepDescription {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 
   .progressStepCircle {
@@ -1030,11 +1030,11 @@
   }
 
   .studentTypeLabel {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 
   .studentTypeDesc {
-    font-size: 0.688rem;
+    font-size: 0.7857rem;
   }
 
   .selectedStudentIcon {
@@ -1043,7 +1043,7 @@
   }
 
   .selectedStudentName {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 
   .accessRoleIcon {
@@ -1073,7 +1073,7 @@
   }
 
   .credentialsStudentValue {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
   }
 }
 
@@ -1082,7 +1082,7 @@
    ============================================================ */
 
 [data-theme="dark"] .stepIconWrapper {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.15));
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(217, 119, 6, 0.15));
 }
 
 [data-theme="dark"] .progressStep:not(:last-child)::after {
@@ -1102,7 +1102,7 @@
 }
 
 [data-theme="dark"] .studentTypeOption.active {
-  background: rgba(245, 158, 11, 0.1);
+  background: rgba(79, 70, 229, 0.1);
 }
 
 [data-theme="dark"] .studentTypeIcon {
@@ -1138,19 +1138,19 @@
 }
 
 [data-theme="dark"] .credentialsWarning {
-  background: rgba(245, 158, 11, 0.15);
+  background: rgba(79, 70, 229, 0.15);
 }
 
 [data-theme="dark"] .selectedStudentIcon {
-  background: linear-gradient(135deg, #D97706, #B45309);
+  background: var(--primary-soft);
 }
 
 [data-theme="dark"] .accessRoleIcon {
-  background: linear-gradient(135deg, #D97706, #B45309);
+  background: var(--primary-soft);
 }
 
 [data-theme="dark"] .toggleLabel input[type="checkbox"] {
-  accent-color: #F59E0B;
+  accent-color: var(--primary);
 }
 
 [data-theme="dark"] .stepContainer::-webkit-scrollbar-track {
@@ -1209,7 +1209,7 @@
 
 .textMuted {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
 }
 
 .textCenter {
@@ -1226,4 +1226,374 @@
 
 .mb-sm {
   margin-bottom: var(--spacing-sm);
+}
+/* === Fluxo curto de matrícula (3 passos) === */
+.sectionHeading {
+  font-size: 0.8214rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.optionalNote {
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border-color);
+}
+
+.accessSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--spacing-lg);
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.accessSummary svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.accessSummaryMissing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--spacing-lg);
+  font-size: 0.8929rem;
+  color: var(--text-primary);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--warning);
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.accessSummaryMissing svg {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+
+.accessSummaryMissing span {
+  flex: 1;
+}
+
+/* === Orbita: componentes de lista === */
+.searchWrapper {
+  height: 40px;
+  max-width: 440px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchWrapper:focus-within,
+[data-theme="dark"] .searchWrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.searchInput {
+  font-size: 0.9375rem;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Orbita: assistente em duas colunas (etapas à esquerda)
+   ============================================================ */
+.form {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  grid-template-areas:
+    "rail content"
+    "rail actions";
+  grid-template-rows: 1fr auto;
+  column-gap: 28px;
+  row-gap: 0;
+  min-height: 460px;
+}
+
+.form > .progressContainer {
+  grid-area: rail;
+  align-self: stretch;
+  margin: 0;
+  padding: 20px 14px;
+  border: none;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(139, 92, 246, 0.14), transparent 60%),
+    radial-gradient(100% 60% at 100% 100%, rgba(236, 72, 153, 0.08), transparent 60%),
+    var(--bg-secondary);
+  counter-reset: orbitaStep;
+}
+
+.form > .stepContainer {
+  grid-area: content;
+  min-width: 0;
+  padding: 4px 0 8px;
+}
+
+.form > .actions {
+  grid-area: actions;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* A barra horizontal duplicava as etapas */
+.form > .progressContainer .progressBar {
+  display: none;
+}
+
+.form > .progressContainer .progressSteps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.form > .progressContainer .progressSteps::before,
+.form > .progressContainer .progressSteps::after {
+  display: none;
+}
+
+.form > .progressContainer .progressStep {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-align: left;
+  counter-increment: orbitaStep;
+  cursor: default;
+  transition: background 0.15s ease;
+}
+
+/* Linha vertical entre etapas */
+.form > .progressContainer .progressStep:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 42px;
+  height: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border-color);
+}
+
+.form > .progressContainer .progressStep.active:not(.current)::after {
+  background: linear-gradient(var(--primary), #8B5CF6);
+}
+
+.form > .progressContainer .progressStep::before {
+  display: none;
+}
+
+.form > .progressContainer .progressStepCircle {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-strong, var(--border-color));
+  background: var(--bg-primary);
+  color: var(--text-tertiary);
+  box-shadow: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Número da etapa no lugar do ícone */
+.form > .progressContainer .progressStepCircle svg {
+  display: none;
+}
+
+.form > .progressContainer .progressStepCircle::after {
+  content: counter(orbitaStep);
+}
+
+.form > .progressContainer .progressStepLabel {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  white-space: normal;
+  max-width: none;
+  text-align: left;
+}
+
+.form > .progressContainer .progressStepLabel::before {
+  content: "Etapa " counter(orbitaStep);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+
+/* Concluída: visto e clicável */
+.form > .progressContainer .progressStep.active:not(.current) {
+  cursor: pointer;
+}
+
+.form > .progressContainer .progressStep.active:not(.current):hover {
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+.form > .progressContainer .progressStep.active:not(.current) .progressStepCircle {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+.form > .progressContainer .progressStep.active:not(.current) .progressStepCircle::after {
+  content: "✓";
+  font-size: 0.9375rem;
+}
+
+.form > .progressContainer .progressStep.active:not(.current) .progressStepLabel {
+  color: var(--text-primary);
+}
+
+/* Atual */
+.form > .progressContainer .progressStep.current {
+  background: var(--bg-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px -10px rgba(79, 70, 229, 0.45);
+}
+
+.form > .progressContainer .progressStep.current .progressStepCircle {
+  border-color: transparent;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(79, 70, 229, 0.8);
+  transform: none;
+}
+
+.form > .progressContainer .progressStep.current .progressStepLabel {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.form > .progressContainer .progressStep.current .progressStepLabel::before {
+  color: var(--primary);
+}
+
+/* Cabeçalho da etapa: título da coluna da direita, sem ícone nem linha */
+.form .stepHeader {
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+
+.form .stepIconWrapper {
+  display: none;
+}
+
+.form .stepTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.form .stepDescription {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.form .stepContent {
+  animation: orbitaStepIn 0.22s ease both;
+}
+
+@keyframes orbitaStepIn {
+  from { opacity: 0; transform: translateX(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Ecrãs estreitos: etapas numa faixa horizontal compacta */
+@media (max-width: 820px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "rail"
+      "content"
+      "actions";
+    grid-template-rows: auto 1fr auto;
+    row-gap: 16px;
+    min-height: 0;
+  }
+
+  .form > .progressContainer {
+    padding: 8px;
+  }
+
+  .form > .progressContainer .progressSteps {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+
+  .form > .progressContainer .progressStep {
+    width: auto;
+    flex: none;
+    padding: 6px 10px 6px 6px;
+    gap: 8px;
+  }
+
+  .form > .progressContainer .progressStep:not(:last-child)::after {
+    display: none;
+  }
+
+  .form > .progressContainer .progressStepCircle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .form > .progressContainer .progressStepLabel::before {
+    display: none;
+  }
+
+  .form > .progressContainer .progressStep:not(.current) .progressStepLabel {
+    display: none;
+  }
+}
+
+/* Sem etapas (ex.: edição): uma só coluna */
+.form:not(:has(> .progressContainer)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "content"
+    "actions";
+  min-height: 0;
 }

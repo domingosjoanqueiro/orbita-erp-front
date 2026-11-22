@@ -37,6 +37,7 @@ import { EnrollmentForm } from '@/features/academic/enrollments/components/Enrol
 import { studentService } from '@/features/academic/students/services/student.service';
 import type { Enrollment, EnrollmentFilters } from '@/features/academic/enrollments/types/enrollment.types';
 import type { Class } from '@/features/academic/students/types/student.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -175,7 +176,7 @@ export default function EnrollmentsPage() {
       startLoading();
       if (type === 'delete') {
         await enrollmentService.remove(uuid!);
-        showSuccess('Matrícula excluída', `Matrícula ${name} foi removida`);
+        showSuccess('Matrícula eliminada', `Matrícula ${name} foi removida`);
       } else if (type === 'toggle') {
         await enrollmentService.toggleStatus(uuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
@@ -203,7 +204,7 @@ export default function EnrollmentsPage() {
   const columns = [
     {
       key: 'student',
-      header: 'Estudante',
+      header: 'Aluno',
       render: (item: Enrollment) => (
         <div className={styles.studentCell}>
           <User size={14} />
@@ -267,7 +268,7 @@ export default function EnrollmentsPage() {
           <button
             className={styles.actionButton}
             onClick={() => handleDelete(item)}
-            title="Excluir"
+            title="Eliminar"
           >
             <Trash2 size={16} className={styles.actionDanger} />
           </button>
@@ -337,7 +338,7 @@ export default function EnrollmentsPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(enrollment)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -361,7 +362,7 @@ export default function EnrollmentsPage() {
                   </span>
                 </div>
                 <div className={styles.infoItem}>
-                  <span className={styles.infoLabel}>Estudante</span>
+                  <span className={styles.infoLabel}>Aluno</span>
                   <span className={styles.infoValue}>
                     <User size={14} />
                     {enrollment.student?.studentNumber || '-'}
@@ -407,7 +408,7 @@ export default function EnrollmentsPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Matrículas</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -432,7 +433,7 @@ export default function EnrollmentsPage() {
           <div>
             <h1 className={styles.title}>Matrículas</h1>
             <p className={styles.subtitle}>
-              Gerencie as matrículas dos estudantes
+              Gestão das matrículas dos alunos
             </p>
           </div>
           <span className={styles.totalCount}>{total} matrículas</span>
@@ -535,20 +536,35 @@ export default function EnrollmentsPage() {
         {viewMode === 'cards' ? renderCardsView() : renderTableView()}
       </div>
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="matrículas"
+          />
+        </div>
+      )}
+
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
         onClose={() => setConfirmDialog({ isOpen: false, type: 'delete' })}
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Matrícula'
+            ? 'Eliminar Matrícula'
             : confirmDialog.isActive
             ? 'Desativar Matrícula'
             : 'Ativar Matrícula'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a matrícula "${confirmDialog.name}"?`
+            ? `Tem certeza que deseja eliminar a matrícula "${confirmDialog.name}"?`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar a matrícula "${confirmDialog.name}"?`
             : `Tem certeza que deseja ativar a matrícula "${confirmDialog.name}"?`
@@ -556,7 +572,7 @@ export default function EnrollmentsPage() {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'
@@ -572,7 +588,7 @@ export default function EnrollmentsPage() {
           setIsEditing(false);
         }}
         title={isEditing ? 'Editar Matrícula' : 'Nova Matrícula'}
-        size="lg"
+        size="xl"
       >
         <EnrollmentForm
           enrollmentToEdit={editingEnrollment}

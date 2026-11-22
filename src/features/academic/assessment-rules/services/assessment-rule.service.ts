@@ -38,7 +38,7 @@ class AssessmentRuleService extends ApiService {
         };
     }
 
-    // ✅ Buscar regra por UUID
+    // ✅ Procurar regra por UUID
     async getByUuid(uuid: string): Promise<AssessmentRule> {
         const response = await this.get<any>(`${this.basePath}/${uuid}`);
         return extractApiData<AssessmentRule>(response);
@@ -67,7 +67,7 @@ class AssessmentRuleService extends ApiService {
         await this.delete<void>(`${this.basePath}/${uuid}`);
     }
 
-    // ✅ Buscar programas para o filtro
+    // ✅ Procurar programas para o filtro
     async getPrograms(): Promise<ProgramOption[]> {
         // Só programas ativos: o backend rejeita regras em programas inativos
         const response = await this.get<any>('/programs', { params: { limit: 100, status: true } });

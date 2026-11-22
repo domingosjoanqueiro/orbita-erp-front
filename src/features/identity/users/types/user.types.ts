@@ -1,49 +1,52 @@
+// Utilizador da escola, tal como a API o devolve (GET /users)
 export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  roleId: string;
-  role?: {
-    id: string;
-    name: string;
-    permissions: Permission[];
-  };
-  companyId: string;
+  id: number;
+  uuid: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone: string | null;
+  avatar: string | null;
+  username: string;
   isActive: boolean;
-  mustChangePassword: boolean;
+  lastLoginAt: string | null;
   createdAt: string;
-  updatedAt: string;
 }
 
-export interface Permission {
-  id: string;
+export interface UserRoleSummary {
+  uuid: string;
   name: string;
-  description?: string;
-  resource: string;
-  action: string;
+  description: string | null;
 }
 
 export interface CreateUserDTO {
-  name: string;
+  firstName: string;
+  lastName: string;
+  username: string;
   email: string;
+  phone?: string;
   password: string;
-  roleId: string;
-  companyId: string;
 }
 
 export interface UpdateUserDTO {
-  name?: string;
-  email?: string;
-  roleId?: string;
-  isActive?: boolean;
+  firstName: string;
+  lastName: string;
+  username: string;
+  email: string;
+  phone?: string;
 }
 
 export interface UserFilters {
   search?: string;
-  roleId?: string;
-  companyId?: string;
   isActive?: boolean;
   page?: number;
   limit?: number;
+}
+
+export interface UserListResult {
+  data: User[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }

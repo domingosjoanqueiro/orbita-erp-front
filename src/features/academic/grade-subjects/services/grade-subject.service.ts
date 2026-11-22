@@ -29,7 +29,6 @@ class GradeSubjectService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
     
-    console.log('📥 GradeSubjectService.getAll - Resposta:', response);
     const extracted = extractApiList<GradeSubjectWithDetails>(response);
     return {
       data: extracted.data,
@@ -72,25 +71,19 @@ class GradeSubjectService extends ApiService {
 
   // ✅ Bulk Create com carga horária individual
   async bulkCreateWithWorkload(data: BulkCreateWithWorkloadRequest): Promise<any> {
-    console.log("📤 BULK CREATE WITH WORKLOAD:", data);
     const response = await this.post<any>(`${this.basePath}/bulk-with-workload`, data);
-    console.log("📥 BULK CREATE WITH WORKLOAD RESPONSE:", response);
     return extractApiData<any>(response);
   }
 
   // ✅ Bulk Create simples
   async bulkCreate(data: BulkCreateGradeSubjectRequest): Promise<any> {
-    console.log("📤 BULK CREATE:", data);
     const response = await this.post<any>(`${this.basePath}/bulk`, data);
-    console.log("📥 BULK CREATE RESPONSE:", response);
     return extractApiData<any>(response);
   }
 
   // ✅ Bulk Remove
   async bulkRemove(data: BulkRemoveGradeSubjectRequest): Promise<any> {
-    console.log("📤 BULK REMOVE:", data);
     const response = await this.post<any>(`${this.basePath}/bulk-remove`, data);
-    console.log("📥 BULK REMOVE RESPONSE:", response);
     return extractApiData<any>(response);
   }
 

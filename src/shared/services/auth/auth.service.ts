@@ -49,10 +49,8 @@ class AuthService extends ApiService {
   
 
   async login(data: LoginRequest): Promise<LoginResponse> {
-    console.log('📤 AuthService.login chamado com:', data);
     try {
       const response = await this.post<LoginResponse>(`${this.basePath}/login`, data);
-      console.log('📥 AuthService.login resposta:', response);
       return response;
     } catch (error) {
       console.error('❌ AuthService.login erro:', error);
@@ -65,10 +63,6 @@ class AuthService extends ApiService {
   }
 
   async changePassword(data: ChangePasswordRequest): Promise<{ success: boolean; message: string }> {
-    console.log(
-    "📤 CHANGE PASSWORD PAYLOAD:",
-    data
-  );
     return this.post<{ success: boolean; message: string }>(`${this.basePath}/change-password`, data);
   }
 

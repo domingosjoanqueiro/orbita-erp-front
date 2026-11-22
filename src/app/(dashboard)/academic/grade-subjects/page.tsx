@@ -34,6 +34,7 @@ import { GradeSubjectManager } from '@/features/academic/grade-subjects/componen
 import { academicYearService } from '@/features/academic/academic-years/services/academic-year.service';
 import type { AcademicYear } from '@/features/academic/academic-years/types/academic-year.types';
 import type { GradeSubjectWithDetails, GradeSubjectFilters } from '@/features/academic/grade-subjects/types/grade-subject.types';
+import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table' | 'grouped';
@@ -85,6 +86,8 @@ export default function GradeSubjectsPage() {
     const [groupedAssociations, setGroupedAssociations] = useState<GroupedGrade[]>([]);
     const [grades, setGrades] = useState<Grade[]>([]);
     const [total, setTotal] = useState(0);
+    // Motivo de a lista estar vazia quando a API responde 404 (ex.: sem ano letivo ativo)
+    const [emptyReason, setEmptyReason] = useState<string | null>(null);
     const [filters, setFilters] = useState<GradeSubjectFilters>({
         page: 1,
         limit: 100,
@@ -156,12 +159,17 @@ export default function GradeSubjectsPage() {
             }));
             setAssociations(mappedData);
             setTotal(response?.total || 0);
+            setEmptyReason(null);
 
             const grouped = groupByGrade(mappedData);
             setGroupedAssociations(grouped);
         } catch (error: any) {
-            console.error('Erro ao carregar associações:', error);
-            showError('Erro', 'Não foi possível carregar as associações');
+            if (error?.response?.status === 404) {
+                // Estado normal numa escola nova: explica no estado vazio em vez de mostrar erro
+                setEmptyReason(getApiErrorMessage(error));
+            } else {
+                showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar as associações'));
+            }
             setAssociations([]);
             setTotal(0);
         } finally {
@@ -189,7 +197,7 @@ export default function GradeSubjectsPage() {
         });
 
         return Array.from(gradeMap.values()).sort((a, b) =>
-            a.gradeName.localeCompare(b.gradeName)
+            a.gradeName.localeCompare(b.gradeName, 'pt', { numeric: true }) // 7ª antes de 10ª
         );
     };
 
@@ -326,7 +334,7 @@ export default function GradeSubjectsPage() {
                                         {group.subjects.length} disciplinas
                                     </Badge>
 
-                                    {/* Botão Gerenciar - Apenas Ícone */}
+                                    {/* Botão Gerir - Apenas Ícone */}
                                     <button
                                         className={styles.gradeGroupManageBtn}
                                         onClick={(e) => {
@@ -335,7 +343,7 @@ export default function GradeSubjectsPage() {
                                                 handleOpenManager(grade);
                                             }
                                         }}
-                                        title="Gerenciar disciplinas desta classe"
+                                        title="Gerir disciplinas desta classe"
                                     >
                                         <Plus size={14} />
                                     </button>
@@ -394,7 +402,7 @@ export default function GradeSubjectsPage() {
                                                     <button
                                                         className={styles.subjectItemAction}
                                                         onClick={() => handleDelete(subject)}
-                                                        title="Excluir"
+                                                        title="Eliminar"
                                                     >
                                                         <Trash2 size={14} className={styles.actionDanger} />
                                                     </button>
@@ -418,7 +426,9 @@ export default function GradeSubjectsPage() {
             </div>
             <h3 className={styles.emptyTitle}>Nenhuma associação</h3>
             <p className={styles.emptySubtext}>
-                {searchTerm || filters.gradeUuid || filters.isActive !== undefined
+                {emptyReason
+                    ? `${emptyReason} Crie ou ative um ano letivo em Anos Letivos.`
+                    : searchTerm || filters.gradeUuid || filters.isActive !== undefined
                     ? 'Tente ajustar seus filtros para encontrar o que procura'
                     : 'Associe disciplinas a uma classe para começar'}
             </p>
@@ -490,7 +500,7 @@ export default function GradeSubjectsPage() {
                     <button
                         className={styles.actionButton}
                         onClick={() => handleDelete(item)}
-                        title="Excluir"
+                        title="Eliminar"
                     >
                         <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -535,7 +545,7 @@ export default function GradeSubjectsPage() {
                                 <button
                                     className={styles.iconButton}
                                     onClick={() => handleDelete(association)}
-                                    title="Excluir"
+                                    title="Eliminar"
                                 >
                                     <Trash2 size={16} className={styles.actionDanger} />
                                 </button>
@@ -597,7 +607,7 @@ export default function GradeSubjectsPage() {
                 <div className={styles.header}>
                     <div>
                         <h1 className={styles.title}>Associações Classe-Disciplina</h1>
-                        <p className={styles.subtitle}>Carregando...</p>
+                        <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -623,7 +633,7 @@ export default function GradeSubjectsPage() {
                     <div>
                         <h1 className={styles.title}>Associações Classe-Disciplina</h1>
                         <p className={styles.subtitle}>
-                            Gerencie quais disciplinas estão associadas a cada classe
+                            Defina quais disciplinas estão associadas a cada classe
                         </p>
                     </div>
                     <span className={styles.totalCount}>{total} associações</span>
@@ -788,7 +798,7 @@ export default function GradeSubjectsPage() {
             >
                 <div className={styles.classSelector}>
                     <p className={styles.classSelectorHelp}>
-                        Selecione uma classe para gerenciar suas disciplinas
+                        Selecione uma classe para gerir suas disciplinas
                     </p>
 
                     <Select
@@ -827,7 +837,7 @@ export default function GradeSubjectsPage() {
             <Modal
                 isOpen={isModalOpen}
                 onClose={handleCloseManager}
-                title={`Gerenciar Disciplinas - ${selectedGradeName || ''}`}
+                title={`Gerir Disciplinas - ${selectedGradeName || ''}`}
                 size="lg"
             >
                 {isModalOpen && selectedGradeUuid && (

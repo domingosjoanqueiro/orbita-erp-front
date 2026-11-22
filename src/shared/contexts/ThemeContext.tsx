@@ -14,16 +14,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>('light');
 
+  // O script no <head> (app/layout.tsx) já aplicou o tema; aqui só se sincroniza o estado
   useEffect(() => {
-    // Recuperar tema do localStorage
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark');
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    const applied = document.documentElement.getAttribute('data-theme');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- o tema vem do DOM/localStorage, só disponível no navegador
+    if (applied === 'dark' || applied === 'light') setTheme(applied);
   }, []);
 
   const toggleTheme = () => {

@@ -17,7 +17,6 @@ class CompanyInfoService extends ApiService {
   async getInfo(): Promise<CompanyInfo> {
     const response = await this.get<ApiResponse<CompanyInfo>>(`${this.basePath}/settings`);
     // A resposta pode ser { success, message, data } ou diretamente o objeto
-    console.log('📥 companyInfoService.getInfo response:', response);
     return (response as any)?.data || response;
   }
 

@@ -69,7 +69,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   margin-bottom: var(--spacing-md);
 }
 
@@ -86,7 +86,7 @@
 
 .subtitle {
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   margin-bottom: var(--spacing-md);
 }
 
@@ -103,12 +103,12 @@
 .userName {
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .userEmail {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
 }
 
 .form {
@@ -124,7 +124,7 @@
 }
 
 .label {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
 }
@@ -172,7 +172,7 @@
 }
 
 .strengthLabel {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .requirementsTitle {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: var(--spacing-xs);
@@ -204,7 +204,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
   transition: color 0.3s ease;
 }
@@ -233,7 +233,7 @@
   color: #991B1B;
   border-radius: var(--radius-sm);
   border: 1px solid #FECACA;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .errorIcon {
@@ -262,7 +262,7 @@
 }
 
 .footerText {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-tertiary);
 }
 
@@ -294,7 +294,7 @@
 
 .successMessage {
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   margin-bottom: var(--spacing-md);
 }
 
@@ -373,7 +373,7 @@
 }
 
 [data-theme="dark"] .iconWrapper {
-  background: rgba(37, 99, 235, 0.2);
+  background: rgba(79, 70, 229, 0.2);
 }
 
 [data-theme="dark"] .successIcon {

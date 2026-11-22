@@ -45,19 +45,14 @@ class ProgramService extends ApiService {
   }
 
  async create(data: CreateProgramRequest): Promise<Program> {
-  console.log('📤 ProgramService.create - Dados recebidos:', JSON.stringify(data, null, 2));
-  console.log('📤 ProgramService.create - schoolLevelId:', data.schoolLevelId, 'tipo:', typeof data.schoolLevelId);
   
   const response = await this.post<any>(`${this.basePath}`, data);
-  console.log('📥 ProgramService.create - Resposta:', response);
   return extractApiData<Program>(response);
 }
 
 
   async update(uuid: string, data: UpdateProgramRequest): Promise<Program> {
-    console.log('📤 ProgramService.update - Dados recebidos:', data);
     const response = await this.patch<any>(`${this.basePath}/${uuid}`, data);
-    console.log('📥 ProgramService.update - Resposta:', response);
     return extractApiData<Program>(response);
   }
 

@@ -32,6 +32,7 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { subjectService } from '@/features/academic/subjects/services/subject.service';
 import { SubjectForm } from '@/features/academic/subjects/components/SubjectForm';
 import type { Subject, SubjectFilters } from '@/features/academic/subjects/types/subject.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -144,7 +145,7 @@ export default function SubjectsPage() {
       startLoading();
       if (type === 'delete') {
         await subjectService.remove(uuid!);
-        showSuccess('Disciplina excluída', `Disciplina ${name} foi removida`);
+        showSuccess('Disciplina eliminada', `Disciplina ${name} foi removida`);
       } else if (type === 'toggle') {
         await subjectService.toggleStatus(uuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
@@ -235,7 +236,7 @@ export default function SubjectsPage() {
           <button
             className={styles.actionButton}
             onClick={() => handleDelete(item)}
-            title="Excluir"
+            title="Eliminar"
           >
             <Trash2 size={16} className={styles.actionDanger} />
           </button>
@@ -304,7 +305,7 @@ export default function SubjectsPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(subject)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -356,7 +357,7 @@ export default function SubjectsPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Disciplinas</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -382,7 +383,7 @@ export default function SubjectsPage() {
           <div>
             <h1 className={styles.title}>Disciplinas</h1>
             <p className={styles.subtitle}>
-              Gerencie as disciplinas da instituição
+              Gestão das disciplinas da instituição
             </p>
           </div>
           <span className={styles.totalCount}>{total} disciplinas</span>
@@ -475,6 +476,21 @@ export default function SubjectsPage() {
         {viewMode === 'cards' ? renderCardsView() : renderTableView()}
       </div>
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="disciplinas"
+          />
+        </div>
+      )}
+
       {/* Confirm Dialog */}
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
@@ -482,14 +498,14 @@ export default function SubjectsPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Disciplina'
+            ? 'Eliminar Disciplina'
             : confirmDialog.isActive
             ? 'Desativar Disciplina'
             : 'Ativar Disciplina'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a disciplina "${confirmDialog.name}"?`
+            ? `Tem certeza que deseja eliminar a disciplina "${confirmDialog.name}"?`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar a disciplina "${confirmDialog.name}"?`
             : `Tem certeza que deseja ativar a disciplina "${confirmDialog.name}"?`
@@ -497,7 +513,7 @@ export default function SubjectsPage() {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'

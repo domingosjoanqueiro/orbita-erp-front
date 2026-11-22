@@ -43,7 +43,7 @@
 }
 
 .fieldHint {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     margin: 0;
 }
@@ -53,7 +53,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 500;
     color: var(--text-primary);
     cursor: pointer;
@@ -67,7 +67,7 @@
 }
 
 .toggleHelp {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     margin: 0;
     padding-left: 2rem;
@@ -89,7 +89,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
     font-weight: 600;
     color: var(--text-primary);
 }
@@ -111,7 +111,7 @@
 }
 
 .weightSummaryLabel {
-    font-size: 0.625rem;
+    font-size: 0.7143rem;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -119,7 +119,7 @@
 }
 
 .weightSummaryValue {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 600;
     color: var(--text-primary);
     display: flex;
@@ -128,7 +128,7 @@
 }
 
 .weightSummaryWarning {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
     color: var(--warning);
     margin: 0;
     padding: var(--spacing-xs) var(--spacing-sm);
@@ -137,7 +137,7 @@
 }
 
 .weightSummaryHint {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     margin: 0;
     padding: var(--spacing-xs) var(--spacing-sm);

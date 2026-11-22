@@ -39,9 +39,3 @@ export const env = {
   },
 } as const;
 
-// Validação do ambiente
-if (typeof window !== 'undefined') {
-  console.log(`🚀 ${env.app.name} v${env.app.version} - ${env.app.env}`);
-  console.log(`📍 API: ${env.api.url}`);
-  console.log(`🌍 ${env.mozambique.defaultCountry} - ${env.mozambique.defaultCurrency}`);
-}

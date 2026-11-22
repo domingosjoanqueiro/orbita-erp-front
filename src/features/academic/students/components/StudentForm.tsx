@@ -91,7 +91,7 @@ const STEPS: Step[] = [
         id: 'personal',
         title: 'Dados Pessoais',
         icon: User,
-        description: 'Informações básicas do estudante',
+        description: 'Informações básicas do aluno',
     },
     {
         id: 'contact',
@@ -115,7 +115,7 @@ const STEPS: Step[] = [
         id: 'access',
         title: 'Acesso ao Sistema',
         icon: Shield,
-        description: 'Perfil de acesso do estudante',
+        description: 'Perfil de acesso do aluno',
     },
 ];
 
@@ -213,14 +213,14 @@ const CredentialsModal: React.FC<CredentialsModalProps> = ({
     };
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} title="Estudante Cadastrado!" size="md">
+        <Modal isOpen={isOpen} onClose={onClose} title="Aluno Registado!" size="md">
             <div className={styles.credentialsModal}>
                 <div className={styles.credentialsSuccessIcon}>
                     <CheckCircle size={48} className={styles.credentialsSuccessIconSvg} />
                 </div>
 
                 <h3 className={styles.credentialsTitle}>
-                    Estudante {studentName} cadastrado com sucesso!
+                    Aluno {studentName} registado com sucesso!
                 </h3>
 
                 <div className={styles.credentialsInfo}>
@@ -274,7 +274,7 @@ const CredentialsModal: React.FC<CredentialsModalProps> = ({
 
                     <div className={styles.credentialsWarning}>
                         <AlertCircle size={16} />
-                        <span>O estudante deverá alterar a senha no primeiro acesso.</span>
+                        <span>O aluno deverá alterar a senha no primeiro acesso.</span>
                     </div>
 
                     <Button
@@ -465,7 +465,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
     const handleNext = async () => {
         if (currentStep === 4) {
             if (!studentRole) {
-                showError('Configuração necessária', 'A Role de Estudante ainda não foi configurada para esta empresa.');
+                showError('Configuração necessária', 'A Perfil de aluno ainda não foi configurada para esta escola.');
                 return;
             }
         }
@@ -556,10 +556,10 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                 delete updatePayload.isActive;
                 
                 response = await studentService.update(student.uuid, updatePayload);
-                showSuccess('Estudante atualizado', `Estudante ${response.firstName} ${response.lastName} foi atualizado`);
+                showSuccess('Aluno atualizado', `Aluno ${response.firstName} ${response.lastName} foi atualizado`);
             } else {
                 response = await studentService.create(payload);
-                showSuccess('Estudante criado', `Estudante ${response.firstName} ${response.lastName} foi criado com sucesso`);
+                showSuccess('Aluno criado', `Aluno ${response.firstName} ${response.lastName} foi criado com sucesso`);
                 if (response.credentials) {
                     setCredentials(response.credentials);
                     setShowCredentialsModal(true);
@@ -577,7 +577,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                 firstField ? 'Verifique os campos' : 'Erro',
                 firstField
                     ? `${firstField}: ${apiFieldErrors[firstField]}`
-                    : getApiErrorMessage(error, 'Erro ao guardar o estudante. Tente novamente.')
+                    : getApiErrorMessage(error, 'Erro ao guardar o aluno. Tente novamente.')
             );
         } finally {
             setIsSubmitting(false);
@@ -641,7 +641,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
 
                             <div className={styles.field}>
                                 <Input
-                                    label="Nome do Meio"
+                                    label="Segundo nome"
                                     placeholder="Ex: Carlos"
                                     leftIcon={<User size={16} />}
                                     value={watchedValues.middleName || ''}
@@ -698,7 +698,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                                 <Input
                                     label="Email"
                                     type="email"
-                                    placeholder="Ex: estudante@email.com"
+                                    placeholder="Ex: aluno@email.com"
                                     leftIcon={<Mail size={16} />}
                                     value={watchedValues.email || ''}
                                     onChange={(e) => setValue('email', e.target.value)}
@@ -920,7 +920,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
 
                             <div className={styles.field}>
                                 <Select
-                                    label="Status do Estudante *"
+                                    label="Status do Aluno *"
                                     options={STUDENT_STATUS_OPTIONS}
                                     value={watchedValues.studentStatus || 'ACTIVE'}
                                     onChange={(e) => setValue('studentStatus', e.target.value as StudentStatus)}
@@ -933,7 +933,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                             <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
                                 <Textarea
                                     label="Observações"
-                                    placeholder="Observações adicionais sobre o estudante"
+                                    placeholder="Observações adicionais sobre o aluno"
                                     value={watchedValues.remarks || ''}
                                     onChange={(e) => setValue('remarks', e.target.value)}
                                     fullWidth
@@ -949,10 +949,10 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                                         checked={watchedValues.isActive ?? true}
                                         onChange={(e) => setValue('isActive', e.target.checked)}
                                     />
-                                    <span>Estudante Ativo</span>
+                                    <span>Aluno Ativo</span>
                                 </label>
                                 <p className={styles.toggleHelp}>
-                                    Estudantes inativos não aparecem nas listas do sistema
+                                    Alunos inativos não aparecem nas listas do sistema
                                 </p>
                             </div>
                         </div>
@@ -976,7 +976,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                             {isLoadingConfig ? (
                                 <div className={styles.accessLoading}>
                                     <div className={styles.spinner} />
-                                    <span>Carregando configuração...</span>
+                                    <span>A carregar configuração...</span>
                                 </div>
                             ) : studentRole ? (
                                 <>
@@ -986,14 +986,14 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                                         </div>
                                         <div className={styles.accessRoleInfo}>
                                             <span className={styles.accessRoleName}>{studentRole.name}</span>
-                                            <span className={styles.accessRoleLabel}>Perfil do Estudante</span>
+                                            <span className={styles.accessRoleLabel}>Perfil do Aluno</span>
                                         </div>
                                     </div>
                                     <p className={styles.accessDescription}>
-                                        Este estudante será cadastrado com o perfil <strong>{studentRole.name}</strong>.
+                                        Este aluno será registado com o perfil <strong>{studentRole.name}</strong>.
                                         <br />
                                         <span className={styles.accessSubtext}>
-                                            Perfil definido pela Configuração Académica da empresa.
+                                            Perfil definido pela Configuração Académica da escola.
                                         </span>
                                     </p>
                                 </>
@@ -1005,7 +1005,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                                     <div>
                                         <h4 className={styles.accessMissingTitle}>Configuração necessária</h4>
                                         <p className={styles.accessMissingText}>
-                                            A Role de Estudante ainda não foi configurada para esta empresa.
+                                            A Perfil de aluno ainda não foi configurada para esta escola.
                                         </p>
                                         <Button
                                             variant="primary"
@@ -1174,7 +1174,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                             isLoading={isSubmitting || isFormSubmitting}
                             disabled={isSubmitting || isFormSubmitting || isNextDisabled()}
                         >
-                            {isLastStep ? (isEditing ? 'Atualizar' : 'Cadastrar') : 'Próximo'}
+                            {isLastStep ? (isEditing ? 'Atualizar' : 'Registar') : 'Próximo'}
                         </Button>
                     </div>
                 </div>

@@ -93,7 +93,7 @@
 
 .iconInfo {
   color: var(--primary);
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
 }
 
 .title {
@@ -104,7 +104,7 @@
 }
 
 .message {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.6;
@@ -135,4 +135,87 @@
   .actions button {
     min-width: 100%;
   }
+}
+/* ============================================================
+   Orbita: confirmação
+   ============================================================ */
+.overlay {
+  background: rgba(17, 18, 24, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+  padding: 28px 28px 24px;
+  max-width: 420px;
+  animation: orbitaConfirmIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes orbitaConfirmIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.iconWrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  background: var(--primary-soft);
+}
+
+.iconWrapper:has(.iconDanger) {
+  background: rgba(239, 68, 68, 0.1);
+  box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.05);
+}
+
+.iconWrapper:has(.iconWarning) {
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.05);
+}
+
+.title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.message {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.actions {
+  margin-top: 8px;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+  height: 40px;
+}
+
+.closeButton {
+  border-radius: 8px;
+}
+
+.iconDanger,
+.iconWarning,
+.iconInfo {
+  background: none !important;
+  padding: 0 !important;
+  width: 24px;
+  height: 24px;
 }

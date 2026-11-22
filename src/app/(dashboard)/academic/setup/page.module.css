@@ -1,0 +1,348 @@
+.page {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Cabeçalho compacto (igual ao das outras páginas de gestão) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.headerIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+}
+
+.refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.8929rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.refresh:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Progresso */
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summaryLabel {
+  font-size: 0.7857rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.summaryValue {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.progressTrack {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--success);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.nextAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8929rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nextAction:hover {
+  background: var(--primary-hover);
+}
+
+.tip {
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  border-left: 3px solid var(--info);
+  background: var(--primary-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.tip a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Passos (lista tipo tabela) */
+.steps {
+  list-style: none;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 28px 32px minmax(0, 1fr) minmax(160px, 260px) 24px 16px;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 12px var(--spacing-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+a.step:hover {
+  background: var(--bg-hover);
+}
+
+a.step:hover .chevron {
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.stepNext {
+  background: var(--primary-soft);
+}
+
+.stepLocked {
+  opacity: 0.55;
+  grid-template-columns: 28px 32px minmax(0, 1fr) minmax(160px, 260px) 24px;
+}
+
+.stepNumber {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8214rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stepDone .stepNumber {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.stepIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9286rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stepDesc {
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+}
+
+.optional,
+.nextBadge {
+  font-size: 0.7143rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.optional {
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-color);
+}
+
+.nextBadge {
+  color: #fff;
+  background: var(--primary);
+}
+
+.stepStatus {
+  font-size: 0.8929rem;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skeleton {
+  display: inline-block;
+  width: 120px;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.stepState {
+  display: flex;
+}
+
+.iconDone {
+  color: var(--success);
+}
+
+.iconTodo {
+  color: var(--text-tertiary);
+}
+
+.iconLocked {
+  color: var(--text-tertiary);
+}
+
+.chevron {
+  color: var(--text-tertiary);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .step,
+  .stepLocked {
+    grid-template-columns: 28px minmax(0, 1fr) 24px;
+  }
+
+  .stepIcon,
+  .stepStatus,
+  .chevron {
+    display: none;
+  }
+}
+
+/* === Orbita: página === */
+.headerIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+  color: var(--area-tone, #4F46E5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-tone, #4F46E5) 18%, transparent);
+}
+
+.headerIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.title {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}

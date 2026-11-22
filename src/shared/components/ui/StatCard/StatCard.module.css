@@ -26,7 +26,7 @@
 }
 
 .card.blue .glow {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.06), transparent 70%);
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.06), transparent 70%);
 }
 
 .card.green .glow {
@@ -103,14 +103,13 @@
 
 /* Hover effects */
 .card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 12px 40px var(--shadow-color);
   border-color: var(--primary-light);
 }
 
 .card.blue:hover {
-  border-color: rgba(37, 99, 235, 0.3);
-  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.12);
+  border-color: rgba(79, 70, 229, 0.3);
+  box-shadow: 0 12px 40px rgba(79, 70, 229, 0.12);
 }
 
 .card.green:hover {
@@ -167,7 +166,7 @@
 }
 
 .title {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -175,7 +174,7 @@
 }
 
 .subtitle {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-tertiary);
 }
 
@@ -196,7 +195,7 @@
 }
 
 .iconWrapper.blue {
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   color: var(--primary);
 }
 
@@ -257,7 +256,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
@@ -296,7 +295,7 @@
 }
 
 .trendLabel {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   margin-top: 2px;
 }
@@ -356,7 +355,7 @@
 
 /* Dark theme */
 [data-theme="dark"] .card.blue:hover {
-  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 12px 40px rgba(79, 70, 229, 0.2);
 }
 
 [data-theme="dark"] .card.green:hover {
@@ -401,6 +400,150 @@
   }
 
   .title {
-    font-size: 0.688rem;
+    font-size: 0.7857rem;
   }
 }
+/* ============================================================
+   Sistema: indicador sóbrio (sem brilho, linha decorativa nem animação)
+   ============================================================ */
+.card {
+  min-height: 0;
+  padding: 14px 16px;
+  transition: border-color var(--transition-fast);
+}
+
+.glow,
+.decorativeLine,
+.shimmer {
+  display: none;
+}
+
+.card:hover,
+.card.blue:hover,
+.card.green:hover,
+.card.purple:hover,
+.card.orange:hover,
+.card.red:hover,
+.card.pink:hover,
+.card.teal:hover {
+  box-shadow: none;
+  border-color: var(--border-strong);
+}
+
+.card:hover .iconWrapper,
+.card.clickable:active {
+  transform: none;
+}
+
+.iconWrapper {
+  width: 30px;
+  height: 30px;
+}
+
+.iconWrapper svg {
+  width: 16px;
+  height: 16px;
+}
+
+.title {
+  font-size: 0.8214rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  font-size: 1.7143rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.trend {
+  animation: none;
+}
+
+/* ============================================================
+   Orbita: cartão de indicador
+   ============================================================ */
+.card {
+  padding: 18px 20px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  gap: 6px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover,
+.card.blue:hover,
+.card.green:hover,
+.card.purple:hover,
+.card.orange:hover,
+.card.red:hover,
+.card.pink:hover,
+.card.teal:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+/* ícone em gradiente com a cor do indicador */
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff !important;
+}
+
+.iconWrapper svg {
+  width: 19px;
+  height: 19px;
+}
+
+.iconWrapper.blue { background: linear-gradient(135deg, #6366F1, #4F46E5); box-shadow: 0 6px 14px -5px rgba(79, 70, 229, 0.55); }
+.iconWrapper.green { background: linear-gradient(135deg, #34D399, #059669); box-shadow: 0 6px 14px -5px rgba(5, 150, 105, 0.5); }
+.iconWrapper.purple { background: linear-gradient(135deg, #A78BFA, #7C3AED); box-shadow: 0 6px 14px -5px rgba(124, 58, 237, 0.5); }
+.iconWrapper.orange { background: linear-gradient(135deg, #FBBF24, #EA580C); box-shadow: 0 6px 14px -5px rgba(234, 88, 12, 0.45); }
+.iconWrapper.red { background: linear-gradient(135deg, #F87171, #DC2626); box-shadow: 0 6px 14px -5px rgba(220, 38, 38, 0.45); }
+.iconWrapper.pink { background: linear-gradient(135deg, #F472B6, #DB2777); box-shadow: 0 6px 14px -5px rgba(219, 39, 119, 0.45); }
+.iconWrapper.teal { background: linear-gradient(135deg, #2DD4BF, #0D9488); box-shadow: 0 6px 14px -5px rgba(13, 148, 136, 0.45); }
+
+/* === Orbita: ícone em fundo suave (mesma linguagem do sidebar) === */
+.iconWrapper.blue,
+.iconWrapper.green,
+.iconWrapper.purple,
+.iconWrapper.orange,
+.iconWrapper.red,
+.iconWrapper.pink,
+.iconWrapper.teal {
+  background: color-mix(in srgb, var(--chip) 12%, transparent);
+  color: var(--chip) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip) 18%, transparent);
+}
+
+.iconWrapper.blue { --chip: #4F46E5; }
+.iconWrapper.green { --chip: #059669; }
+.iconWrapper.purple { --chip: #7C3AED; }
+.iconWrapper.orange { --chip: #EA580C; }
+.iconWrapper.red { --chip: #DC2626; }
+.iconWrapper.pink { --chip: #DB2777; }
+.iconWrapper.teal { --chip: #0D9488; }

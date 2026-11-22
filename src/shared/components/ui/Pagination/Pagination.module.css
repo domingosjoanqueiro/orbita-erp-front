@@ -8,7 +8,7 @@
 }
 
 .summary {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
 }
 
@@ -30,7 +30,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -64,7 +64,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
 }
 
 @media (max-width: 480px) {

@@ -36,6 +36,7 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { gradeService } from '@/features/academic/grades/services/grade.service';
 import { GradeForm } from '@/features/academic/grades/components/GradeForm';
 import type { Grade, GradeFilters } from '@/features/academic/grades/types/grade.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -159,7 +160,7 @@ export default function GradesPage() {
       startLoading();
       if (type === 'delete') {
         await gradeService.remove(uuid!);
-        showSuccess('Classe excluída', `Classe ${name} foi removida`);
+        showSuccess('Classe eliminada', `Classe ${name} foi removida`);
       } else if (type === 'toggle') {
         await gradeService.toggleStatus(uuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
@@ -209,7 +210,7 @@ export default function GradesPage() {
       render: (item: Grade) => (
         <div className={styles.programCell}>
           <BookOpen size={14} />
-          <span>{item.program?.name || '-'}</span>
+          <span>{item.programName || item.program?.name || '-'}</span>
         </div>
       ),
     },
@@ -257,7 +258,7 @@ export default function GradesPage() {
           <button
             className={styles.actionButton}
             onClick={() => handleDelete(item)}
-            title="Excluir"
+            title="Eliminar"
           >
             <Trash2 size={16} className={styles.actionDanger} />
           </button>
@@ -326,7 +327,7 @@ export default function GradesPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(grade)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -395,7 +396,7 @@ export default function GradesPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Classes</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -421,7 +422,7 @@ export default function GradesPage() {
           <div>
             <h1 className={styles.title}>Classes</h1>
             <p className={styles.subtitle}>
-              Gerencie as classes da instituição
+              Gestão das classes da instituição
             </p>
           </div>
           <span className={styles.totalCount}>{total} classes</span>
@@ -514,6 +515,21 @@ export default function GradesPage() {
         {viewMode === 'cards' ? renderCardsView() : renderTableView()}
       </div>
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="classes"
+          />
+        </div>
+      )}
+
       {/* Confirm Dialog */}
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
@@ -521,14 +537,14 @@ export default function GradesPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Classe'
+            ? 'Eliminar Classe'
             : confirmDialog.isActive
             ? 'Desativar Classe'
             : 'Ativar Classe'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a classe "${confirmDialog.name}"?`
+            ? `Tem certeza que deseja eliminar a classe "${confirmDialog.name}"?`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar a classe "${confirmDialog.name}"?`
             : `Tem certeza que deseja ativar a classe "${confirmDialog.name}"?`
@@ -536,7 +552,7 @@ export default function GradesPage() {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'

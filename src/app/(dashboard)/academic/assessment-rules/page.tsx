@@ -186,7 +186,7 @@ export default function AssessmentRulesPage() {
             startLoading();
             if (type === 'delete') {
                 await assessmentRuleService.remove(uuid!);
-                showSuccess('Regra excluída', `Regra "${name}" foi removida`);
+                showSuccess('Regra eliminada', `Regra "${name}" foi removida`);
             } else if (type === 'toggle') {
                 await assessmentRuleService.toggleStatus(uuid!, !isActive);
                 const newStatus = isActive ? 'desativada' : 'ativada';
@@ -298,7 +298,7 @@ export default function AssessmentRulesPage() {
                         <button
                             className={styles.actionButton}
                             onClick={() => handleDelete(item)}
-                            title="Excluir"
+                            title="Eliminar"
                         >
                             <Trash2 size={16} className={styles.actionDanger} />
                         </button>
@@ -375,7 +375,7 @@ export default function AssessmentRulesPage() {
                                     <button
                                         className={styles.iconButton}
                                         onClick={() => handleDelete(rule)}
-                                        title="Excluir"
+                                        title="Eliminar"
                                     >
                                         <Trash2 size={16} className={styles.actionDanger} />
                                     </button>
@@ -460,7 +460,7 @@ export default function AssessmentRulesPage() {
                 <div className={styles.header}>
                     <div>
                         <h1 className={styles.title}>Regras de Avaliação</h1>
-                        <p className={styles.subtitle}>Carregando...</p>
+                        <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -486,7 +486,7 @@ export default function AssessmentRulesPage() {
                     <div>
                         <h1 className={styles.title}>Regras de Avaliação</h1>
                         <p className={styles.subtitle}>
-                            Gerencie as regras de avaliação da instituição
+                            Gestão das regras de avaliação da instituição
                         </p>
                     </div>
                     <span className={styles.totalCount}>{total} regras</span>
@@ -611,14 +611,14 @@ export default function AssessmentRulesPage() {
                 onConfirm={handleConfirmAction}
                 title={
                     confirmDialog.type === 'delete'
-                        ? 'Excluir Regra'
+                        ? 'Eliminar Regra'
                         : confirmDialog.isActive
                             ? 'Desativar Regra'
                             : 'Ativar Regra'
                 }
                 message={
                     confirmDialog.type === 'delete'
-                        ? `Tem certeza que deseja excluir a regra "${confirmDialog.name}"?`
+                        ? `Tem certeza que deseja eliminar a regra "${confirmDialog.name}"?`
                         : confirmDialog.isActive
                             ? `Tem certeza que deseja desativar a regra "${confirmDialog.name}"?`
                             : `Tem certeza que deseja ativar a regra "${confirmDialog.name}"?`
@@ -626,7 +626,7 @@ export default function AssessmentRulesPage() {
                 type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
                 confirmText={
                     confirmDialog.type === 'delete'
-                        ? 'Excluir'
+                        ? 'Eliminar'
                         : confirmDialog.isActive
                             ? 'Desativar'
                             : 'Ativar'

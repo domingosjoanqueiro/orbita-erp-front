@@ -15,7 +15,7 @@
   background: none;
   color: var(--sp-accent);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -35,14 +35,14 @@
 }
 
 .message {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   color: var(--sp-text-2);
   line-height: 1.4;
 }
 
 .time {
   margin-top: 2px;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--sp-text-3);
 }
 

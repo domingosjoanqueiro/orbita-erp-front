@@ -1,3 +1,5 @@
+import { env } from '@/shared/config/env';
+
 /**
  * Extrai os dados de uma resposta da API
  * Suporta: { success, message, data } ou o dado diretamente
@@ -55,15 +57,17 @@ export function getApiFieldErrors(error: unknown): Record<string, string> {
 export function extractApiList<T>(response: any): { data: T[]; total: number; page?: number; limit?: number; totalPages?: number } {
   if (!response) return { data: [], total: 0 };
   
-  // Se a resposta tem a estrutura { data: { data: [], total: 0 } }
+  // Se a resposta tem a estrutura { data: { data: [], total: 0 } } ou { data: { data: [], meta: {...} } }
   if (response.data && typeof response.data === 'object' && 'data' in response.data) {
     const innerData = response.data;
+    const meta = innerData.meta && typeof innerData.meta === 'object' ? innerData.meta : innerData;
+    const items = Array.isArray(innerData.data) ? innerData.data : [];
     return {
-      data: innerData.data || [],
-      total: innerData.total || 0,
-      page: innerData.page,
-      limit: innerData.limit,
-      totalPages: innerData.totalPages,
+      data: items,
+      total: Number(meta.total ?? items.length) || 0,
+      page: meta.page,
+      limit: meta.limit,
+      totalPages: meta.totalPages,
     };
   }
   
@@ -101,4 +105,15 @@ export function extractApiList<T>(response: any): { data: T[]; total: number; pa
   
   // Fallback
   return { data: [], total: 0 };
+}
+
+/**
+ * URL completa de um ficheiro servido pela API (ex.: "/storage/logos/x.png").
+ * Os ficheiros estão na origem da API, não na da aplicação web.
+ */
+export function apiAssetUrl(path: string | null | undefined): string {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/.test(path)) return path;
+  const origin = new URL(env.api.url).origin;
+  return `${origin}${path.startsWith('/') ? '' : '/'}${path}`;
 }

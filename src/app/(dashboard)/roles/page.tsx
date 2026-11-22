@@ -33,6 +33,7 @@ import { roleService } from '@/features/identity/roles/services/role.service';
 import { companyPermissionService } from '@/features/identity/permissions/services/permission.service';
 import type { Role, RoleFilters } from '@/features/identity/roles/types/role.types';
 import type { Permission } from '@/features/identity/permissions/types/permission.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'list' | 'cards';
@@ -87,7 +88,6 @@ export default function RolesPage() {
       try {
         const response = await companyPermissionService.getAll({ limit: 100 });
         setPermissions(response.data || []);
-        console.log('📚 Permissões carregadas:', response.data?.length);
       } catch (error) {
         console.error('Erro ao carregar permissões:', error);
         showError('Erro', 'Não foi possível carregar as permissões');
@@ -113,7 +113,7 @@ export default function RolesPage() {
       setTotal(response?.total || 0);
     } catch (error: any) {
       console.error('Erro ao carregar roles:', error);
-      showError('Erro', 'Não foi possível carregar as roles');
+      showError('Erro', 'Não foi possível carregar os perfis');
       setRoles([]);
       setTotal(0);
     } finally {
@@ -142,7 +142,7 @@ export default function RolesPage() {
 
   const handleDelete = (role: Role) => {
     if (role.isSystem) {
-      showError('Não permitido', 'Roles do sistema não podem ser excluídas');
+      showError('Não permitido', 'Perfis do sistema não podem ser eliminados');
       return;
     }
     setConfirmDialog({
@@ -157,12 +157,12 @@ export default function RolesPage() {
     try {
       startLoading();
       await roleService.remove(roleId!);
-      showSuccess('Role excluída', `${roleName} foi removida com sucesso`);
+      showSuccess('Perfil eliminado', `${roleName} foi removido com sucesso`);
       setConfirmDialog({ isOpen: false });
       loadRoles();
     } catch (error: any) {
-      console.error('Erro ao excluir role:', error);
-      showError('Erro', error.response?.data?.message || 'Ocorreu um erro ao excluir a role');
+      console.error('Erro ao eliminar role:', error);
+      showError('Erro', error.response?.data?.message || 'Ocorreu um erro ao eliminar a role');
     } finally {
       stopLoading();
     }
@@ -192,11 +192,11 @@ export default function RolesPage() {
     return (
       <div className={styles.listContainer}>
         <div className={styles.listHeader}>
-          <div className={styles.listHeaderCell}>Role</div>
+          <div className={styles.listHeaderCell}>Perfil</div>
           <div className={styles.listHeaderCell}>Descrição</div>
           <div className={styles.listHeaderCell}>Permissões</div>
           <div className={styles.listHeaderCell}>Tipo</div>
-          <div className={styles.listHeaderCell}>Usuários</div>
+          <div className={styles.listHeaderCell}>Utilizadores</div>
           <div className={styles.listHeaderCell} style={{ textAlign: 'right' }}>Ações</div>
         </div>
         {filteredRoles.map((role) => (
@@ -219,7 +219,7 @@ export default function RolesPage() {
               <div className={styles.listItemPermissions}>
                 {(role.permissions || []).slice(0, 3).map((perm) => (
                   <span key={perm.id} className={styles.listItemPermissionTag}>
-                    {perm.resource}.{perm.action}
+                    {perm.name || perm.code}
                   </span>
                 ))}
                 {(role.permissions || []).length > 3 && (
@@ -250,7 +250,7 @@ export default function RolesPage() {
                 <button
                   className={styles.listItemAction}
                   onClick={() => handleDelete(role)}
-                  title="Excluir"
+                  title="Eliminar"
                   disabled={role.isSystem}
                 >
                   <Trash2 size={16} className={role.isSystem ? styles.actionDisabled : styles.actionDanger} />
@@ -300,7 +300,7 @@ export default function RolesPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(role)}
-                  title="Excluir"
+                  title="Eliminar"
                   disabled={role.isSystem}
                 >
                   <Trash2 size={16} className={role.isSystem ? styles.actionDisabled : styles.actionDanger} />
@@ -319,7 +319,7 @@ export default function RolesPage() {
                 <div className={styles.permissionsTags}>
                   {(role.permissions || []).slice(0, 4).map((perm) => (
                     <span key={perm.id} className={styles.permissionTag}>
-                      {perm.resource}.{perm.action}
+                      {perm.name || perm.code}
                     </span>
                   ))}
                   {(role.permissions || []).length > 4 && (
@@ -374,8 +374,8 @@ export default function RolesPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Roles</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <h1 className={styles.title}>Perfis de acesso</h1>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -399,13 +399,13 @@ export default function RolesPage() {
             <Shield size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Roles</h1>
+            <h1 className={styles.title}>Perfis de acesso</h1>
             <p className={styles.subtitle}>
-              Gerencie as roles e permissões do sistema
+              Perfis e permissões de acesso ao sistema
             </p>
           </div>
           <span className={styles.totalCount}>
-            {total} roles
+            {total} {total === 1 ? 'perfil' : 'perfis'}
           </span>
         </div>
         <div className={styles.headerActions}>
@@ -414,7 +414,7 @@ export default function RolesPage() {
             onClick={handleCreate}
             className={styles.createButton}
           >
-            Nova Role
+            Novo Perfil
           </Button>
         </div>
       </div>
@@ -461,7 +461,7 @@ export default function RolesPage() {
           </div>
           <span className={styles.lastUpdate}>
             <Clock size={12} />
-            {filteredRoles.length} roles
+            {filteredRoles.length} {filteredRoles.length === 1 ? 'perfil' : 'perfis'}
           </span>
         </div>
       </div>
@@ -502,15 +502,30 @@ export default function RolesPage() {
         {viewMode === 'list' ? renderListView() : renderCardsView()}
       </div>
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="perfis"
+          />
+        </div>
+      )}
+
       {/* Confirm Dialog */}
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
         onClose={() => setConfirmDialog({ isOpen: false })}
         onConfirm={handleConfirmDelete}
-        title="Excluir Role"
-        message={`Tem certeza que deseja excluir a role "${confirmDialog.roleName}"? Esta ação não pode ser desfeita.`}
+        title="Eliminar perfil"
+        message={`Tem certeza que deseja eliminar a role "${confirmDialog.roleName}"? Esta ação não pode ser desfeita.`}
         type="danger"
-        confirmText="Excluir"
+        confirmText="Eliminar"
         isLoading={isLoading}
       />
 
@@ -518,7 +533,7 @@ export default function RolesPage() {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={selectedRole ? 'Editar Role' : 'Nova Role'}
+        title={selectedRole ? 'Editar perfil' : 'Novo perfil'}
         size="lg"
       >
         <RoleForm

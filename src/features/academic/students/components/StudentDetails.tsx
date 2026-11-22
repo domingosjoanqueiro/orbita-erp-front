@@ -42,7 +42,7 @@ interface StudentDetailsProps {
     onEdit?: () => void;
     onToggleStatus?: () => void;
     onDelete?: () => void;
-    // acesso criado/alterado: recarregar o estudante
+    // acesso criado/alterado: recarregar o aluno
     onAccessChanged?: () => void;
     canManageAccess?: boolean;
 }
@@ -89,7 +89,7 @@ export const StudentDetails: React.FC<StudentDetailsProps> = ({
             <Modal
                 isOpen={isOpen}
                 onClose={onClose}
-                title="Detalhes do Estudante"
+                title="Detalhes do Aluno"
                 size="lg"
             >
                 <div className={styles.container}>
@@ -97,7 +97,7 @@ export const StudentDetails: React.FC<StudentDetailsProps> = ({
                     <div className={styles.header}>
                         <div className={styles.headerLeft}>
                             <div className={styles.avatar}>
-                                <User size={32} />
+                                {student.fullName.split(" ").filter(Boolean).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase()}
                             </div>
                             <div className={styles.headerInfo}>
                                 <h2 className={styles.studentName}>{student.fullName}</h2>
@@ -323,7 +323,7 @@ export const StudentDetails: React.FC<StudentDetailsProps> = ({
                                 <div className={styles.infoItem}>
                                     <span className={styles.infoLabel}>
                                         <Briefcase size={12} />
-                                        Status do Estudante
+                                        Status do Aluno
                                     </span>
                                     <span className={styles.infoValue}>
                                         <Badge variant="neutral" size="sm">
@@ -370,7 +370,7 @@ export const StudentDetails: React.FC<StudentDetailsProps> = ({
                         <SystemAccessSection
                             access={student.user}
                             personActive={student.isActive}
-                            personNoun="estudante"
+                            personNoun="aluno"
                             canManage={canManageAccess}
                             onCreate={() => studentService.createUser(student.uuid)}
                             onResetPassword={() => studentService.resetPassword(student.uuid)}
@@ -415,7 +415,7 @@ export const StudentDetails: React.FC<StudentDetailsProps> = ({
                                     onClick={onDelete}
                                     icon={<Trash2 size={18} />}
                                 >
-                                    Excluir
+                                    Eliminar
                                 </Button>
                             )}
                         </div>

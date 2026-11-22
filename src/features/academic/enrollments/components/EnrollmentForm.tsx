@@ -22,7 +22,6 @@ import {
     ChevronRight,
     ChevronLeft,
     GraduationCap,
-    Users,
     Globe,
     Heart,
     Search,
@@ -59,7 +58,7 @@ interface EnrollmentFormProps {
     isEditing?: boolean;
 }
 
-// ✅ Tipos do formulário de estudante
+// ✅ Tipos do formulário de aluno
 interface StudentFormData {
     firstName: string;
     middleName: string | null;
@@ -96,7 +95,7 @@ interface EnrollmentFormData {
     isActive: boolean;
 }
 
-// ✅ Tipos para estudante existente
+// ✅ Tipos para aluno existente
 interface ExistingStudentData {
     uuid: string;
     studentName: string;
@@ -114,42 +113,25 @@ interface Step {
     description: string;
 }
 
+// Fluxo curto: 3 passos (antes eram 6). Aluno existente salta do passo 1 para o 3.
 const STEPS: Step[] = [
     {
         id: 'student',
-        title: 'Estudante',
+        title: 'Aluno',
         icon: User,
-        description: 'Selecione o tipo de estudante',
+        description: 'Novo aluno ou aluno já registado',
     },
     {
-        id: 'personal',
-        title: 'Dados Pessoais',
-        icon: User,
-        description: 'Informações do estudante',
-    },
-    {
-        id: 'contact',
-        title: 'Contactos',
+        id: 'details',
+        title: 'Dados complementares',
         icon: Phone,
-        description: 'Dados de contacto e documentação',
-    },
-    {
-        id: 'guardian',
-        title: 'Família',
-        icon: Heart,
-        description: 'Família e responsáveis',
+        description: 'Contactos, documento e família (opcional)',
     },
     {
         id: 'academic',
-        title: 'Dados Académicos',
+        title: 'Matrícula',
         icon: GraduationCap,
-        description: 'Informações académicas e matrícula',
-    },
-    {
-        id: 'access',
-        title: 'Acesso ao Sistema',
-        icon: Shield,
-        description: 'Perfil de acesso do estudante',
+        description: 'Classe, turma e data da matrícula',
     },
 ];
 
@@ -166,15 +148,6 @@ const ENROLLMENT_STATUS_OPTIONS = [
 const GENDER_OPTIONS = [
     { value: 'MALE', label: 'Masculino' },
     { value: 'FEMALE', label: 'Feminino' },
-];
-
-// ✅ Opções de Status do Estudante
-const STUDENT_STATUS_OPTIONS = [
-    { value: 'ACTIVE', label: 'Ativo' },
-    { value: 'INACTIVE', label: 'Inativo' },
-    { value: 'GRADUATED', label: 'Graduado' },
-    { value: 'TRANSFERRED', label: 'Transferido' },
-    { value: 'SUSPENDED', label: 'Suspenso' },
 ];
 
 // ✅ Opções de Documento
@@ -223,7 +196,7 @@ const CredentialsModal: React.FC<CredentialsModalProps> = ({
                 <div className={styles.credentialsInfo}>
                     <div className={styles.credentialsStudent}>
                         <div className={styles.credentialsStudentItem}>
-                            <span className={styles.credentialsStudentLabel}>Estudante</span>
+                            <span className={styles.credentialsStudentLabel}>Aluno</span>
                             <span className={styles.credentialsStudentValue}>{studentName}</span>
                         </div>
                         <div className={styles.credentialsStudentItem}>
@@ -290,7 +263,7 @@ const CredentialsModal: React.FC<CredentialsModalProps> = ({
 
                             <div className={styles.credentialsWarning}>
                                 <AlertCircle size={16} />
-                                <span>O estudante deverá alterar a senha no primeiro acesso.</span>
+                                <span>O aluno deverá alterar a senha no primeiro acesso.</span>
                             </div>
                         </>
                     )}
@@ -346,7 +319,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
     const formatDateToInput = (date: string | undefined | null): string =>
         toDateInputValue(date) || toDateInputValue(new Date());
 
-    // ✅ Formulário do Estudante
+    // ✅ Formulário do Aluno
     const {
         register: registerStudent,
         handleSubmit: handleSubmitStudent,
@@ -410,7 +383,6 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
     const populateEditForm = (enrollment: Enrollment, classesList: Class[]) => {
         if (!enrollment || !classesList.length) return;
 
-        console.log('🔄 Populando formulário de edição:', enrollment);
 
         const classItem = classesList.find(c => c.uuid === enrollment.classUuid);
         const gradeUuid = classItem?.gradeUuid || '';
@@ -446,7 +418,6 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
         }
 
         editDataApplied.current = true;
-        console.log('✅ Formulário de edição populado com sucesso');
     };
 
     // ✅ Carregar dados iniciais (grades, classes, configuração)
@@ -473,7 +444,6 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                 }
 
                 setIsDataLoaded(true);
-                console.log('✅ Dados carregados:', { grades: gradesData.length, classes: classesData.length });
 
             } catch (error) {
                 console.error('Erro ao carregar dados:', error);
@@ -522,17 +492,16 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
         label: `${c.name}`,
     }));
 
-    // ✅ Buscar estudantes - FUNÇÃO RESTAURADA
+    // ✅ Procurar alunos - FUNÇÃO RESTAURADA
     const handleSearch = async () => {
         if (!searchTerm || searchTerm.length < 2) {
-            showError('Validação', 'Digite pelo menos 2 caracteres para buscar');
+            showError('Validação', 'Escreva pelo menos 2 caracteres para procurar');
             return;
         }
 
         try {
             setIsSearching(true);
             const results = await enrollmentService.searchStudents(searchTerm);
-            console.log('📥 EnrollmentService- Resposta:', results);
             setSearchResults(results.map(r => ({
                 uuid: r.uuid,
                 studentName: r.studentName,
@@ -542,8 +511,8 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                 hasUser: r.hasUser,
             })));
         } catch (error) {
-            console.error('Erro ao buscar estudantes:', error);
-            showError('Erro', 'Não foi possível buscar estudantes');
+            console.error('Erro ao procurar alunos:', error);
+            showError('Erro', 'Não foi possível procurar alunos');
             setSearchResults([]);
         } finally {
             setIsSearching(false);
@@ -556,10 +525,9 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
             return true;
         }
 
-        if (step === 0) {
-            if (studentType === 'new') return true;
-            if (studentType === 'existing' && !selectedStudent) {
-                showError('Validação', 'Selecione um estudante');
+        if (step === 0 && studentType === 'existing') {
+            if (!selectedStudent) {
+                showError('Validação', 'Selecione um aluno');
                 return false;
             }
             return true;
@@ -597,16 +565,10 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
 
     const getFieldsForStep = (step: number): (keyof StudentFormData)[] => {
         switch (step) {
+            case 0:
+                return ['firstName', 'lastName', 'gender', 'birthDate'];
             case 1:
-                return ['firstName', 'middleName', 'lastName', 'gender', 'birthDate'];
-            case 2:
-                return ['phone', 'email', 'address', 'documentType', 'documentNumber', 'birthPlace', 'nationality', 'province', 'district'];
-            case 3:
-                return ['fatherFullName', 'motherFullName', 'guardianName', 'guardianPhone', 'guardianRelationship'];
-            case 4:
-                return ['admissionDate', 'studentStatus'];
-            case 5:
-                return [];
+                return ['admissionDate'];
             default:
                 return [];
         }
@@ -645,8 +607,8 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                 }
                 handleSubmitStudent(onSubmit)();
             } else {
-                if (studentType === 'existing' && currentStep < 4) {
-                    setCurrentStep(4);
+                if (studentType === 'existing' && currentStep === 0) {
+                    setCurrentStep(2);
                 } else {
                     setCurrentStep(prev => Math.min(prev + 1, STEPS.length - 1));
                 }
@@ -655,7 +617,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
     };
 
     const handlePrevious = () => {
-        if (studentType === 'existing' && currentStep === 4) {
+        if (studentType === 'existing' && currentStep === 2) {
             setCurrentStep(0);
         } else {
             setCurrentStep(prev => Math.max(prev - 1, 0));
@@ -712,7 +674,6 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                     isActive: enrollmentData.enrollmentStatus === 'ACTIVE',
                 };
 
-                console.log('📤 Atualizando matrícula:', payload);
                 response = await enrollmentService.update(enrollmentToEdit.uuid, payload);
                 showSuccess('Matrícula atualizada', 'Matrícula atualizada com sucesso');
                 onSuccess();
@@ -720,7 +681,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
 
             } else if (studentType === 'existing') {
                 if (!selectedStudent) {
-                    showError('Validação', 'Selecione um estudante');
+                    showError('Validação', 'Selecione um aluno');
                     setIsSubmitting(false);
                     stopLoading();
                     return;
@@ -779,7 +740,6 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                 });
             }
 
-            console.log('✅ Matrícula salva:', response);
 
             if (!isEditing && studentType === 'new') {
                 const enrollmentResponse = response as EnrollmentResponse;
@@ -800,18 +760,18 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
             }
 
         } catch (error: any) {
-            console.error('Erro ao salvar matrícula:', error);
+            console.error('Erro ao guardar matrícula:', error);
 
-            let errorMessage = 'Erro ao salvar matrícula. Tente novamente.';
+            let errorMessage = 'Erro ao guardar matrícula. Tente novamente.';
             if (error.response?.data?.message) {
                 errorMessage = error.response.data.message;
 
                 if (errorMessage.includes('já possui uma matrícula')) {
-                    errorMessage = 'Este estudante já possui uma matrícula neste ano letivo.';
+                    errorMessage = 'Este aluno já possui uma matrícula neste ano letivo.';
                 } else if (errorMessage.includes('documento')) {
-                    errorMessage = 'Já existe um estudante com este documento.';
+                    errorMessage = 'Já existe um aluno com este documento.';
                 } else if (errorMessage.includes('email')) {
-                    errorMessage = 'Já existe um estudante com este email.';
+                    errorMessage = 'Já existe um aluno com este email.';
                 }
             } else if (error.response?.data?.errors) {
                 const messages = Object.values(error.response.data.errors).flat();
@@ -835,7 +795,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
         const step = STEPS[currentStep];
         const StepIcon = step.icon;
 
-        if (studentType === 'existing' && currentStep > 0 && currentStep < 4) {
+        if (studentType === 'existing' && currentStep === 1) {
             return null;
         }
 
@@ -856,7 +816,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
 
                     <div className={styles.editInfo}>
                         <div className={styles.editInfoItem}>
-                            <span className={styles.editInfoLabel}>Estudante</span>
+                            <span className={styles.editInfoLabel}>Aluno</span>
                             <span className={styles.editInfoValue}>: {enrollmentToEdit?.studentName}</span>
                         </div>
                         <div className={styles.editInfoItem}>
@@ -966,8 +926,8 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                         <User size={24} />
                                     </div>
                                     <div>
-                                        <span className={styles.studentTypeLabel}>Novo estudante</span>
-                                        <span className={styles.studentTypeDesc}>Cadastrar um novo estudante</span>
+                                        <span className={styles.studentTypeLabel}>Novo aluno</span>
+                                        <span className={styles.studentTypeDesc}>Registar um novo aluno</span>
                                     </div>
                                     {studentType === 'new' && (
                                         <CheckCircle size={20} className={styles.studentTypeCheck} />
@@ -983,8 +943,8 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                         <Search size={24} />
                                     </div>
                                     <div>
-                                        <span className={styles.studentTypeLabel}>Estudante já cadastrado</span>
-                                        <span className={styles.studentTypeDesc}>Buscar estudante existente</span>
+                                        <span className={styles.studentTypeLabel}>Aluno já registado</span>
+                                        <span className={styles.studentTypeDesc}>Procurar aluno existente</span>
                                     </div>
                                     {studentType === 'existing' && (
                                         <CheckCircle size={20} className={styles.studentTypeCheck} />
@@ -1011,7 +971,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                             isLoading={isSearching}
                                             disabled={searchTerm.length < 2}
                                         >
-                                            Buscar
+                                            Procurar
                                         </Button>
                                     </div>
 
@@ -1079,6 +1039,72 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 </div>
                             )}
                         </div>
+                        {/* Novo aluno: os dados obrigatórios ficam logo aqui, sem passo extra */}
+                        {studentType === 'new' && (
+                            <>
+                                <h4 className={styles.sectionHeading}>Dados obrigatórios</h4>
+                                <div className={styles.fields}>
+                                    <div className={styles.field}>
+                                        <Input
+                                            label="Nome *"
+                                            placeholder="Ex: João"
+                                            leftIcon={<User size={16} />}
+                                            value={watchedStudent.firstName || ''}
+                                            onChange={(e) => setStudentValue('firstName', e.target.value)}
+                                            error={studentErrors.firstName?.message}
+                                            fullWidth
+                                        />
+                                    </div>
+        
+                                    <div className={styles.field}>
+                                        <Input
+                                            label="Apelido *"
+                                            placeholder="Ex: Silva"
+                                            leftIcon={<User size={16} />}
+                                            value={watchedStudent.lastName || ''}
+                                            onChange={(e) => setStudentValue('lastName', e.target.value)}
+                                            error={studentErrors.lastName?.message}
+                                            fullWidth
+                                        />
+                                    </div>
+        
+                                    <div className={styles.field}>
+                                        <Input
+                                            label="Segundo nome"
+                                            placeholder="Ex: Carlos"
+                                            leftIcon={<User size={16} />}
+                                            value={watchedStudent.middleName || ''}
+                                            onChange={(e) => setStudentValue('middleName', e.target.value)}
+                                            error={studentErrors.middleName?.message}
+                                            fullWidth
+                                        />
+                                    </div>
+        
+                                    <div className={styles.field}>
+                                        <Input
+                                            label="Data de Nascimento *"
+                                            type="date"
+                                            leftIcon={<Calendar size={16} />}
+                                            value={watchedStudent.birthDate || ''}
+                                            onChange={(e) => setStudentValue('birthDate', e.target.value)}
+                                            error={studentErrors.birthDate?.message}
+                                            fullWidth
+                                        />
+                                    </div>
+        
+                                    <div className={styles.field}>
+                                        <Select
+                                            label="Género *"
+                                            options={GENDER_OPTIONS}
+                                            value={watchedStudent.gender || 'MALE'}
+                                            onChange={(e) => setStudentValue('gender', e.target.value as any)}
+                                            error={studentErrors.gender?.message}
+                                            fullWidth
+                                        />
+                                    </div>
+                                </div>
+                            </>
+                        )}
                     </div>
                 );
 
@@ -1094,89 +1120,16 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 <p className={styles.stepDescription}>{step.description}</p>
                             </div>
                         </div>
-
-                        <div className={styles.fields}>
-                            <div className={styles.field}>
-                                <Input
-                                    label="Nome *"
-                                    placeholder="Ex: João"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedStudent.firstName || ''}
-                                    onChange={(e) => setStudentValue('firstName', e.target.value)}
-                                    error={studentErrors.firstName?.message}
-                                    fullWidth
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Input
-                                    label="Apelido *"
-                                    placeholder="Ex: Silva"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedStudent.lastName || ''}
-                                    onChange={(e) => setStudentValue('lastName', e.target.value)}
-                                    error={studentErrors.lastName?.message}
-                                    fullWidth
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Input
-                                    label="Nome do Meio"
-                                    placeholder="Ex: Carlos"
-                                    leftIcon={<User size={16} />}
-                                    value={watchedStudent.middleName || ''}
-                                    onChange={(e) => setStudentValue('middleName', e.target.value)}
-                                    error={studentErrors.middleName?.message}
-                                    fullWidth
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Input
-                                    label="Data de Nascimento *"
-                                    type="date"
-                                    leftIcon={<Calendar size={16} />}
-                                    value={watchedStudent.birthDate || ''}
-                                    onChange={(e) => setStudentValue('birthDate', e.target.value)}
-                                    error={studentErrors.birthDate?.message}
-                                    fullWidth
-                                />
-                            </div>
-
-                            <div className={styles.field}>
-                                <Select
-                                    label="Género *"
-                                    options={GENDER_OPTIONS}
-                                    value={watchedStudent.gender || 'MALE'}
-                                    onChange={(e) => setStudentValue('gender', e.target.value as any)}
-                                    error={studentErrors.gender?.message}
-                                    fullWidth
-                                />
-                            </div>
-                        </div>
-                    </div>
-                );
-
-            case 2:
-                return (
-                    <div className={styles.stepContent}>
-                        <div className={styles.stepHeader}>
-                            <div className={styles.stepIconWrapper}>
-                                <StepIcon size={24} />
-                            </div>
-                            <div>
-                                <h3 className={styles.stepTitle}>{step.title}</h3>
-                                <p className={styles.stepDescription}>{step.description}</p>
-                            </div>
-                        </div>
-
+                        <p className={styles.optionalNote}>
+                            Todos os campos deste passo são opcionais e podem ser completados depois na ficha do aluno.
+                        </p>
+                        <h4 className={styles.sectionHeading}>Contactos e documento</h4>
                         <div className={styles.fields}>
                             <div className={styles.field}>
                                 <Input
                                     label="Email"
                                     type="email"
-                                    placeholder="Ex: estudante@email.com"
+                                    placeholder="Ex: aluno@email.com"
                                     leftIcon={<Mail size={16} />}
                                     value={watchedStudent.email || ''}
                                     onChange={(e) => setStudentValue('email', e.target.value)}
@@ -1279,22 +1232,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 />
                             </div>
                         </div>
-                    </div>
-                );
-
-            case 3:
-                return (
-                    <div className={styles.stepContent}>
-                        <div className={styles.stepHeader}>
-                            <div className={styles.stepIconWrapper}>
-                                <StepIcon size={24} />
-                            </div>
-                            <div>
-                                <h3 className={styles.stepTitle}>{step.title}</h3>
-                                <p className={styles.stepDescription}>{step.description}</p>
-                            </div>
-                        </div>
-
+                        <h4 className={styles.sectionHeading}>Família e encarregado de educação</h4>
                         <div className={styles.fields}>
                             <div className={styles.field}>
                                 <Input
@@ -1356,10 +1294,35 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 />
                             </div>
                         </div>
+                        <h4 className={styles.sectionHeading}>Admissão</h4>
+                        <div className={styles.fields}>
+                            <div className={styles.field}>
+                                <Input
+                                    label="Data de Admissão *"
+                                    type="date"
+                                    leftIcon={<Calendar size={16} />}
+                                    value={watchedStudent.admissionDate || ''}
+                                    onChange={(e) => setStudentValue('admissionDate', e.target.value)}
+                                    error={studentErrors.admissionDate?.message}
+                                    fullWidth
+                                />
+                            </div>
+
+                            <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
+                                <Textarea
+                                    label="Observações"
+                                    placeholder="Observações adicionais sobre o aluno"
+                                    value={watchedStudent.remarks || ''}
+                                    onChange={(e) => setStudentValue('remarks', e.target.value)}
+                                    fullWidth
+                                    rows={3}
+                                />
+                            </div>
+                        </div>
                     </div>
                 );
 
-            case 4:
+            case 2:
                 return (
                     <div className={styles.stepContent}>
                         <div className={styles.stepHeader}>
@@ -1371,60 +1334,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 <p className={styles.stepDescription}>{step.description}</p>
                             </div>
                         </div>
-
                         <div className={styles.fields}>
-                            {studentType === 'new' && (
-                                <>
-                                    <div className={styles.field}>
-                                        <Input
-                                            label="Data de Admissão *"
-                                            type="date"
-                                            leftIcon={<Calendar size={16} />}
-                                            value={watchedStudent.admissionDate || ''}
-                                            onChange={(e) => setStudentValue('admissionDate', e.target.value)}
-                                            error={studentErrors.admissionDate?.message}
-                                            fullWidth
-                                        />
-                                    </div>
-
-                                    <div className={styles.field}>
-                                        <Select
-                                            label="Status do Estudante"
-                                            options={STUDENT_STATUS_OPTIONS}
-                                            value={watchedStudent.studentStatus || 'ACTIVE'}
-                                            onChange={(e) => setStudentValue('studentStatus', e.target.value as StudentStatus)}
-                                            error={studentErrors.studentStatus?.message}
-                                            fullWidth
-                                        />
-                                    </div>
-
-                                    <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
-                                        <Textarea
-                                            label="Observações"
-                                            placeholder="Observações adicionais sobre o estudante"
-                                            value={watchedStudent.remarks || ''}
-                                            onChange={(e) => setStudentValue('remarks', e.target.value)}
-                                            fullWidth
-                                            rows={3}
-                                        />
-                                    </div>
-
-                                    <div className={styles.field}>
-                                        <label className={styles.toggleLabel}>
-                                            <input
-                                                type="checkbox"
-                                                checked={watchedStudent.isActive ?? true}
-                                                onChange={(e) => setStudentValue('isActive', e.target.checked)}
-                                            />
-                                            <span>Estudante Ativo</span>
-                                        </label>
-                                        <p className={styles.toggleHelp}>
-                                            Estudantes inativos não aparecem nas listas do sistema
-                                        </p>
-                                    </div>
-                                </>
-                            )}
-
                             <div className={styles.field}>
                                 <Select
                                     label="Classe *"
@@ -1466,17 +1376,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                     fullWidth
                                 />
                             </div>
-
-                            <div className={styles.field}>
-                                <Select
-                                    label="Status da Matrícula *"
-                                    options={ENROLLMENT_STATUS_OPTIONS}
-                                    value={watchedEnrollment.enrollmentStatus || 'ACTIVE'}
-                                    onChange={(e) => setEnrollmentValue('enrollmentStatus', e.target.value)}
-                                    error={enrollmentErrors.enrollmentStatus?.message}
-                                    fullWidth
-                                />
-                            </div>
+                            {/* Uma matrícula nova é sempre "Ativa"; o estado só se altera na edição */}
 
                             <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
                                 <Textarea
@@ -1489,70 +1389,30 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 />
                             </div>
                         </div>
-                    </div>
-                );
 
-            case 5:
-                return (
-                    <div className={styles.stepContent}>
-                        <div className={styles.stepHeader}>
-                            <div className={styles.stepIconWrapper}>
-                                <StepIcon size={24} />
+                        {/* Perfil de acesso: antes era um passo inteiro, agora é só um resumo */}
+                        {isLoadingConfig ? null : studentRole ? (
+                            <p className={styles.accessSummary}>
+                                <Shield size={14} />
+                                {studentType === 'new'
+                                    ? <>Será criada uma conta de acesso com o perfil <strong>{studentRole.name}</strong>; as credenciais aparecem no fim.</>
+                                    : <>Perfil de acesso dos alunos: <strong>{studentRole.name}</strong>.</>}
+                            </p>
+                        ) : (
+                            <div className={styles.accessSummaryMissing}>
+                                <AlertCircle size={16} />
+                                <span>
+                                    Falta definir o perfil de acesso dos alunos na Configuração Académica. Sem ele não é possível matricular.
+                                </span>
+                                <Button
+                                    variant="primary"
+                                    size="sm"
+                                    onClick={() => { window.location.href = '/academic/program-settings'; }}
+                                >
+                                    Configurar agora
+                                </Button>
                             </div>
-                            <div>
-                                <h3 className={styles.stepTitle}>{step.title}</h3>
-                                <p className={styles.stepDescription}>{step.description}</p>
-                            </div>
-                        </div>
-
-                        <div className={styles.accessInfo}>
-                            {isLoadingConfig ? (
-                                <div className={styles.accessLoading}>
-                                    <div className={styles.spinner} />
-                                    <span>Carregando configuração...</span>
-                                </div>
-                            ) : studentRole ? (
-                                <>
-                                    <div className={styles.accessRoleCard}>
-                                        <div className={styles.accessRoleIcon}>
-                                            <Users size={24} />
-                                        </div>
-                                        <div className={styles.accessRoleInfo}>
-                                            <span className={styles.accessRoleName}>{studentRole.name}</span>
-                                            <span className={styles.accessRoleLabel}>Perfil do Estudante</span>
-                                        </div>
-                                    </div>
-                                    <p className={styles.accessDescription}>
-                                        Este estudante será cadastrado com o perfil <strong>{studentRole.name}</strong>.
-                                        <br />
-                                        <span className={styles.accessSubtext}>
-                                            Perfil definido pela Configuração Académica da empresa.
-                                        </span>
-                                    </p>
-                                </>
-                            ) : (
-                                <div className={styles.accessMissing}>
-                                    <div className={styles.accessMissingIcon}>
-                                        <AlertCircle size={32} />
-                                    </div>
-                                    <div>
-                                        <h4 className={styles.accessMissingTitle}>Configuração necessária</h4>
-                                        <p className={styles.accessMissingText}>
-                                            A Role de Estudante ainda não foi configurada para esta empresa.
-                                        </p>
-                                        <Button
-                                            variant="primary"
-                                            size="sm"
-                                            onClick={() => {
-                                                window.location.href = '/academic/program-settings';
-                                            }}
-                                        >
-                                            Configurar agora
-                                        </Button>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
+                        )}
                     </div>
                 );
 
@@ -1567,7 +1427,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
 
     const isNextDisabled = () => {
         if (isEditing) return isSubmitting;
-        if (currentStep === 5) {
+        if (isLastStep) {
             return !studentRole || isLoadingConfig || isSubmitting;
         }
         if (currentStep === 0 && studentType === 'existing' && !selectedStudent) {
@@ -1578,7 +1438,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
 
     const shouldShowNext = () => {
         if (isEditing) return false;
-        if (studentType === 'existing' && currentStep > 0 && currentStep < 4) {
+        if (studentType === 'existing' && currentStep === 1) {
             return false;
         }
         return true;
@@ -1647,7 +1507,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 const StepIcon = step.icon;
                                 const isActive = index <= currentStep;
                                 const isCurrent = index === currentStep;
-                                const isHidden = studentType === 'existing' && index > 0 && index < 4;
+                                const isHidden = studentType === 'existing' && index === 1;
 
                                 if (isHidden) return null;
 

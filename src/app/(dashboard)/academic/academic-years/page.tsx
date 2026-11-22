@@ -159,7 +159,7 @@ const loadAcademicYears = async () => {
 
       if (type === 'delete') {
         await academicYearService.remove(yearUuid!);
-        showSuccess('Ano excluído', `${yearName} foi removido com sucesso`);
+        showSuccess('Ano eliminado', `${yearName} foi removido com sucesso`);
       } else if (type === 'toggle') {
         await academicYearService.toggleStatus(yearUuid!, !isActive);
         const newStatus = isActive ? 'desativado' : 'ativado';
@@ -254,7 +254,7 @@ const loadAcademicYears = async () => {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(year)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -366,7 +366,7 @@ const loadAcademicYears = async () => {
                     <button
                       className={styles.actionButton}
                       onClick={() => handleDelete(year)}
-                      title="Excluir"
+                      title="Eliminar"
                     >
                       <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -386,7 +386,7 @@ const loadAcademicYears = async () => {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Anos Académicos</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -412,7 +412,7 @@ const loadAcademicYears = async () => {
           <div>
             <h1 className={styles.title}>Anos Académicos</h1>
             <p className={styles.subtitle}>
-              Gerencie os anos académicos da instituição
+              Gestão dos anos académicos da instituição
             </p>
           </div>
           <span className={styles.totalCount}>
@@ -516,14 +516,14 @@ const loadAcademicYears = async () => {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Ano Académico'
+            ? 'Eliminar Ano Académico'
             : confirmDialog.isActive
             ? 'Desativar Ano Académico'
             : 'Ativar Ano Académico'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir o ano "${confirmDialog.yearName}"? Esta ação não pode ser desfeita.`
+            ? `Tem certeza que deseja eliminar o ano "${confirmDialog.yearName}"? Esta ação não pode ser desfeita.`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar o ano "${confirmDialog.yearName}"?`
             : `Tem certeza que deseja ativar o ano "${confirmDialog.yearName}"?`
@@ -531,7 +531,7 @@ const loadAcademicYears = async () => {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'

@@ -174,7 +174,6 @@ export const TeacherAssignmentForm: React.FC<TeacherAssignmentFormProps> = ({
     const formatDate = (dateStr: any): string => {
         if (!dateStr) return '';
         
-        console.log('📅 Formatando data:', dateStr, 'tipo:', typeof dateStr);
         
         try {
             let date: Date;
@@ -236,7 +235,6 @@ export const TeacherAssignmentForm: React.FC<TeacherAssignmentFormProps> = ({
             const day = String(date.getDate()).padStart(2, '0');
             const formatted = `${year}-${month}-${day}`;
             
-            console.log('📅 Data formatada com sucesso:', formatted);
             return formatted;
         } catch (error) {
             console.error('❌ Erro ao formatar data:', dateStr, error);
@@ -254,7 +252,6 @@ export const TeacherAssignmentForm: React.FC<TeacherAssignmentFormProps> = ({
 
                 // Carregar Anos Académicos ativos
                 const academicYearsData = await teacherAssignmentService.getAvailableAcademicYears();
-                console.log('📥 Academic Years fetched:', academicYearsData);
                 const activeAcademicYears = academicYearsData.filter(y => y.isActive);
                 setAcademicYears(activeAcademicYears);
 
@@ -304,7 +301,6 @@ export const TeacherAssignmentForm: React.FC<TeacherAssignmentFormProps> = ({
     // ✅ Monitorar mudanças no assignmentToEdit
     useEffect(() => {
         if (isEditing && assignmentToEdit && isDataLoaded) {
-            console.log('🔄 assignmentToEdit mudou, populando formulário...');
             populateEditForm(assignmentToEdit);
         }
     }, [assignmentToEdit, isEditing, isDataLoaded]);
@@ -367,7 +363,6 @@ export const TeacherAssignmentForm: React.FC<TeacherAssignmentFormProps> = ({
 const populateEditForm = async (assignment: TeacherAssignment) => {
     if (isPopulating) return;
     
-    console.log('🔄 Populando formulário de edição:', assignment);
     
     if (!assignment || !assignment.uuid) {
         console.warn('⚠️ Assignment inválido para edição');
@@ -377,25 +372,22 @@ const populateEditForm = async (assignment: TeacherAssignment) => {
     try {
         setIsPopulating(true);
 
-        // ✅ Buscar todas as turmas para encontrar a classe
+        // ✅ Procurar todas as turmas para encontrar a classe
         const allClasses = await teacherAssignmentService.getAvailableClasses();
         const classItem = allClasses.find(c => c.uuid === assignment.classUuid);
         const gradeUuid = classItem?.gradeUuid || '';
 
-        console.log('📌 Class encontrada:', { classItem, gradeUuid });
 
         // ✅ Carregar turmas para a classe selecionada
         if (gradeUuid) {
             const classesData = await teacherAssignmentService.getAvailableClassesByGrade(gradeUuid);
             setFilteredClasses(classesData || []);
-            console.log('📌 Turmas carregadas:', classesData);
         }
 
         // ✅ Carregar disciplinas para a turma selecionada
         if (assignment.classUuid) {
             const subjects = await teacherAssignmentService.getAvailableGradeSubjects(assignment.classUuid);
             setFilteredGradeSubjects(subjects || []);
-            console.log('📌 Disciplinas carregadas:', subjects);
         }
 
         // ✅ Formatar datas
@@ -433,7 +425,6 @@ const populateEditForm = async (assignment: TeacherAssignment) => {
             isActive: isActiveBoolean,
         });
 
-        console.log('✅ Formulário populado com sucesso');
     } catch (error) {
         console.error('❌ Erro ao popular formulário:', error);
         showError('Erro', 'Não foi possível carregar os dados para edição');
@@ -600,12 +591,11 @@ const onSubmit = async (data: FormData) => {
             showSuccess('Atribuição criada', 'Professor atribuído com sucesso');
         }
 
-        console.log('✅ Atribuição salva:', response);
         onSuccess();
 
     } catch (error: any) {
-        console.error('Erro ao salvar atribuição:', error);
-        let errorMessage = 'Erro ao salvar atribuição. Tente novamente.';
+        console.error('Erro ao guardar atribuição:', error);
+        let errorMessage = 'Erro ao guardar atribuição. Tente novamente.';
         if (error.response?.data?.message) {
             errorMessage = error.response.data.message;
             if (errorMessage.includes('already assigned')) {
@@ -656,7 +646,7 @@ const onSubmit = async (data: FormData) => {
                                     disabled={isLoadingAcademicYears}
                                 />
                                 {isLoadingAcademicYears && (
-                                    <p className={styles.fieldHint}>Carregando anos letivos...</p>
+                                    <p className={styles.fieldHint}>A carregar anos letivos...</p>
                                 )}
                                 {isEditing && (
                                     <p className={styles.fieldHint}>Ano letivo não pode ser alterado na edição</p>
@@ -773,7 +763,7 @@ const onSubmit = async (data: FormData) => {
                                     <p className={styles.fieldHint}>Selecione uma classe primeiro</p>
                                 )}
                                 {isLoadingClasses && (
-                                    <p className={styles.fieldHint}>Carregando turmas...</p>
+                                    <p className={styles.fieldHint}>A carregar turmas...</p>
                                 )}
                             </div>
                         </div>
@@ -814,7 +804,7 @@ const onSubmit = async (data: FormData) => {
                                     <p className={styles.fieldHint}>Selecione uma turma primeiro</p>
                                 )}
                                 {isLoadingSubjects && (
-                                    <p className={styles.fieldHint}>Carregando disciplinas...</p>
+                                    <p className={styles.fieldHint}>A carregar disciplinas...</p>
                                 )}
                             </div>
                         </div>

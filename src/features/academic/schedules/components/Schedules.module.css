@@ -40,7 +40,7 @@
 .input:focus {
   outline: none;
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
 .layout {
@@ -278,4 +278,58 @@
   .layout {
     grid-template-columns: 1fr;
   }
+}
+
+/* === Orbita: guia quando falta configurar === */
+.emptyGuide {
+  margin-top: 16px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--area-tone, #4F46E5) 8%, transparent), transparent 70%),
+    var(--bg-secondary);
+}
+
+.emptyGuide strong {
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+}
+
+.emptyGuide p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.emptyGuideIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--area-tone, #4F46E5);
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+}
+
+.emptyGuideAction {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  text-decoration: none;
+}
+
+.emptyGuideAction:hover {
+  background: var(--primary-dark, #4338CA);
 }

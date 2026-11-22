@@ -65,7 +65,7 @@ class StudentService extends ApiService {
     return extractApiData<{ success: boolean }>(response);
   }
 
-  // ✅ Método para obter o próximo número de estudante
+  // ✅ Método para obter o próximo número de aluno
   async getNextNumber(): Promise<string> {
     try {
       const response = await this.get<any>(`${this.basePath}/next-number`);
@@ -75,14 +75,14 @@ class StudentService extends ApiService {
     }
   }
 
-  // ✅ Buscar classes (turmas) com filtro por classe (grade)
+  // ✅ Procurar classes (turmas) com filtro por classe (grade)
   async getClasses(gradeUuid?: string): Promise<Class[]> {
     const params = gradeUuid ? { gradeUuid } : {};
     const response = await this.get<any>('/classes', { params });
     return extractApiList<Class>(response).data;
   }
 
-  // ✅ Buscar classes (grades) para o primeiro select
+  // ✅ Procurar classes (grades) para o primeiro select
   async getGrades(): Promise<Grade[]> {
     const response = await this.get<any>('/grades', { params: { limit: 100 } });
     return extractApiList<Grade>(response).data;
@@ -93,8 +93,8 @@ class StudentService extends ApiService {
   // ================================================================
 
   /**
-   * ✅ Cria um usuário para um estudante existente
-   * Usado quando o estudante foi criado sem usuário
+   * ✅ Cria um utilizador para um aluno existente
+   * Usado quando o aluno foi criado sem utilizador
    */
   async createUser(studentUuid: string): Promise<{ 
     username: string; 
@@ -106,7 +106,7 @@ class StudentService extends ApiService {
   }
 
   /**
-   * Gera uma nova senha temporária para o acesso do estudante
+   * Gera uma nova senha temporária para o acesso do aluno
    */
   async resetPassword(studentUuid: string): Promise<{ userId: number; username: string; temporaryPassword: string }> {
     const response = await this.post<any>(`${this.basePath}/${studentUuid}/reset-password`);
@@ -114,7 +114,7 @@ class StudentService extends ApiService {
   }
 
   /**
-   * Ativa ou desativa só o acesso (a ficha do estudante não muda)
+   * Ativa ou desativa só o acesso (a ficha do aluno não muda)
    */
   async setAccessStatus(studentUuid: string, isActive: boolean): Promise<StudentWithUser> {
     const response = await this.patch<any>(`${this.basePath}/${studentUuid}/access`, { isActive });

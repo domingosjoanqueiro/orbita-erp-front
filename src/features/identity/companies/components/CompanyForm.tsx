@@ -18,7 +18,21 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle,
+  LayoutGrid,
+  BarChart3,
+  CalendarCheck,
+  CalendarClock,
+  Wallet,
+  Users,
+  ClipboardList,
+  Check,
 } from 'lucide-react';
+import {
+  COMPANY_MODULES,
+  COMPANY_MODULE_INFO,
+  resolveCompanyModules,
+  type CompanyModule,
+} from '@/shared/constants/company-modules';
 import { Input } from '@/shared/components/ui/Input/Input';
 import { Select } from '@/shared/components/ui/Select/Select';
 import { Button } from '@/shared/components/ui/Button/Button';
@@ -34,9 +48,9 @@ interface CompanyFormProps {
   onCancel: () => void;
 }
 
-// Schema para criação de empresa com admin - baseado na tabela companies
+// Schema para criação de escola com admin - baseado na tabela companies
 const createCompanySchema = z.object({
-  // Dados da Empresa
+  // Dados da Escola
   name: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
   document: z.string().optional(),
   email: z.string().email('Email inválido').optional(),
@@ -93,10 +107,19 @@ const getDocument = (company: Company | null | undefined) => {
 
 // Steps definition
 const STEPS = [
-  { id: 'company', label: 'Dados da Empresa', icon: Building2 },
+  { id: 'company', label: 'Dados da escola', icon: Building2 },
   { id: 'address', label: 'Endereço', icon: MapPin },
+  { id: 'modules', label: 'Módulos', icon: LayoutGrid },
   { id: 'admin', label: 'Administrador', icon: UserCircle },
 ];
+
+const MODULE_ICONS: Record<CompanyModule, React.ReactNode> = {
+  assessment: <BarChart3 size={18} />,
+  attendance: <CalendarCheck size={18} />,
+  schedules: <CalendarClock size={18} />,
+  finance: <Wallet size={18} />,
+  hr: <Users size={18} />,
+};
 
 export const CompanyForm: React.FC<CompanyFormProps> = ({
   company,
@@ -106,6 +129,12 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
   const isEditing = !!company;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [currentStep, setCurrentStep] = useState(0);
+  // Escolas novas começam com todos os módulos; na edição vêm da escola
+  const [modules, setModules] = useState<CompanyModule[]>(() =>
+    company ? resolveCompanyModules(company.modules) : [...COMPANY_MODULES]
+  );
+  const toggleModule = (module: CompanyModule) =>
+    setModules((prev) => (prev.includes(module) ? prev.filter((m) => m !== module) : [...prev, module]));
   const { showSuccess, showError } = useToast();
   const { startLoading, stopLoading } = useLoading();
 
@@ -156,10 +185,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
   // Steps para criação (com admin) ou edição (sem admin)
   const getSteps = () => {
     if (isEditing) {
-      return [
-        { id: 'company', label: 'Dados da Empresa', icon: Building2 },
-        { id: 'address', label: 'Endereço', icon: MapPin },
-      ];
+      return STEPS.filter((step) => step.id !== 'admin');
     }
     return STEPS;
   };
@@ -220,7 +246,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
           <div className={styles.fields}>
             <div className={styles.field}>
               <Input
-                label="Nome da Empresa"
+                label="Nome da escola"
                 placeholder="Ex: Orbita Moçambique"
                 leftIcon={<Building2 size={16} />}
                 {...register('name')}
@@ -241,7 +267,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
               <Input
                 label="Email"
                 type="email"
-                placeholder="contato@empresa.co.mz"
+                placeholder="contacto@escola.co.mz"
                 leftIcon={<Mail size={16} />}
                 {...register('email')}
                 error={getErrorMessage(errors.email)}
@@ -261,7 +287,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
             <div className={styles.field}>
               <Input
                 label="Website"
-                placeholder="www.empresa.co.mz"
+                placeholder="www.escola.co.mz"
                 leftIcon={<Globe size={16} />}
                 {...register('website')}
                 error={getErrorMessage(errors.website)}
@@ -399,7 +425,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
               <Input
                 label="Email do Administrador"
                 type="email"
-                placeholder="admin@empresa.co.mz"
+                placeholder="admin@escola.co.mz"
                 leftIcon={<Mail size={16} />}
                 {...register('adminEmail')}
                 error={getErrorMessage(errors.adminEmail)}
@@ -410,7 +436,7 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
               <Input
                 label="Palavra-passe"
                 type="password"
-                placeholder="Digite uma senha forte"
+                placeholder="Introduza uma senha forte"
                 leftIcon={<Lock size={16} />}
                 {...register('adminPassword')}
                 error={getErrorMessage(errors.adminPassword)}
@@ -420,14 +446,62 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
           </div>
         );
 
+      case 'modules':
+        return (
+          <div className={styles.modulesStep}>
+            <p className={styles.modulesHint}>
+              Escolha o que esta escola vai usar. Os módulos desligados deixam de aparecer no menu e ficam bloqueados.
+              Pode mudar isto mais tarde.
+            </p>
+            <div className={styles.moduleGrid}>
+              <div className={`${styles.moduleCard} ${styles.moduleCardOn} ${styles.moduleCardFixed}`}>
+                <span className={styles.moduleIcon} style={{ '--tone': '#4F46E5' } as React.CSSProperties}>
+                  <ClipboardList size={18} />
+                </span>
+                <span className={styles.moduleText}>
+                  <strong>Secretaria</strong>
+                  <small>Alunos, professores, matrículas, turmas e estrutura de ensino</small>
+                </span>
+                <span className={styles.moduleFixedTag}>Sempre incluído</span>
+              </div>
+              {COMPANY_MODULES.map((module) => {
+                const info = COMPANY_MODULE_INFO[module];
+                const on = modules.includes(module);
+                return (
+                  <button
+                    key={module}
+                    type="button"
+                    role="switch"
+                    aria-checked={on}
+                    className={`${styles.moduleCard} ${on ? styles.moduleCardOn : ''}`}
+                    onClick={() => toggleModule(module)}
+                  >
+                    <span className={styles.moduleIcon} style={{ '--tone': info.tone } as React.CSSProperties}>
+                      {MODULE_ICONS[module]}
+                    </span>
+                    <span className={styles.moduleText}>
+                      <strong>{info.label}</strong>
+                      <small>{info.description}</small>
+                    </span>
+                    <span className={styles.moduleCheck} aria-hidden>{on && <Check size={14} />}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className={styles.modulesCount}>
+              {modules.length} de {COMPANY_MODULES.length} módulos opcionais ativos
+            </p>
+          </div>
+        );
+
       default:
         return null;
     }
   };
 
 
-  // Função helper para extrair nome da empresa da resposta
-const extractCompanyName = (response: any, fallbackName: string = 'Empresa'): string => {
+  // Função helper para extrair nome da escola da resposta
+const extractCompanyName = (response: any, fallbackName: string = 'Escola'): string => {
   if (!response) return fallbackName;
   
   // Tentar diferentes estruturas de resposta
@@ -497,10 +571,11 @@ const onSubmit = async (data: any) => {
       if (data.postalCode) payload.postalCode = data.postalCode;
       if (data.timezone) payload.timezone = data.timezone;
       if (data.currency) payload.currency = data.currency;
+      payload.modules = modules;
 
       const response = await companyService.update(company.uuid, payload);
       const companyName = extractCompanyName(response, company.name);
-      showSuccess('Empresa atualizada', `${companyName} foi atualizada com sucesso`);
+      showSuccess('Escola atualizada', `${companyName} foi atualizada com sucesso`);
     } else {
       const companyData: any = {
         name: data.name,
@@ -517,6 +592,7 @@ const onSubmit = async (data: any) => {
       if (data.postalCode) companyData.postalCode = data.postalCode;
       if (data.timezone) companyData.timezone = data.timezone;
       if (data.currency) companyData.currency = data.currency;
+      companyData.modules = modules;
 
       const adminData = {
         firstName: data.adminFirstName,
@@ -531,23 +607,21 @@ const onSubmit = async (data: any) => {
         admin: adminData,
       };
 
-      console.log('📤 Enviando payload:', JSON.stringify(payload, null, 2));
 
       const response = await companyService.create(payload);
-      console.log('📥 Resposta da criação:', response);
 
       const companyName = extractCompanyName(response, data.name);
       const adminName = extractAdminName(response);
 
       showSuccess(
-        'Empresa criada com sucesso! 🎉',
+        'Escola criada com sucesso! 🎉',
         `${companyName} foi criada com sucesso! O administrador ${adminName} foi criado automaticamente.`
       );
     }
 
     onSuccess();
   } catch (error: any) {
-    console.error('❌ Erro ao salvar empresa:', error);
+    console.error('❌ Erro ao guardar escola:', error);
     
     if (error.response) {
       console.error('📥 Resposta de erro:', {
@@ -556,7 +630,7 @@ const onSubmit = async (data: any) => {
       });
     }
     
-    let errorMessage = 'Erro ao salvar empresa. Tente novamente.';
+    let errorMessage = 'Erro ao guardar escola. Tente novamente.';
     if (error.response?.data?.message) {
       errorMessage = error.response.data.message;
     } else if (error.response?.data?.errors) {
@@ -582,14 +656,14 @@ const onSubmit = async (data: any) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       {/* Steps Indicator */}
-      {isCreating && (
+      {(
         <div className={styles.stepsIndicator}>
           {steps.map((step, index) => (
             <div key={step.id} className={styles.stepItem}>
               <div 
                 className={`${styles.stepDot} ${index <= currentStep ? styles.active : ''} ${index < currentStep ? styles.completed : ''}`}
                 onClick={() => {
-                  if (index < currentStep) {
+                  if (index < currentStep || isEditing) {
                     setCurrentStep(index);
                   }
                 }}
@@ -600,7 +674,15 @@ const onSubmit = async (data: any) => {
                   <step.icon size={16} />
                 )}
               </div>
-              <div className={styles.stepLabel}>{step.label}</div>
+              <div
+                className={styles.stepLabel}
+                onClick={() => {
+                  if (index < currentStep || isEditing) setCurrentStep(index);
+                }}
+                style={index < currentStep || isEditing ? { cursor: 'pointer' } : undefined}
+              >
+                {step.label}
+              </div>
               {index < steps.length - 1 && (
                 <div className={`${styles.stepLine} ${index < currentStep ? styles.completed : ''}`} />
               )}
@@ -653,6 +735,11 @@ const onSubmit = async (data: any) => {
             Cancelar
           </Button>
           
+          {isEditing && !isLastStep && (
+            <Button type="button" variant="secondary" onClick={nextStep} iconPosition="right" icon={<ChevronRight size={18} />}>
+              Próximo
+            </Button>
+          )}
           {!isLastStep && isCreating ? (
             <Button
               type="button"
@@ -668,7 +755,7 @@ const onSubmit = async (data: any) => {
               isLoading={isSubmitting}
               icon={isEditing ? <Building2 size={18} /> : <CheckCircle size={18} />}
             >
-              {isEditing ? 'Atualizar' : 'Criar'} Empresa
+              {isEditing ? 'Guardar alterações' : 'Criar escola'}
             </Button>
           )}
         </div>

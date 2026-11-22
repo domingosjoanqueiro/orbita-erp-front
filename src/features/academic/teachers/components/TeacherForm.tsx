@@ -221,7 +221,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
 
     const handleNext = async () => {
         if (currentStep === accessStep && !teacherRole) {
-            showError('Configuração necessária', 'A Role de Professor ainda não foi configurada para esta empresa.');
+            showError('Configuração necessária', 'A Role de Professor ainda não foi configurada para esta escola.');
             return;
         }
 
@@ -356,7 +356,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
 
                             <div className={styles.field}>
                                 <Input
-                                    label="Nome do Meio"
+                                    label="Segundo nome"
                                     placeholder="Ex: Carlos"
                                     leftIcon={<User size={16} />}
                                     value={watchedValues.middleName || ''}
@@ -546,7 +546,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
                             {isLoadingConfig ? (
                                 <div className={styles.accessLoading}>
                                     <div className={styles.spinner} />
-                                    <span>Carregando configuração...</span>
+                                    <span>A carregar configuração...</span>
                                 </div>
                             ) : teacherRole ? (
                                 <>
@@ -560,10 +560,10 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
                                         </div>
                                     </div>
                                     <p className={styles.accessDescription}>
-                                        Este professor será cadastrado com o perfil <strong>{teacherRole.name}</strong>.
+                                        Este professor será registado com o perfil <strong>{teacherRole.name}</strong>.
                                         <br />
                                         <span className={styles.accessSubtext}>
-                                            Perfil definido pela Configuração Académica da empresa.
+                                            Perfil definido pela Configuração Académica da escola.
                                         </span>
                                     </p>
                                 </>
@@ -575,7 +575,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
                                     <div>
                                         <h4 className={styles.accessMissingTitle}>Configuração necessária</h4>
                                         <p className={styles.accessMissingText}>
-                                            A Role de Professor ainda não foi configurada para esta empresa.
+                                            A Role de Professor ainda não foi configurada para esta escola.
                                         </p>
                                         <Button
                                             variant="primary"
@@ -679,7 +679,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
                             isLoading={isSubmitting}
                             disabled={isSubmitting || isNextDisabled()}
                         >
-                            {isLastStep ? (isEditing ? 'Atualizar' : 'Cadastrar Professor') : 'Próximo'}
+                            {isLastStep ? (isEditing ? 'Atualizar' : 'Registar Professor') : 'Próximo'}
                         </Button>
                     </div>
                 </div>

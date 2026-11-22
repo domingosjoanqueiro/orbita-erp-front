@@ -48,10 +48,8 @@ class ProgramSettingService extends ApiService {
   }
 
   async update(uuid: string, data: UpdateProgramSettingRequest): Promise<ProgramAcademicSetting> {
-        console.log("📥 ProgramService.update - Resposta:00000");
 
     const response = await this.patch<any>(`${this.basePath}/${uuid}`, data);
-    console.log("📥 ProgramService.update - Resposta:", response);
     return extractApiData<ProgramAcademicSetting>(response);
   }
 

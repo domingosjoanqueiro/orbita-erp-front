@@ -119,14 +119,17 @@ export default function FinanceDashboardPage() {
             {error && <div className={styles.card} role="alert">{error}</div>}
 
             {!summary ? (
-                <>
-                    <div className={styles.kpis}>
-                        {[0, 1, 2, 3].map(i => (
-                            <Skeleton key={i} height={128} />
-                        ))}
-                    </div>
-                    <Skeleton height={320} />
-                </>
+                // com erro não fica a "carregar" para sempre
+                !error && (
+                    <>
+                        <div className={styles.kpis}>
+                            {[0, 1, 2, 3].map(i => (
+                                <Skeleton key={i} height={128} />
+                            ))}
+                        </div>
+                        <Skeleton height={320} />
+                    </>
+                )
             ) : (
                 <>
                     <div className={styles.kpis}>

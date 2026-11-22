@@ -8,7 +8,7 @@ export function usePermission() {
   const hasPermission = (permissionName: string): boolean => {
     if (!user) return false;
 
-    // O usuário pode ter múltiplas roles, cada uma com suas permissões
+    // O utilizador pode ter múltiplas roles, cada uma com suas permissões
     const userPermissions = user.roles?.flatMap(role => role.permissions || []) || [];
     return userPermissions.some(p => p.name === permissionName || p.code === permissionName);
   };
@@ -34,18 +34,18 @@ export function usePermission() {
     return roleNames.every(name => hasRole(name));
   };
 
-  // Verificar se o usuário tem uma role específica e permissão
+  // Verificar se o utilizador tem uma role específica e permissão
   const hasRoleAndPermission = (roleName: string, permissionName: string): boolean => {
     return hasRole(roleName) && hasPermission(permissionName);
   };
 
-  // Obter todas as permissões do usuário
+  // Obter todas as permissões do utilizador
   const getAllPermissions = (): string[] => {
     if (!user) return [];
     return user.roles?.flatMap(role => role.permissions?.map(p => p.name || p.code) || []) || [];
   };
 
-  // Verificar se o usuário é Super Admin
+  // Verificar se o utilizador é Super Admin
   const isSuperAdmin = (): boolean => {
     return hasRole('SUPER_ADMIN');
   };

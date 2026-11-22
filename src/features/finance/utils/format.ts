@@ -1,4 +1,4 @@
-// Valores em meticais (ou na moeda da empresa): "1 500,00 MT"
+// Valores em meticais (ou na moeda da escola): "1 500,00 MT"
 export function formatMoney(value: number | null | undefined, currency = 'MZN'): string {
     const amount = Number(value ?? 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return `${amount} ${currency === 'MZN' ? 'MT' : currency}`;

@@ -1,21 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { Sidebar } from '@/shared/components/layout/Sidebar/Sidebar';
-import { Header } from '@/shared/components/layout/Header/Header';
+import { AppShell } from '@/shared/components/layout/AppShell/AppShell';
+import type { NavAccess } from '@/shared/components/layout/navigation';
 import { NotificationsProvider } from '@/features/notifications/context/NotificationsContext';
-import styles from './layout.module.css';
+import { resolveCompanyModules } from '@/shared/constants/company-modules';
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const router = useRouter();
 
   // Alunos têm o seu próprio portal (layout mobile)
@@ -23,50 +21,31 @@ export default function DashboardLayout({
     if (user?.student) router.replace('/student');
   }, [user, router]);
 
-  // Fechar menu mobile quando a tela for redimensionada para desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 1024 && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [mobileMenuOpen]);
-
-  const handleMenuClick = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const handleMobileClose = () => {
-    setMobileMenuOpen(false);
-  };
-
-  // Verificar se está em mobile
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 1024;
+  const access = useMemo<NavAccess>(() => ({
+    variant: 'company',
+    permissions: user?.roles?.flatMap((r) => r.permissions?.map((p) => p.code) || []) || [],
+    isTeacher: !!user?.teacher,
+    modules: resolveCompanyModules(user?.company?.modules),
+  }), [user]);
 
   if (user?.student) return null;
 
   return (
     <NotificationsProvider>
-    <div className={styles.layout}>
-      <Sidebar
-        collapsed={isMobile ? false : sidebarCollapsed}
-        onToggle={() => {
-          if (!isMobile) {
-            setSidebarCollapsed(!sidebarCollapsed);
-          }
-        }}
-        mobileOpen={mobileMenuOpen}
-        onMobileClose={handleMobileClose}
-      />
-      <div className={`${styles.main} ${!isMobile && sidebarCollapsed ? styles.collapsed : ''}`}>
-        <Header user={user} onMenuClick={handleMenuClick} />
-        <main className={styles.content}>
-          {children}
-        </main>
-      </div>
-    </div>
+      <AppShell
+        variant="company"
+        workspace={user?.company?.name ? { name: user.company.name, caption: user.teacher ? "Portal do professor" : "Escola" } : undefined}
+        access={access}
+        user={user ? {
+          firstName: user.firstName,
+          lastName: user.lastName,
+          email: user.email,
+          roleLabel: user.roles?.[0]?.name,
+        } : null}
+        onLogout={logout}
+      >
+        {children}
+      </AppShell>
     </NotificationsProvider>
   );
 }

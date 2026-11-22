@@ -87,7 +87,6 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
         setLoadingPermissions(true);
         const data = await platformRoleService.getPermissions();
         setPermissions(data);
-        console.log('Permissões carregadas:', data);
         
         // Expandir todos os módulos inicialmente
         const modules = [...new Set(data.map(p => p.module))];
@@ -168,8 +167,8 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar role:', error);
-      let errorMessage = 'Erro ao salvar role. Tente novamente.';
+      console.error('Erro ao guardar role:', error);
+      let errorMessage = 'Erro ao guardar role. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -190,7 +189,7 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
     return (
       <div className={styles.loadingContainer}>
         <Loader2 size={32} className={styles.loadingSpinner} />
-        <span>Carregando permissões...</span>
+        <span>A carregar permissões...</span>
       </div>
     );
   }
@@ -203,7 +202,7 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
           <div className={styles.field}>
             <Input
               label="Nome"
-              placeholder="Ex: Administrador da Empresa"
+              placeholder="Ex: Administrador da Escola"
               leftIcon={<Shield size={16} />}
               {...register('name')}
               error={errors.name?.message}
@@ -233,10 +232,10 @@ export const PlatformRoleForm: React.FC<PlatformRoleFormProps> = ({
                 onChange={(e) => setValue('isAdmin', e.target.checked as any)}
               />
               <Crown size={16} />
-              <span>Role de Administrador da Empresa</span>
+              <span>Role de Administrador da Escola</span>
             </label>
             <p className={styles.toggleHelp}>
-              Roles de administrador podem gerenciar usuários e configurações da empresa.
+              Roles de administrador podem gerir utilizadores e configurações da escola.
             </p>
           </div>
         </div>

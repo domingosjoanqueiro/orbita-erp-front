@@ -1,4 +1,4 @@
-import { api, apiClient } from './client';
+import { api } from './client';
 
 export interface ApiServiceOptions {
   params?: Record<string, any>;
@@ -37,20 +37,11 @@ export class ApiService {
 
   }
 
-  private prepareAuth() {
-
-    apiClient.setAuthType(
-      this.authType
-    );
-
-  }
-
   protected async get<T>(
     url: string,
     options?: ApiServiceOptions
   ): Promise<T> {
 
-    this.prepareAuth();
 
     const response =
       await api.get(
@@ -58,6 +49,7 @@ export class ApiService {
         {
           ...options,
           params: normalizeListParams(options?.params),
+          authType: this.authType,
         }
       );
 
@@ -71,13 +63,12 @@ export class ApiService {
     options?: ApiServiceOptions
   ): Promise<T> {
 
-    this.prepareAuth();
 
     const response =
       await api.post(
         url,
         data,
-        options
+        { ...options, authType: this.authType }
       );
 
     return response.data;
@@ -90,13 +81,12 @@ export class ApiService {
     options?: ApiServiceOptions
   ): Promise<T> {
 
-    this.prepareAuth();
 
     const response =
       await api.put(
         url,
         data,
-        options
+        { ...options, authType: this.authType }
       );
 
     return response.data;
@@ -109,13 +99,12 @@ export class ApiService {
     options?: ApiServiceOptions
   ): Promise<T> {
 
-    this.prepareAuth();
 
     const response =
       await api.patch(
         url,
         data,
-        options
+        { ...options, authType: this.authType }
       );
 
     return response.data;
@@ -127,27 +116,23 @@ export class ApiService {
     options?: ApiServiceOptions
   ): Promise<T> {
 
-    this.prepareAuth();
 
     const response =
       await api.delete(
         url,
-        options
+        { ...options, authType: this.authType }
       );
 
     return response.data;
 
   }
 
+  // O tipo de sessão segue em cada pedido (ver authType no cliente)
   setAuthType(
     type: 'platform' | 'company'
   ) {
 
     this.authType = type;
-
-    apiClient.setAuthType(
-      type
-    );
 
   }
 

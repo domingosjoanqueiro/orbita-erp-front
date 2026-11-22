@@ -4,6 +4,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BookOpen, CalendarRange, DoorOpen, Eraser, Printer, School, UserCheck } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { ConfirmDialog } from '@/shared/components/ui/ConfirmDialog/ConfirmDialog';
 import { useToast } from '@/shared/contexts/ToastContext';
@@ -74,7 +75,7 @@ export default function SchedulesPage() {
                     (a, b) =>
                         b.academicYearName.localeCompare(a.academicYearName) ||
                         a.gradeName.localeCompare(b.gradeName, 'pt', { numeric: true }) ||
-                        a.name.localeCompare(b.name)
+                        a.name.localeCompare(b.name, 'pt', { numeric: true })
                 );
                 setClasses(list);
                 setClassUuid(prev => prev || list[0]?.uuid || '');
@@ -174,6 +175,15 @@ export default function SchedulesPage() {
                         <p className={evaluation.subtitle}>Grelha semanal das turmas, professores e salas, sem conflitos</p>
                     </div>
                 </div>
+                {tab === 'class' && classes.length === 0 && !loading && (
+                    <div className={styles.emptyGuide}>
+                        <span className={styles.emptyGuideIcon}><School size={28} /></span>
+                        <strong>Ainda não há turmas</strong>
+                        <p>O horário é montado por turma. Crie as turmas de cada classe e depois volte aqui para distribuir as aulas pela semana.</p>
+                        <Link href="/academic/classes" className={styles.emptyGuideAction}>Criar turmas →</Link>
+                    </div>
+                )}
+
                 {tab === 'class' && classSchedule && (
                     <div className={evaluation.headerStats}>
                         <div className={evaluation.headerStat}>

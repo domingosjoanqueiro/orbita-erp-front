@@ -19,7 +19,7 @@
 }
 
 .container::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
     border-radius: 3px;
 }
 
@@ -38,8 +38,8 @@
 }
 
 .header:hover {
-    border-color: #2563EB;
-    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.08);
 }
 
 .headerLeft {
@@ -52,13 +52,13 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
     transition: transform 0.3s ease;
 }
 
@@ -84,7 +84,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-secondary);
 }
 
@@ -145,16 +145,16 @@
     width: 32px;
     height: 32px;
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(29, 78, 216, 0.1));
+    background: var(--primary-soft);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #2563EB;
+    color: var(--primary);
     flex-shrink: 0;
 }
 
 .sectionTitle {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 600;
     color: var(--text-primary);
     margin: 0;
@@ -189,7 +189,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.625rem;
+    font-size: 0.7143rem;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -201,7 +201,7 @@
 }
 
 .infoValue {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 500;
     color: var(--text-primary);
     display: flex;
@@ -211,7 +211,7 @@
 }
 
 .infoSubtext {
-    font-size: 0.688rem;
+    font-size: 0.7857rem;
     font-weight: 400;
     color: var(--text-tertiary);
     margin-left: 2px;
@@ -224,14 +224,14 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #2563EB;
+    color: var(--primary);
     text-decoration: none;
     transition: all 0.2s ease;
     font-weight: 500;
 }
 
 .contactLink:hover {
-    color: #1D4ED8;
+    color: var(--primary-hover);
     text-decoration: underline;
 }
 
@@ -387,7 +387,7 @@
     }
 
     .studentMeta {
-        font-size: 0.688rem;
+        font-size: 0.7857rem;
         flex-wrap: wrap;
     }
 
@@ -411,7 +411,7 @@
     }
 
     .sectionTitle {
-        font-size: 0.813rem;
+        font-size: 0.8929rem;
     }
 
     .infoItem {
@@ -419,11 +419,11 @@
     }
 
     .infoLabel {
-        font-size: 0.563rem;
+        font-size: 0.7143rem;
     }
 
     .infoValue {
-        font-size: 0.813rem;
+        font-size: 0.8929rem;
     }
 
     .footerRight {
@@ -444,8 +444,8 @@
 }
 
 [data-theme="dark"] .header:hover {
-    border-color: #2563EB;
-    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.12);
 }
 
 [data-theme="dark"] .section {
@@ -457,7 +457,7 @@
 }
 
 [data-theme="dark"] .sectionIcon {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(29, 78, 216, 0.15));
+    background: var(--primary-soft);
     color: #60A5FA;
 }
 
@@ -478,7 +478,7 @@
 }
 
 [data-theme="dark"] .avatar {
-    background: linear-gradient(135deg, #1D4ED8, #1E3A8A);
+    background: linear-gradient(135deg, var(--primary-hover), #1E3A8A);
 }
 
 [data-theme="dark"] .sectionHeader {
@@ -541,17 +541,16 @@
    ============================================================ */
 .createUserBtn {
     margin-left: auto;
-    background: linear-gradient(135deg, #10B981, #059669);
+    background: var(--primary);
     border: none;
-    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.3);
     transition: all 0.3s ease;
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     padding: 0.25rem 0.75rem;
 }
 
 .createUserBtn:hover {
     box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
-    transform: translateY(-1px);
 }
 
 /* ============================================================
@@ -571,7 +570,7 @@
 }
 
 .userActionButtons button {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
 }
 
 .noUserFull {
@@ -581,7 +580,7 @@
 }
 
 .noUserHint {
-    font-size: 0.688rem;
+    font-size: 0.7857rem;
     color: var(--text-tertiary);
     font-weight: 400;
     margin-left: 4px;
@@ -671,7 +670,7 @@
 }
 
 .credentialsSubtitle {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     color: var(--text-secondary);
     margin: 0;
 }
@@ -702,7 +701,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 500;
     color: var(--text-secondary);
 }
@@ -714,7 +713,7 @@
 }
 
 .credentialsValue {
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     font-weight: 600;
     color: var(--text-primary);
     font-family: 'Courier New', monospace;
@@ -753,7 +752,7 @@
     padding: var(--spacing-sm) var(--spacing-md);
     background: rgba(245, 158, 11, 0.1);
     border-radius: var(--radius-md);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--warning);
     margin-bottom: var(--spacing-md);
 }
@@ -783,7 +782,7 @@
     }
 
     .credentialsValue {
-        font-size: 0.813rem;
+        font-size: 0.8929rem;
         padding: 2px 8px;
         flex: 1;
     }
@@ -816,8 +815,8 @@
 }
 
 [data-theme="dark"] .createUserBtn {
-    background: linear-gradient(135deg, #059669, #047857);
-    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.2);
+    background: var(--primary);
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.2);
 }
 
 [data-theme="dark"] .createUserBtn:hover {
@@ -826,4 +825,177 @@
 
 [data-theme="dark"] .noUserFull {
     background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* === Orbita: secções de formulário === */
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sectionTitle svg {
+  display: none;
+}
+
+/* ============================================================
+   Orbita: ficha (cabeçalho com faixa colorida e secções em cartões)
+   ============================================================ */
+.header {
+  position: relative;
+  margin: -4px 0 20px;
+  padding: 56px 20px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background:
+    linear-gradient(120deg, #4338CA 0%, #6D28D9 55%, #DB2777 100%) top / 100% 64px no-repeat,
+    var(--bg-primary);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.625rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #6366F1, #A855F7 60%, #EC4899);
+  box-shadow: 0 0 0 4px var(--bg-primary), 0 10px 22px -10px rgba(79, 70, 229, 0.8);
+}
+
+.studentName {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.studentMeta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+}
+
+.metaDivider {
+  display: none;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.section {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-primary);
+}
+
+.sectionHeader {
+  margin-bottom: 12px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--area-tone, #4F46E5);
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+}
+
+.sectionIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.infoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.infoLabel svg {
+  display: none;
+}
+
+.infoValue {
+  margin-top: 2px;
+  font-size: 0.9063rem;
+  font-weight: 550;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+@media (max-width: 720px) {
+  .content,
+  .infoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -13,7 +13,7 @@ interface LoadingProps {
 export const Loading: React.FC<LoadingProps> = ({
   size = 'md',
   overlay = false,
-  text = 'Carregando...',
+  text = 'A carregar...',
   fullScreen = false,
 }) => {
   const loadingContent = (

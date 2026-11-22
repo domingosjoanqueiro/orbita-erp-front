@@ -15,7 +15,7 @@
 
 .groupLabel {
     margin: 0 0 var(--spacing-sm);
-    font-size: 0.72rem;
+    font-size: 0.7857rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -89,14 +89,14 @@
 }
 
 .time {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     color: var(--text-tertiary);
     white-space: nowrap;
 }
 
 .message {
     margin: 4px 0 0;
-    font-size: 0.875rem;
+    font-size: 0.9286rem;
     color: var(--text-secondary);
     line-height: 1.45;
 }
@@ -117,7 +117,7 @@
     border: 1px solid var(--border-color);
     background: var(--bg-primary);
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
     font-weight: 600;
     cursor: pointer;
     transition: all var(--transition-fast);

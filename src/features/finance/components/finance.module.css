@@ -143,7 +143,7 @@
   white-space: nowrap;
 }
 
-.pillPending { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+.pillPending { background: rgba(79, 70, 229, 0.1); color: var(--primary); }
 .pillPartial { background: rgba(217, 119, 6, 0.14); color: #B45309; }
 .pillPaid { background: rgba(5, 150, 105, 0.12); color: #047857; }
 .pillCancelled { background: var(--bg-tertiary); color: var(--text-tertiary); }
@@ -429,13 +429,13 @@
   width: 52px;
   height: 52px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
 }
 
 .pageHeaderTitle {
@@ -448,7 +448,7 @@
 
 .pageHeaderSubtitle {
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   margin: 0;
 }
 
@@ -589,7 +589,7 @@
 }
 
 .rowSelected {
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(79, 70, 229, 0.06);
 }
 
 .right {
@@ -622,7 +622,7 @@
   font-size: 12.5px;
   font-weight: 600;
   color: var(--primary);
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   flex-shrink: 0;
 }
 
@@ -785,7 +785,6 @@ a.person:hover .personName {
   background: linear-gradient(135deg, var(--tone), var(--tone-2));
   color: #fff;
   box-shadow: 0 6px 14px var(--tone-glow);
-  transform: translateY(-1px);
 }
 
 .act:focus-visible {
@@ -823,9 +822,9 @@ a.person:hover .personName {
 }
 
 .navActive {
-  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   border-color: transparent;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
 }
 
 .personAvatarToned {
@@ -846,4 +845,91 @@ a.person:hover .personName {
 
 .tableCard > :last-child:not(.tableScroll):not(.tableHead):not(p) {
   padding: 4px 16px 12px;
+}
+
+/* === ERP: cabeçalho de página compacto === */
+.pageHeader {
+  padding: 0 0 var(--spacing-md);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+}
+
+.pageHeader:hover {
+  box-shadow: none;
+}
+
+.pageHeaderIcon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+
+.pageHeaderIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pageHeaderTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pageHeaderSubtitle {
+  font-size: 0.8929rem;
+}
+
+/* ============================================================
+   Sistema: separadores sublinhados (em vez de cápsulas)
+   ============================================================ */
+.nav {
+  gap: 2px;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navLink,
+.navLink:hover {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 12px;
+  margin-bottom: -1px;
+  font-size: 0.9286rem;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-strong);
+}
+
+.navActive,
+.navActive:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--primary);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+.navActive .navIcon {
+  color: var(--primary);
+}
+
+.navIcon {
+  color: var(--text-tertiary);
+}
+
+/* === Orbita: ícone do título na cor da área (como no sidebar) === */
+.pageHeaderIcon {
+  color: var(--area-tone, #4F46E5);
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-tone, #4F46E5) 18%, transparent);
 }

@@ -21,6 +21,8 @@ export interface Company {
   currency: string;
   isActive: boolean;
   usersCount?: number;
+  // módulos opcionais ativos (null = todos)
+  modules?: string[] | string | null;
   created_at: string;
   updated_at: string;
 }

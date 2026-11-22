@@ -114,7 +114,7 @@ export default function ChangePasswordPage() {
             <div className={styles.iconWrapper}>
               <Shield size={32} className={styles.shieldIcon} />
             </div>
-            <h1 className={styles.title}>Carregando...</h1>
+            <h1 className={styles.title}>A carregar...</h1>
           </div>
         </div>
       </div>
@@ -138,7 +138,7 @@ export default function ChangePasswordPage() {
           </div>
           <h1 className={styles.title}>Alteração de Senha</h1>
           <p className={styles.subtitle}>
-            Por segurança, você precisa alterar sua senha antes de continuar
+            Por segurança, tem de alterar a sua senha antes de continuar
           </p>
           <div className={styles.userInfo}>
             <span className={styles.userName}>{user?.firstName} {user?.lastName}</span>
@@ -155,7 +155,7 @@ export default function ChangePasswordPage() {
               <Input
                 id="currentPassword"
                 type={showCurrentPassword ? 'text' : 'password'}
-                placeholder="Digite sua senha atual"
+                placeholder="Introduza a senha atual"
                 leftIcon={<KeyRound size={16} />}
                 {...register('currentPassword')}
                 error={errors.currentPassword}
@@ -179,7 +179,7 @@ export default function ChangePasswordPage() {
               <Input
                 id="newPassword"
                 type={showNewPassword ? 'text' : 'password'}
-                placeholder="Digite sua nova senha"
+                placeholder="Introduza a nova senha"
                 leftIcon={<Shield size={16} />}
                 {...register('newPassword')}
                 error={errors.newPassword}

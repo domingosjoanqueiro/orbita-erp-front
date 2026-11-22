@@ -29,6 +29,7 @@ import { useLoading } from '@/shared/contexts/LoadingContext';
 import { useToast } from '@/shared/contexts/ToastContext';
 import { companyInfoService } from '@/features/identity/companies/services/company-info.service';
 import type { CompanyInfo } from '@/features/identity/companies/types/company-info.types';
+import { apiAssetUrl, getApiErrorMessage } from '@/shared/utils/api.utils';
 import styles from './page.module.css';
 
 const provinceOptions = [
@@ -146,8 +147,8 @@ export default function CompanyInfoPage() {
       setCompany(data);
       setFormData(data);
     } catch (error: any) {
-      console.error('Erro ao carregar informações da empresa:', error);
-      showError('Erro', 'Não foi possível carregar as informações da empresa');
+      console.error('Erro ao carregar informações da escola:', error);
+      showError('Erro', 'Não foi possível carregar as informações da escola');
     } finally {
       stopLoading();
     }
@@ -177,10 +178,10 @@ export default function CompanyInfoPage() {
       setFormData(updatedData);
       setIsEditing(false);
       
-      showSuccess('Informações atualizadas', 'As informações da empresa foram atualizadas com sucesso');
+      showSuccess('Informações atualizadas', 'As informações da escola foram atualizadas com sucesso');
     } catch (error: any) {
-      console.error('Erro ao salvar:', error);
-      showError('Erro', error.response?.data?.message || 'Não foi possível salvar as informações');
+      console.error('Erro ao guardar:', error);
+      showError('Erro', error.response?.data?.message || 'Não foi possível guardar as informações');
     } finally {
       setIsSaving(false);
       stopLoading();
@@ -211,10 +212,10 @@ export default function CompanyInfoPage() {
         setFormData((prev) => ({ ...prev, logo: result.logo }));
       }
       
-      showSuccess('Logo atualizado', 'O logo da empresa foi atualizado com sucesso');
+      showSuccess('Logo atualizado', 'O logo da escola foi atualizado com sucesso');
     } catch (error: any) {
       console.error('Erro ao fazer upload do logo:', error);
-      showError('Erro', 'Não foi possível fazer upload do logo');
+      showError('Erro', getApiErrorMessage(error, 'Não foi possível enviar o logótipo'));
     } finally {
       setUploadingLogo(false);
       stopLoading();
@@ -241,7 +242,7 @@ export default function CompanyInfoPage() {
       showSuccess('Logo removido', 'O logo foi removido com sucesso');
     } catch (error: any) {
       console.error('Erro ao remover logo:', error);
-      showError('Erro', 'Não foi possível remover o logo');
+      showError('Erro', getApiErrorMessage(error, 'Não foi possível remover o logótipo'));
     } finally {
       setUploadingLogo(false);
       stopLoading();
@@ -261,9 +262,9 @@ export default function CompanyInfoPage() {
             <Sparkles size={20} />
           </div>
           <div>
-            <h1 className={styles.title}>Informações da Empresa</h1>
+            <h1 className={styles.title}>Dados da Escola</h1>
             <p className={styles.subtitle}>
-              Gerencie os dados da sua organização
+              Dados e identidade da escola
             </p>
           </div>
           <div className={styles.headerBadge}>
@@ -296,7 +297,7 @@ export default function CompanyInfoPage() {
                 icon={<Save size={16} />}
                 className={styles.saveButton}
               >
-                Salvar Alterações
+                Guardar Alterações
               </Button>
             </>
           )}
@@ -311,7 +312,7 @@ export default function CompanyInfoPage() {
             <div className={styles.logoWrapper}>
               {company?.logo ? (
                 <img
-                  src={company.logo}
+                  src={apiAssetUrl(company.logo)}
                   alt={company.name}
                   className={styles.logoImage}
                 />
@@ -357,7 +358,7 @@ export default function CompanyInfoPage() {
             </div>
             <div className={styles.heroInfo}>
               <h2 className={styles.companyName}>
-                {company?.name || 'Minha Empresa'}
+                {company?.name || 'Minha Escola'}
               </h2>
               <p className={styles.companyMeta}>
                 <span className={styles.metaBadge}>
@@ -409,17 +410,17 @@ export default function CompanyInfoPage() {
               <div className={styles.cardHeader}>
                 <div className={styles.cardHeaderLeft}>
                   <Building2 size={16} className={styles.cardIcon} />
-                  <h3 className={styles.cardTitle}>Dados da Empresa</h3>
+                  <h3 className={styles.cardTitle}>Dados da Escola</h3>
                 </div>
               </div>
               <div className={styles.cardBody}>
                 <div className={styles.fieldGroup}>
-                  <label className={styles.fieldLabel}>Nome da Empresa</label>
+                  <label className={styles.fieldLabel}>Nome da Escola</label>
                   <Input
                     value={formData?.name || ''}
                     onChange={(e) => handleInputChange('name', e.target.value)}
                     disabled={!isEditing}
-                    placeholder="Digite o nome da empresa"
+                    placeholder="Introduza o nome da escola"
                     className={styles.fieldInput}
                     fullWidth
                   />
@@ -430,7 +431,7 @@ export default function CompanyInfoPage() {
                     value={formData?.legalName || ''}
                     onChange={(e) => handleInputChange('legalName', e.target.value)}
                     disabled={!isEditing}
-                    placeholder="Digite o nome legal"
+                    placeholder="Introduza o nome legal"
                     className={styles.fieldInput}
                     fullWidth
                   />
@@ -441,7 +442,7 @@ export default function CompanyInfoPage() {
                     value={formData?.taxNumber || ''}
                     onChange={(e) => handleInputChange('taxNumber', e.target.value)}
                     disabled={!isEditing}
-                    placeholder="Digite o NUIT"
+                    placeholder="Introduza o NUIT"
                     className={styles.fieldInput}
                     fullWidth
                   />
@@ -453,7 +454,7 @@ export default function CompanyInfoPage() {
                     value={formData?.email || ''}
                     onChange={(e) => handleInputChange('email', e.target.value)}
                     disabled={!isEditing}
-                    placeholder="contato@empresa.co.mz"
+                    placeholder="contacto@escola.co.mz"
                     leftIcon={<Mail size={16} />}
                     className={styles.fieldInput}
                     fullWidth
@@ -465,7 +466,7 @@ export default function CompanyInfoPage() {
                     value={formData?.website || ''}
                     onChange={(e) => handleInputChange('website', e.target.value)}
                     disabled={!isEditing}
-                    placeholder="www.empresa.co.mz"
+                    placeholder="www.escola.co.mz"
                     leftIcon={<Globe size={16} />}
                     className={styles.fieldInput}
                     fullWidth
@@ -624,7 +625,7 @@ export default function CompanyInfoPage() {
               <span className={styles.systemInfoValue}>{company?.uuid || '-'}</span>
             </div>
             <div className={styles.systemInfoItem}>
-              <span className={styles.systemInfoLabel}>ID da Empresa</span>
+              <span className={styles.systemInfoLabel}>ID da Escola</span>
               <span className={styles.systemInfoValue}>{company?.id || '-'}</span>
             </div>
             <div className={styles.systemInfoItem}>
@@ -651,8 +652,8 @@ function CompanyInfoSkeleton() {
     <div className={styles.page}>
       <div className={styles.header}>
         <div>
-          <h1 className={styles.title}>Informações da Empresa</h1>
-          <p className={styles.subtitle}>Carregando...</p>
+          <h1 className={styles.title}>Dados da Escola</h1>
+          <p className={styles.subtitle}>A carregar...</p>
         </div>
       </div>
       <div className={styles.content}>

@@ -23,7 +23,7 @@ const createSchema = z.object({
   name: z.string()
     .min(4, 'Nome deve ter no mínimo 4 caracteres')
     .max(9, 'Nome deve ter no máximo 9 caracteres')
-    .regex(/^\d{4}$/, 'Digite um ano válido (ex: 2026)'),
+    .regex(/^\d{4}$/, 'Introduza um ano válido (ex: 2026)'),
   startDate: z.string().min(1, 'Data de início é obrigatória'),
   endDate: z.string().min(1, 'Data de fim é obrigatória'),
 }).refine((data) => {
@@ -39,7 +39,7 @@ const updateSchema = z.object({
   name: z.string()
     .min(4, 'Nome deve ter no mínimo 4 caracteres')
     .max(9, 'Nome deve ter no máximo 9 caracteres')
-    .regex(/^\d{4}$/, 'Digite um ano válido (ex: 2026)')
+    .regex(/^\d{4}$/, 'Introduza um ano válido (ex: 2026)')
     .optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
@@ -137,8 +137,8 @@ export const AcademicYearForm: React.FC<AcademicYearFormProps> = ({
 
       onSuccess(isEditing ? undefined : response);
     } catch (error: any) {
-      console.error('Erro ao salvar ano:', error);
-      let errorMessage = 'Erro ao salvar ano. Tente novamente.';
+      console.error('Erro ao guardar ano:', error);
+      let errorMessage = 'Erro ao guardar ano. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {

@@ -84,8 +84,8 @@ export const SchoolLevelForm: React.FC<SchoolLevelFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar nível:', error);
-      let errorMessage = 'Erro ao salvar nível. Tente novamente.';
+      console.error('Erro ao guardar nível:', error);
+      let errorMessage = 'Erro ao guardar nível. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {

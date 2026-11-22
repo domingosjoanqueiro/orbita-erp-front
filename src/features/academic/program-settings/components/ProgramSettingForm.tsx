@@ -207,7 +207,6 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
   };
 
   const onSubmit = async (data: CreateFormData | UpdateFormData) => {
-    console.log('🚀 onSubmit chamado com dados:', data);
     
     try {
       setIsSubmitting(true);
@@ -252,7 +251,6 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
         })),
       };
 
-      console.log('📤 Payload final enviado:', JSON.stringify(payload, null, 2));
 
       let response;
       if (isEditing && setting) {
@@ -265,10 +263,10 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('❌ Erro ao salvar configuração:', error);
+      console.error('❌ Erro ao guardar configuração:', error);
       console.error('❌ Detalhes do erro:', error.response?.data);
       
-      let errorMessage = 'Erro ao salvar configuração. Tente novamente.';
+      let errorMessage = 'Erro ao guardar configuração. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -284,7 +282,6 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
 
   // Função para submeter diretamente (fallback)
   const handleDirectSubmit = async () => {
-    console.log('🔘 handleDirectSubmit chamado');
     
     const data = {
       programUuid: watchedValues.programUuid || '',
@@ -296,7 +293,6 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
       periods: periods,
     };
     
-    console.log('📊 Dados coletados para submit direto:', data);
     await onSubmit(data as any);
   };
 
@@ -338,7 +334,7 @@ export const ProgramSettingForm: React.FC<ProgramSettingFormProps> = ({
             <Select
               label="Programa"
               options={programOptions}
-              placeholder={loadingPrograms ? 'Carregando...' : 'Selecione um programa'}
+              placeholder={loadingPrograms ? 'A carregar...' : 'Selecione um programa'}
               value={watchedValues.programUuid || ''}
               onChange={(e) => setValue('programUuid', e.target.value)}
               error={errors.programUuid?.message}

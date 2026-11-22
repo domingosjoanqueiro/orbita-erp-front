@@ -1,36 +1,61 @@
-import { api } from '@/shared/services/api/client';
-import type { User, CreateUserDTO, UpdateUserDTO, UserFilters } from '../types/user.types';
+import { ApiService } from '@/shared/services/api/api.service';
+import { extractApiData, extractApiList } from '@/shared/utils/api.utils';
+import type {
+  CreateUserDTO,
+  UpdateUserDTO,
+  User,
+  UserFilters,
+  UserListResult,
+  UserRoleSummary,
+} from '../types/user.types';
 
-class UserService {
+// A API devolve booleanos do MySQL como 0/1
+const normalizeUser = (user: User): User => ({ ...user, isActive: Boolean(Number(user.isActive)) });
+
+class UserService extends ApiService {
   private basePath = '/users';
 
-  async getAll(filters?: UserFilters) {
-    const { data } = await api.get(this.basePath, { params: filters });
-    return data;
+  constructor() {
+    super('company');
   }
 
-  async getById(id: string) {
-    const { data } = await api.get(`${this.basePath}/${id}`);
-    return data;
+  async getAll(filters?: UserFilters): Promise<UserListResult> {
+    const response = await this.get<unknown>(this.basePath, { params: filters });
+    const extracted = extractApiList<User>(response);
+    return {
+      data: extracted.data.map(normalizeUser),
+      total: extracted.total,
+      page: extracted.page || filters?.page || 1,
+      limit: extracted.limit || filters?.limit || 10,
+      totalPages: extracted.totalPages || 1,
+    };
   }
 
-  async create(userData: CreateUserDTO) {
-    const { data } = await api.post(this.basePath, userData);
-    return data;
+  async create(data: CreateUserDTO): Promise<User> {
+    const response = await this.post<unknown>(this.basePath, data);
+    return normalizeUser(extractApiData<User>(response));
   }
 
-  async update(id: string, userData: UpdateUserDTO) {
-    const { data } = await api.patch(`${this.basePath}/${id}`, userData);
-    return data;
+  async update(uuid: string, data: UpdateUserDTO): Promise<User> {
+    const response = await this.patch<unknown>(`${this.basePath}/${uuid}`, data);
+    return normalizeUser(extractApiData<User>(response));
   }
 
-  async delete(id: string) {
-    await api.delete(`${this.basePath}/${id}`);
+  async toggleStatus(uuid: string, isActive: boolean): Promise<void> {
+    await this.patch(`${this.basePath}/${uuid}/status`, { isActive });
   }
 
-  async toggleActive(id: string) {
-    const { data } = await api.patch(`${this.basePath}/${id}/toggle-active`);
-    return data;
+  async remove(uuid: string): Promise<void> {
+    await this.delete(`${this.basePath}/${uuid}`);
+  }
+
+  async getRoles(uuid: string): Promise<UserRoleSummary[]> {
+    const response = await this.get<unknown>(`${this.basePath}/${uuid}/roles`);
+    return extractApiData<{ roles?: UserRoleSummary[] }>(response)?.roles ?? [];
+  }
+
+  async syncRoles(uuid: string, roleUuids: string[]): Promise<void> {
+    await this.put(`${this.basePath}/${uuid}/roles`, { roles: roleUuids });
   }
 }
 

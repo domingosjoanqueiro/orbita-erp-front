@@ -1,15 +1,18 @@
 // src/shared/types/permission.types.ts
 
+// Permissão tal como a API a devolve (o código identifica-a, ex.: students.read)
 export interface Permission {
   id: string;
+  uuid?: string;
   name: string;
-  resource: string;
-  action: 'create' | 'read' | 'update' | 'delete' | 'manage';
+  code: string;
   module: string;
   description?: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+  resource?: string;
+  action?: 'create' | 'read' | 'update' | 'delete' | 'manage';
+  isActive?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface PermissionFilters {

@@ -29,7 +29,7 @@
 }
 
 .number {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   color: var(--sp-text-2);
   font-weight: 600;
 }
@@ -51,13 +51,13 @@
 }
 
 .rowLabel {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   color: var(--sp-text-2);
   flex-shrink: 0;
 }
 
 .rowValue {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   text-align: right;
   min-width: 0;
@@ -184,7 +184,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 600;
   color: var(--sp-text-2);
 }
@@ -228,7 +228,7 @@
   background: none;
   color: var(--sp-accent);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -238,7 +238,7 @@
   border-radius: 12px;
   background: var(--tone-danger-soft);
   color: var(--tone-danger);
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
 }
 
 @keyframes fade {

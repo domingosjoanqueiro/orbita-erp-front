@@ -11,12 +11,10 @@ class PlatformDashboardService extends ApiService {
   async getStats(): Promise<PlatformStats> {
     try {
       const response = await this.get<any>(`${this.basePath}/stats`);
-      console.log('📊 Resposta completa da API:', response);
       
       // A resposta está dentro de response.data
       const data = response.data || response;
       
-      console.log('📊 Dados extraídos:', data);
       
       // Mapear a resposta para o formato esperado
       const stats: PlatformStats = {
@@ -47,10 +45,9 @@ class PlatformDashboardService extends ApiService {
         })) || [],
       };
       
-      console.log('📊 Stats mapeados:', stats);
       return stats;
     } catch (error) {
-      console.error('❌ Erro ao buscar stats:', error);
+      console.error('❌ Erro ao procurar stats:', error);
       return {
         totalCompanies: 0,
         totalUsers: 0,
@@ -70,7 +67,7 @@ class PlatformDashboardService extends ApiService {
       const response = await this.get<{ data: PlatformActivity[]; total: number }>(`${this.basePath}/activities`);
       return response;
     } catch (error) {
-      console.error('❌ Erro ao buscar atividades:', error);
+      console.error('❌ Erro ao procurar atividades:', error);
       return { data: [], total: 0 };
     }
   }

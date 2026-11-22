@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   padding-bottom: var(--spacing-sm);
@@ -39,7 +39,7 @@
 }
 
 .fieldHint {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   font-style: italic;
 }
@@ -77,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
 }
 
@@ -116,7 +116,7 @@
 
 /* ============ PERÍODOS ============ */
 .sectionDescription {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -155,13 +155,13 @@
   background: linear-gradient(135deg, #8B5CF6, #6D28D9);
   color: white;
   border-radius: var(--radius-sm);
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
   font-family: monospace;
 }
 
 .periodLabel {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -184,6 +184,21 @@
   }
 
   .periodBadge {
-    font-size: 0.625rem;
+    font-size: 0.7143rem;
   }
+}
+
+/* === Orbita: secções de formulário === */
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sectionTitle svg {
+  display: none;
 }

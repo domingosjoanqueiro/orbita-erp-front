@@ -23,7 +23,6 @@ class SubjectService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
     
-    console.log('📥 SubjectService.getAll - Resposta:', response);
     const extracted = extractApiList<Subject>(response);
     return {
       data: extracted.data,

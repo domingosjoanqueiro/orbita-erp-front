@@ -27,7 +27,7 @@ export function Table<T extends Record<string, any>>({
   onRowClick,
 }: TableProps<T>) {
   if (isLoading) {
-    return <div className={styles.loading}>Carregando...</div>;
+    return <div className={styles.loading}>A carregar...</div>;
   }
 
   if (!data || data.length === 0) {

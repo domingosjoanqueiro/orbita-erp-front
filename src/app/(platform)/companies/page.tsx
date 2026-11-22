@@ -36,6 +36,8 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { CompanyForm } from '@/features/identity/companies/components/CompanyForm';
 import { companyService } from '@/shared/services/core/company.service';
 import type { Company, CompanyFilters } from '@/shared/services/core/company.service';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
+import { COMPANY_MODULE_INFO, resolveCompanyModules } from '@/shared/constants/company-modules';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -76,7 +78,7 @@ export default function CompaniesPage() {
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [viewMode, setViewMode] = useState<ViewMode>('table');
   
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
@@ -148,8 +150,8 @@ export default function CompaniesPage() {
       setCompanies(normalizedCompanies);
       setTotal(totalItems || normalizedCompanies.length);
     } catch (error: any) {
-      console.error('Erro ao carregar empresas:', error);
-      showError('Erro', error.response?.data?.message || 'Não foi possível carregar as empresas');
+      console.error('Erro ao carregar escolas:', error);
+      showError('Erro', error.response?.data?.message || 'Não foi possível carregar as escolas');
       setCompanies([]);
       setTotal(0);
     } finally {
@@ -170,6 +172,15 @@ export default function CompaniesPage() {
     setSelectedCompany(null);
     setIsModalOpen(true);
   };
+
+  // Atalho do painel (ex.: /companies?new=1) abre logo o formulário
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('new') === '1') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- abre o formulário pedido no link
+      handleCreate();
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
 
   const handleEdit = (company: Company) => {
     setSelectedCompany(company);
@@ -203,11 +214,11 @@ export default function CompaniesPage() {
 
       if (type === 'delete') {
         await companyService.remove(companyUuid!);
-        showSuccess('Empresa excluída', `${companyName} foi removida com sucesso`);
+        showSuccess('Escola eliminada', `${companyName} foi removida com sucesso`);
       } else if (type === 'toggle') {
         await companyService.toggleStatus(companyUuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
-        showSuccess(`Empresa ${newStatus}`, `${companyName} foi ${newStatus} com sucesso`);
+        showSuccess(`Escola ${newStatus}`, `${companyName} foi ${newStatus} com sucesso`);
       }
       
       setConfirmDialog({ isOpen: false, type: 'delete' });
@@ -239,14 +250,14 @@ export default function CompaniesPage() {
       <div className={styles.emptyIconWrapper}>
         <Building size={48} className={styles.emptyIcon} />
       </div>
-      <h3 className={styles.emptyTitle}>Nenhuma empresa encontrada</h3>
+      <h3 className={styles.emptyTitle}>Nenhuma escola encontrada</h3>
       <p className={styles.emptySubtext}>
         {searchTerm || filters.isActive !== undefined
           ? 'Tente ajustar seus filtros para encontrar o que procura'
-          : 'Comece criando sua primeira empresa no sistema'}
+          : 'Comece criando a primeira escola no sistema'}
       </p>
       <Button icon={<Plus size={18} />} onClick={handleCreate}>
-        Criar empresa
+        Criar escola
       </Button>
     </div>
   );
@@ -297,7 +308,7 @@ export default function CompaniesPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(company)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -312,7 +323,7 @@ export default function CompaniesPage() {
                 </div>
                 <div className={styles.infoItem}>
                   <Users size={14} />
-                  <span>{company.usersCount || 0} usuários</span>
+                  <span>{company.usersCount || 0} utilizadores</span>
                 </div>
               </div>
             </div>
@@ -345,10 +356,11 @@ export default function CompaniesPage() {
         <table className={styles.table}>
           <thead>
             <tr>
-              <th className={styles.th}>Empresa</th>
+              <th className={styles.th}>Escola</th>
               <th className={styles.th}>Email</th>
-              <th className={styles.th}>Usuários</th>
-              <th className={styles.th}>Status</th>
+              <th className={styles.th}>Utilizadores</th>
+              <th className={styles.th}>Módulos</th>
+              <th className={styles.th}>Estado</th>
               <th className={styles.th} style={{ textAlign: 'right' }}>Ações</th>
             </tr>
           </thead>
@@ -376,6 +388,21 @@ export default function CompaniesPage() {
                     <span>{company.usersCount || 0}</span>
                   </div>
                 </td>
+                <td className={styles.td}>
+                  <div className={styles.moduleChips}>
+                    {resolveCompanyModules(company.modules).map((module) => (
+                      <span
+                        key={module}
+                        className={styles.moduleChip}
+                        style={{ '--tone': COMPANY_MODULE_INFO[module].tone } as React.CSSProperties}
+                        title={COMPANY_MODULE_INFO[module].description}
+                      >
+                        {COMPANY_MODULE_INFO[module].label}
+                      </span>
+                    ))}
+                    {resolveCompanyModules(company.modules).length === 0 && <span className={styles.moduleNone}>Só secretaria</span>}
+                  </div>
+                </td>
                 <td className={styles.td}>{getStatusBadge(company.isActive)}</td>
                 <td className={styles.td} style={{ textAlign: 'right' }}>
                   <div className={styles.actions}>
@@ -400,7 +427,7 @@ export default function CompaniesPage() {
                     <button
                       className={styles.actionButton}
                       onClick={() => handleDelete(company)}
-                      title="Excluir"
+                      title="Eliminar"
                     >
                       <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -419,8 +446,8 @@ export default function CompaniesPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Empresas</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <h1 className={styles.title}>Escolas</h1>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -444,13 +471,13 @@ export default function CompaniesPage() {
             <Building2 size={20} />
           </div>
           <div>
-            <h1 className={styles.title}>Empresas</h1>
+            <h1 className={styles.title}>Escolas</h1>
             <p className={styles.subtitle}>
-              Gerencie todas as empresas do sistema
+              Escolas registadas na plataforma
             </p>
           </div>
           <span className={styles.totalCount}>
-            {total} empresas
+            {total} {total === 1 ? 'escola' : 'escolas'}
           </span>
         </div>
         <div className={styles.headerActions}>
@@ -459,7 +486,7 @@ export default function CompaniesPage() {
             onClick={handleCreate}
             className={styles.createButton}
           >
-            Nova Empresa
+            Nova Escola
           </Button>
         </div>
       </div>
@@ -471,7 +498,7 @@ export default function CompaniesPage() {
             <Search size={16} className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Pesquisar empresas..."
+              placeholder="Pesquisar escolas..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -506,7 +533,7 @@ export default function CompaniesPage() {
         <div className={styles.toolbarRight}>
           <span className={styles.lastUpdate}>
             <Clock size={12} />
-            {total} empresas encontradas
+            {total} encontradas
           </span>
         </div>
       </div>
@@ -515,7 +542,7 @@ export default function CompaniesPage() {
       {showFilters && (
         <div className={styles.filtersPanel}>
           <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Status</label>
+            <label className={styles.filterLabel}>Estado</label>
             <div className={styles.filterOptions}>
               <button
                 className={`${styles.filterChip} ${filters.isActive === undefined ? styles.active : ''}`}
@@ -543,6 +570,21 @@ export default function CompaniesPage() {
       {/* Content */}
       {viewMode === 'cards' ? renderCardsView() : renderTableView()}
 
+      {/* Paginação */}
+      {total > 0 && (
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Pagination
+            page={filters.page || 1}
+            totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+            total={total}
+            limit={filters.limit || 10}
+            onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+            onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+            itemLabel="escolas"
+          />
+        </div>
+      )}
+
       {/* Confirm Dialog */}
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
@@ -550,22 +592,22 @@ export default function CompaniesPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Empresa'
+            ? 'Eliminar Escola'
             : confirmDialog.isActive
-            ? 'Desativar Empresa'
-            : 'Ativar Empresa'
+            ? 'Desativar Escola'
+            : 'Ativar Escola'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a empresa "${confirmDialog.companyName}"? Esta ação não pode ser desfeita.`
+            ? `Tem certeza que deseja eliminar a escola "${confirmDialog.companyName}"? Esta ação não pode ser desfeita.`
             : confirmDialog.isActive
-            ? `Tem certeza que deseja desativar a empresa "${confirmDialog.companyName}"?`
-            : `Tem certeza que deseja ativar a empresa "${confirmDialog.companyName}"?`
+            ? `Tem certeza que deseja desativar a escola "${confirmDialog.companyName}"?`
+            : `Tem certeza que deseja ativar a escola "${confirmDialog.companyName}"?`
         }
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'
@@ -577,7 +619,7 @@ export default function CompaniesPage() {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={selectedCompany ? 'Editar Empresa' : 'Nova Empresa'}
+        title={selectedCompany ? 'Editar escola' : 'Nova escola'}
         size="lg"
       >
         <CompanyForm
@@ -586,10 +628,10 @@ export default function CompaniesPage() {
             setIsModalOpen(false);
             setSelectedCompany(null);
             showSuccess(
-              selectedCompany ? 'Empresa atualizada' : 'Empresa criada',
+              selectedCompany ? 'Escola atualizada' : 'Escola criada',
               selectedCompany 
                 ? `${selectedCompany.name} foi atualizada com sucesso`
-                : 'Nova empresa criada com sucesso'
+                : 'Nova escola criada com sucesso'
             );
             loadCompanies();
           }}

@@ -28,9 +28,9 @@ export interface AccessCredentials {
 
 interface SystemAccessSectionProps {
     access: SystemAccess | null | undefined;
-    // estado da ficha (professor/estudante); o acesso não pode ficar ativo com a ficha inativa
+    // estado da ficha (professor/aluno); o acesso não pode ficar ativo com a ficha inativa
     personActive: boolean;
-    // "professor" / "estudante"
+    // "professor" / "aluno"
     personNoun: string;
     canManage: boolean;
     onCreate: () => Promise<AccessCredentials>;

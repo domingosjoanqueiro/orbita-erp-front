@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -44,7 +44,7 @@
 }
 
 .label {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -67,7 +67,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition-fast);
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   position: relative;
   min-height: 60px;
@@ -80,7 +80,7 @@
 
 .shiftOption.selected {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.05);
+  background: rgba(79, 70, 229, 0.05);
   color: var(--primary);
 }
 
@@ -96,7 +96,7 @@
 }
 
 .errorMessage {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--error);
 }
 
@@ -125,7 +125,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
 }
 
@@ -134,7 +134,7 @@
 }
 
 .toggleHelp {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-tertiary);
   margin: 0;
   padding-left: 2rem;
@@ -169,4 +169,19 @@
   .actions button {
     width: 100%;
   }
+}
+
+/* === Orbita: secções de formulário === */
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sectionTitle svg {
+  display: none;
 }

@@ -103,8 +103,6 @@ export const ClassForm: React.FC<ClassFormProps> = ({
           classService.getGrades(),
         ]);
 
-        console.log('years', years);
-        console.log('grades', gradesList);
         setAcademicYears(years);
         setGrades(gradesList);
       } catch (error) {
@@ -202,8 +200,8 @@ export const ClassForm: React.FC<ClassFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar turma:', error);
-      let errorMessage = 'Erro ao salvar turma. Tente novamente.';
+      console.error('Erro ao guardar turma:', error);
+      let errorMessage = 'Erro ao guardar turma. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -243,7 +241,7 @@ export const ClassForm: React.FC<ClassFormProps> = ({
             <Select
               label="Ano Académico"
               options={academicYearOptions}
-              placeholder={loadingData ? 'Carregando...' : 'Selecione o ano'}
+              placeholder={loadingData ? 'A carregar...' : 'Selecione o ano'}
               value={watchedValues.academicYearUuid || ''}
               onChange={(e) => setValue('academicYearUuid', e.target.value)}
               error={errors.academicYearUuid?.message}
@@ -256,7 +254,7 @@ export const ClassForm: React.FC<ClassFormProps> = ({
             <Select
               label="Classe"
               options={gradeOptions}
-              placeholder={loadingData ? 'Carregando...' : 'Selecione a classe'}
+              placeholder={loadingData ? 'A carregar...' : 'Selecione a classe'}
               value={watchedValues.gradeUuid || ''}
               onChange={(e) => setValue('gradeUuid', e.target.value)}
               error={errors.gradeUuid?.message}

@@ -114,8 +114,8 @@ export const SubjectForm: React.FC<SubjectFormProps> = ({
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar disciplina:', error);
-      let errorMessage = 'Erro ao salvar disciplina. Tente novamente.';
+      console.error('Erro ao guardar disciplina:', error);
+      let errorMessage = 'Erro ao guardar disciplina. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {

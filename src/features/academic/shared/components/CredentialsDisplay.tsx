@@ -9,7 +9,7 @@ interface CredentialsDisplayProps {
     title: string;
     username: string;
     password: string;
-    // ex.: "O professor" / "O estudante"
+    // ex.: "O professor" / "O aluno"
     personLabel: string;
     onClose: () => void;
 }

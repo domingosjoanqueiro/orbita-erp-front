@@ -68,7 +68,6 @@
 .linkCard:hover {
   border-color: var(--tone);
   box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
 }
 
 .linkTitle {

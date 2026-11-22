@@ -1,0 +1,85 @@
+/*
+ * Painel flutuante: a barra lateral fica sobre o fundo da aplicação e o conteúdo
+ * num painel arredondado com scroll próprio (desktop). Em ecrãs até 1024px
+ * volta ao layout de página inteira.
+ */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-app);
+}
+
+.main {
+  flex: 1;
+  /* sem isto, tabelas largas alargam a página inteira em vez de rolar dentro do cartão */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: var(--shell-gap) var(--shell-gap) var(--shell-gap) var(--sidebar-width);
+  height: calc(100vh - 2 * var(--shell-gap));
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main.collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--page-padding);
+  scroll-behavior: auto;
+}
+
+@media (max-width: 1024px) {
+  .main,
+  .main.collapsed {
+    margin: 0;
+    height: auto;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .content {
+    overflow: visible;
+  }
+}
+
+/* Impressão (recibos, horários): só o conteúdo da página */
+@media print {
+  .layout > :not(.main),
+  .main > :not(.content) {
+    display: none !important;
+  }
+
+  .main,
+  .main.collapsed {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .content {
+    padding: 0 !important;
+    overflow: visible !important;
+    max-width: none !important;
+  }
+}
+
+/* Espaço para a barra de navegação do professor (telemóvel) */
+@media (max-width: 1024px) {
+  .withBottomNav {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}

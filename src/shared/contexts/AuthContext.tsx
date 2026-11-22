@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { SESSION_COOKIE_MAX_AGE } from '@/shared/services/api/client';
 import { authService } from '@/shared/services/auth/auth.service';
 import { useLoading } from './LoadingContext';
 import { useToast } from './ToastContext';
@@ -29,6 +30,8 @@ export interface User {
     id: number;
     uuid: string;
     name: string;
+    // módulos opcionais ativos (ausente = todos)
+    modules?: string[];
   };
   // Preenchido quando o utilizador está associado a um professor (portal do professor)
   teacher?: {
@@ -142,7 +145,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem(COMPANY_USER_KEY, JSON.stringify(userData));
       return userData;
     } catch (error) {
-      console.error('Erro ao buscar usuário:', error);
+      console.error('Erro ao procurar utilizador:', error);
       throw error;
     }
   };
@@ -160,19 +163,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const tokens = (refreshed as unknown as { data?: { accessToken?: string; refreshToken?: string } })?.data ?? refreshed;
           if (tokens?.accessToken) {
             localStorage.setItem(COMPANY_TOKEN_KEY, tokens.accessToken);
-            document.cookie = `${COMPANY_TOKEN_KEY}=${tokens.accessToken}; path=/; max-age=3600; SameSite=Lax`;
+            document.cookie = `${COMPANY_TOKEN_KEY}=${tokens.accessToken}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
           }
           if (tokens?.refreshToken) {
             localStorage.setItem(COMPANY_REFRESH_TOKEN_KEY, tokens.refreshToken);
-            document.cookie = `${COMPANY_REFRESH_TOKEN_KEY}=${tokens.refreshToken}; path=/; max-age=604800; SameSite=Lax`;
+            document.cookie = `${COMPANY_REFRESH_TOKEN_KEY}=${tokens.refreshToken}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
           }
         } catch {
           // Se a renovação falhar, o próximo login resolve
         }
       }
-      document.cookie = `mustChangePassword=false; path=/; max-age=3600; SameSite=Lax`;
+      document.cookie = `mustChangePassword=false; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
 
-      // Atualizar usuário
+      // Atualizar utilizador
       const updatedUser = await refreshUser();
       showSuccess('Senha alterada!', 'Sua senha foi atualizada com sucesso');
       
@@ -190,16 +193,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 const login = async (identifier: string, password: string) => {
   try {
-    console.log('🔑 Iniciando login com:', { identifier });
     startLoading();
     
     if (!identifier || !password) {
       throw new Error('Identificador e senha são obrigatórios');
     }
 
-    console.log('📡 Chamando authService.login...');
     const response = await authService.login({ identifier, password });
-    console.log('📥 Resposta do login:', response);
     
     const { data } = response;
     
@@ -211,23 +211,20 @@ const login = async (identifier: string, password: string) => {
       throw new Error('Token de acesso não encontrado na resposta');
     }
 
-    console.log('💾 Salvando tokens...');
-    // Salvar tokens no localStorage
+    // Guardar tokens no localStorage
     localStorage.setItem(COMPANY_TOKEN_KEY, data.accessToken);
     if (data.refreshToken) {
       localStorage.setItem(COMPANY_REFRESH_TOKEN_KEY, data.refreshToken);
     }
     
-    // Salvar cookie para o middleware
-    document.cookie = `${COMPANY_TOKEN_KEY}=${data.accessToken}; path=/; max-age=3600; SameSite=Lax`;
+    // Guardar cookie para o middleware
+    document.cookie = `${COMPANY_TOKEN_KEY}=${data.accessToken}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
     if (data.refreshToken) {
-      document.cookie = `${COMPANY_REFRESH_TOKEN_KEY}=${data.refreshToken}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `${COMPANY_REFRESH_TOKEN_KEY}=${data.refreshToken}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
     }
     
-    // Salvar usuário
-    console.log('👤 Extraindo dados do usuário...');
+    // Guardar utilizador
     const userData = extractUserData(data);
-    console.log('👤 Usuário extraído:', userData);
     
     setUser(userData);
     setMustChangePassword(userData.mustChangePassword || false);
@@ -241,13 +238,12 @@ const login = async (identifier: string, password: string) => {
       // Mantém os dados básicos do login; as permissões serão carregadas no próximo arranque
     }
 
-    // Salvar mustChangePassword em cookie
-    document.cookie = `mustChangePassword=${userData.mustChangePassword}; path=/; max-age=3600; SameSite=Lax`;
+    // Guardar mustChangePassword em cookie
+    document.cookie = `mustChangePassword=${userData.mustChangePassword}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
 
-    showSuccess('Bem-vindo!', `Olá ${userData.firstName || 'Usuário'}!`);
+    showSuccess('Bem-vindo!', `Olá ${userData.firstName || 'Utilizador'}!`);
 
     // Redirecionar
-    console.log('🔄 Redirecionando para:', userData.mustChangePassword ? '/change-password' : homePathFor(fullUser));
     if (userData.mustChangePassword) {
       router.push('/change-password');
     } else {
@@ -284,7 +280,7 @@ const login = async (identifier: string, password: string) => {
     try {
       startLoading();
       await authService.logout();
-      showSuccess('Até logo!', 'Você saiu do sistema');
+      showSuccess('Até logo!', 'Saiu do sistema');
     } catch (error) {
       console.error('Erro no logout:', error);
     } finally {

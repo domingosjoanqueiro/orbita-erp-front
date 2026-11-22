@@ -25,7 +25,6 @@
 
 .container:hover {
   box-shadow: 0 8px 32px var(--shadow-color);
-  transform: translateY(-2px);
   border-color: var(--primary-light);
 }
 
@@ -55,13 +54,13 @@
 }
 
 .title {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .count {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-secondary);
@@ -76,7 +75,7 @@
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   cursor: pointer;
   padding: 4px 10px;
@@ -139,7 +138,7 @@
   right: 0;
   width: 100px;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.03));
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.03));
   pointer-events: none;
 }
 
@@ -167,14 +166,14 @@
 }
 
 .month {
-  font-size: 0.563rem;
+  font-size: 0.7143rem;
   text-transform: uppercase;
   color: var(--text-secondary);
   letter-spacing: 0.04em;
 }
 
 .dateLabel {
-  font-size: 0.5rem;
+  font-size: 0.7143rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -250,7 +249,7 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  font-size: 0.563rem;
+  font-size: 0.7143rem;
   font-weight: 600;
   color: white;
   text-transform: uppercase;
@@ -264,7 +263,7 @@
 }
 
 .title {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -276,7 +275,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 0.563rem;
+  font-size: 0.7143rem;
   font-weight: 500;
   color: #EC4899;
   background: rgba(236, 72, 153, 0.1);
@@ -350,7 +349,7 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
 }
 
@@ -360,7 +359,7 @@
 
 .metaItem.virtual {
   color: var(--primary);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(79, 70, 229, 0.08);
   padding: 1px 6px;
   border-radius: var(--radius-sm);
 }
@@ -388,11 +387,11 @@
 .emptyTitle {
   font-weight: 500;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .emptySub {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -441,11 +440,11 @@
   }
 
   .month {
-    font-size: 0.5rem;
+    font-size: 0.7143rem;
   }
 
   .dateLabel {
-    font-size: 0.5rem;
+    font-size: 0.7143rem;
     margin-top: 0;
   }
 
@@ -454,7 +453,7 @@
   }
 
   .title {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
   }
 
   .meta {
@@ -472,11 +471,11 @@
 }
 
 [data-theme="dark"] .item.today {
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(79, 70, 229, 0.08);
 }
 
 [data-theme="dark"] .item.today .glow {
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.05));
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.05));
 }
 
 [data-theme="dark"] .importantBadge {

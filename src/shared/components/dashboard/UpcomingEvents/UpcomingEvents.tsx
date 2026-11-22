@@ -163,6 +163,7 @@ export const UpcomingEvents: React.FC<UpcomingEventsProps> = ({
                     )}
                   </div>
                   <div className={styles.actions}>
+                    {onToggleNotification && (
                     <button 
                       className={styles.notify}
                       onClick={() => onToggleNotification?.(event.id)}
@@ -173,7 +174,8 @@ export const UpcomingEvents: React.FC<UpcomingEventsProps> = ({
                         <BellOff size={14} />
                       )}
                     </button>
-                    <button className={styles.arrowBtn}>
+                    )}
+                    <button type="button" className={styles.arrowBtn} onClick={onViewAll} aria-label="Abrir calendário">
                       <ChevronRight size={14} />
                     </button>
                   </div>

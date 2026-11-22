@@ -32,7 +32,7 @@ class PlatformRoleService extends ApiService {
     }
 
     async update(uuid: string, data: UpdatePlatformRoleRequest): Promise<PlatformRole> {
-        return this.put(`${this.basePath}/${uuid}`, data);
+        return this.patch(`${this.basePath}/${uuid}`, data);
     }
 
     async toggleStatus(uuid: string, isActive: boolean): Promise<PlatformRole> {

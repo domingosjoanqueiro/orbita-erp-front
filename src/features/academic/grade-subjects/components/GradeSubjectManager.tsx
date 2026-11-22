@@ -125,7 +125,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
             setSelectedSubjects(assignedUuids);
 
             if (all.length === 0) {
-                setLoadError('Nenhuma disciplina cadastrada no sistema');
+                setLoadError('Nenhuma disciplina registada no sistema');
             }
         } catch (error) {
             console.error('❌ Erro ao carregar dados:', error);
@@ -220,9 +220,6 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
                 ...backendAssignedUuids,
             ]);
 
-            console.log('➕ Para adicionar:', toAdd);
-            console.log('➖ Para remover:', toRemove);
-            console.log('📚 Cargas horárias:', workloads);
 
             const operations: Promise<any>[] = [];
 
@@ -330,7 +327,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
 
         } catch (error: any) {
             console.error(
-                '❌ Erro ao salvar associações:',
+                '❌ Erro ao guardar associações:',
                 error
             );
 
@@ -342,7 +339,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
             showError(
                 'Erro',
                 error?.response?.data?.message ||
-                'Erro ao salvar associações'
+                'Erro ao guardar associações'
             );
 
         } finally {
@@ -354,7 +351,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
         return (
             <div className={styles.loadingContainer}>
                 <Loader2 size={32} className={styles.spinner} />
-                <p>Carregando disciplinas...</p>
+                <p>A carregar disciplinas...</p>
             </div>
         );
     }
@@ -371,7 +368,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
                 <div className={styles.headerInfo}>
                     <GraduationCap size={20} />
                     <div>
-                        <h3 className={styles.title}>Gerenciar Disciplinas</h3>
+                        <h3 className={styles.title}>Gerir Disciplinas</h3>
                         <p className={styles.subtitle}>
                             Classe: <strong>{gradeName}</strong>
                         </p>
@@ -410,7 +407,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
                     <Search size={16} className={styles.searchIcon} />
                     <input
                         type="text"
-                        placeholder="Buscar disciplinas..."
+                        placeholder="Procurar disciplinas..."
                         value={searchTerm}
                         onChange={(event) => setSearchTerm(event.target.value)}
                         className={styles.searchInput}
@@ -449,7 +446,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
                         <p>
                             {searchTerm
                                 ? 'Nenhuma disciplina encontrada com esse termo'
-                                : 'Nenhuma disciplina cadastrada'}
+                                : 'Nenhuma disciplina registada'}
                         </p>
                     </div>
                 ) : (
@@ -557,7 +554,7 @@ export const GradeSubjectManager: React.FC<GradeSubjectManagerProps> = ({
                         isLoading={isSaving}
                         icon={<CheckCircle size={18} />}
                     >
-                        Salvar Associações
+                        Guardar Associações
                     </Button>
                 </div>
             </div>

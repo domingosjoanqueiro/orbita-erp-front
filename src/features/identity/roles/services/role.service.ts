@@ -20,7 +20,6 @@ class RoleService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
     
-    console.log('📥 RoleService.getAll - Resposta:', response);
     const extracted = extractApiList<Role>(response);
     return {
       data: extracted.data,

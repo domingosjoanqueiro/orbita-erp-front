@@ -37,6 +37,7 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { teacherAssignmentService } from '@/features/academic/teacher-assignments/services/teacher-assignment.service';
 import { TeacherAssignmentForm } from '@/features/academic/teacher-assignments/components/TeacherAssignmentForm';
 import type { TeacherAssignment, TeacherAssignmentFilters } from '@/features/academic/teacher-assignments/types/teacher-assignment.types';
+import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -284,7 +285,7 @@ export default function TeacherAssignmentsPage() {
                     <button
                         className={styles.actionButton}
                         onClick={() => handleDelete(item)}
-                        title="Excluir"
+                        title="Eliminar"
                     >
                         <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -354,7 +355,7 @@ export default function TeacherAssignmentsPage() {
                                 <button
                                     className={styles.iconButton}
                                     onClick={() => handleDelete(assignment)}
-                                    title="Excluir"
+                                    title="Eliminar"
                                 >
                                     <Trash2 size={16} className={styles.actionDanger} />
                                 </button>
@@ -437,7 +438,7 @@ export default function TeacherAssignmentsPage() {
                 <div className={styles.header}>
                     <div>
                         <h1 className={styles.title}>Atribuições de Professores</h1>
-                        <p className={styles.subtitle}>Carregando...</p>
+                        <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -463,7 +464,7 @@ export default function TeacherAssignmentsPage() {
                     <div>
                         <h1 className={styles.title}>Atribuições de Professores</h1>
                         <p className={styles.subtitle}>
-                            Gerencie a atribuição de professores às disciplinas
+                            Gestão da atribuição de professores às disciplinas
                         </p>
                     </div>
                     <span className={styles.totalCount}>{total} atribuições</span>
@@ -555,6 +556,21 @@ export default function TeacherAssignmentsPage() {
             <div className={styles.content}>
                 {viewMode === 'cards' ? renderCardsView() : renderTableView()}
             </div>
+
+            {/* Paginação */}
+            {total > 0 && (
+              <div style={{ marginTop: 'var(--spacing-lg)' }}>
+                <Pagination
+                  page={filters.page || 1}
+                  totalPages={Math.max(1, Math.ceil(total / (filters.limit || 10)))}
+                  total={total}
+                  limit={filters.limit || 10}
+                  onPageChange={(page) => setFilters((prev) => ({ ...prev, page }))}
+                  onLimitChange={(limit) => setFilters((prev) => ({ ...prev, limit, page: 1 }))}
+                  itemLabel="atribuições"
+                />
+              </div>
+            )}
 
             {/* Confirm Dialog */}
             <ConfirmDialog

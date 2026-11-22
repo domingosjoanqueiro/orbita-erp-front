@@ -4,15 +4,15 @@ import type { NextRequest } from 'next/server';
 const PLATFORM_TOKEN_KEY = 'platformAccessToken';
 const COMPANY_TOKEN_KEY = 'accessTokenorbitavisionapi@2026';
 
-export function middleware(request: NextRequest) {
+// Proteção de rotas por cookie de sessão (a API valida sempre o token)
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
 
   // Rotas da plataforma (Super Admin)
   const platformRoutes = ['/platform-login', '/super-admin', '/platform', '/companies', '/users-platform', '/roles-platform', ];
   const isPlatformRoute = platformRoutes.some(route => pathname.startsWith(route));
 
-  // Rotas das empresas (Company Users)
+  // Rotas das escolas (Company Users)
   const companyExact = ['/', '/dashboard', '/login', '/change-password', '/student', '/hr'];
   const companyPrefixes = [
     '/academic/',
@@ -56,8 +56,12 @@ export function middleware(request: NextRequest) {
   }
 
   // ============ COMPANY ROUTES ============
+  if (pathname === '/') {
+    return NextResponse.redirect(new URL(companyToken ? '/dashboard' : '/login', request.url));
+  }
+
   if (isCompanyRoute) {
-    // Página de login da empresa
+    // Página de login da escola
     if (pathname === '/login') {
       if (companyToken) {
         return NextResponse.redirect(new URL('/dashboard', request.url));
@@ -73,7 +77,7 @@ export function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // Rotas protegidas da empresa
+    // Rotas protegidas da escola
     if (!companyToken) {
       return NextResponse.redirect(new URL('/login', request.url));
     }

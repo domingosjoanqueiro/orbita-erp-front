@@ -82,16 +82,14 @@ export const RoleForm: React.FC<RoleFormProps> = ({
   const watchedValues = watch();
 
   // ✅ Log para debug
-  console.log('📝 RoleForm - Valores atuais:', watchedValues);
-  console.log('📝 RoleForm - Erros:', errors);
 
   // Agrupar permissões por módulo
   const groupedPermissions = permissions.reduce((acc, perm) => {
-    const module = perm.module || 'geral';
-    if (!acc[module]) {
-      acc[module] = [];
+    const moduleName = perm.module || 'geral';
+    if (!acc[moduleName]) {
+      acc[moduleName] = [];
     }
-    acc[module].push(perm);
+    acc[moduleName].push(perm);
     return acc;
   }, {} as Record<string, Permission[]>);
 
@@ -99,8 +97,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
   const filteredGroups = Object.entries(groupedPermissions).reduce((acc, [module, perms]) => {
     const filtered = perms.filter(perm =>
       perm.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      perm.resource.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      perm.action.toLowerCase().includes(searchTerm.toLowerCase())
+      (perm.code || '').toLowerCase().includes(searchTerm.toLowerCase())
     );
     if (filtered.length > 0) {
       acc[module] = filtered;
@@ -213,7 +210,6 @@ export const RoleForm: React.FC<RoleFormProps> = ({
 
   // ✅ onSubmit com logs
   const onSubmit = async (data: RoleFormData) => {
-    console.log('🚀 onSubmit chamado com dados:', data);
 
     try {
       setIsSubmitting(true);
@@ -235,27 +231,23 @@ export const RoleForm: React.FC<RoleFormProps> = ({
 
       };
 
-      console.log('📤 Payload enviado:', payload);
 
       let response;
       if (isEditing && role) {
-        console.log('✏️ Atualizando role:', role.uuid);
         response = await roleService.update(role.uuid, payload);
         showSuccess('Role atualizada', `Role ${response.name} foi atualizada`);
       } else {
-        console.log('➕ Criando nova role');
         response = await roleService.create(payload);
         showSuccess('Role criada', `Role ${response.name} foi criada`);
       }
 
-      console.log('✅ Resposta do servidor:', response);
 
       onSuccess();
     } catch (error: any) {
-      console.error('❌ Erro ao salvar role:', error);
+      console.error('❌ Erro ao guardar role:', error);
       console.error('❌ Detalhes do erro:', error.response?.data);
 
-      let errorMessage = 'Erro ao salvar role. Tente novamente.';
+      let errorMessage = 'Erro ao guardar role. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -271,20 +263,17 @@ export const RoleForm: React.FC<RoleFormProps> = ({
 
   // ✅ Handler para o botão com validação
   const handleFormSubmit = (e: React.FormEvent) => {
-    console.log('🔄 handleFormSubmit chamado');
     e.preventDefault();
 
     // ✅ Verificar se há erros antes de submeter
     const hasErrors = Object.keys(errors).length > 0;
     if (hasErrors) {
-      console.log('❌ Erros de validação:', errors);
       showError('Erro de validação', 'Por favor, corrija os erros no formulário');
       return;
     }
 
     // ✅ Pegar os dados e submeter
     const data = getValues();
-    console.log('📝 Dados do formulário:', data);
     onSubmit(data);
   };
 
@@ -364,7 +353,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
             <Search size={16} className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Buscar permissões..."
+              placeholder="Procurar permissões..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}
@@ -436,10 +425,10 @@ export const RoleForm: React.FC<RoleFormProps> = ({
                                   className={styles.checkbox}
                                 />
                                 <span className={styles.permissionName}>
-                                  {perm.name || `${perm.resource}.${perm.action}`}
+                                  {perm.name || perm.code}
                                 </span>
                                 <Badge variant="neutral" size="sm">
-                                  {perm.action}
+                                  {perm.code}
                                 </Badge>
                               </div>
                             );

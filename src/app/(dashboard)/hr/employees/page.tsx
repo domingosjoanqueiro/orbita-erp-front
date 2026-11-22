@@ -3,7 +3,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Edit, LogOut, Plus, RotateCcw, UserPlus, Users } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Edit, LogOut, Plus, RotateCcw, UserPlus, Users } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Modal } from '@/shared/components/ui/Modal/Modal';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
@@ -30,6 +30,15 @@ import evaluation from '@/features/academic/assessments/styles/evaluation.module
 import { dashboardStyles as dash } from '@/features/dashboard-kit/DashboardKit';
 import schedules from '@/features/academic/schedules/components/Schedules.module.css';
 import finance from '@/features/finance/components/finance.module.css';
+import wizard from './EmployeeWizard.module.css';
+
+// Etapas da ficha de funcionário (campos de cada uma, para validação e erros da API)
+const EMPLOYEE_STEPS: { key: string; title: string; description: string; fields: (keyof Employee)[] }[] = [
+    { key: 'personal', title: 'Dados pessoais', description: 'Nome, género e data de nascimento.', fields: ['firstName', 'lastName', 'middleName', 'gender', 'birthDate'] },
+    { key: 'contacts', title: 'Documentos e contactos', description: 'Documento de identificação, NUIT, telefone e morada.', fields: ['documentType', 'documentNumber', 'taxNumber', 'phone', 'email', 'address'] },
+    { key: 'job', title: 'Dados profissionais', description: 'Cargo, departamento, admissão e férias.', fields: ['position', 'department', 'hireDate', 'annualLeaveDays'] },
+    { key: 'extra', title: 'Banco e emergência', description: 'Dados bancários, contacto de emergência e observações.', fields: ['bankName', 'bankAccount', 'emergencyContactName', 'emergencyContactPhone', 'notes'] },
+];
 
 const STATUS_LABELS: Record<string, string> = { ACTIVE: 'Ativo', ON_LEAVE: 'De licença', TERMINATED: 'Saiu' };
 
@@ -259,14 +268,46 @@ const EmployeeDialog: React.FC<{ initial: Partial<Employee>; onClose: () => void
         </label>
     );
 
-    const save = async () => {
+    const isEditing = !!initial.uuid;
+    const [step, setStep] = useState(0);
+    const [visited, setVisited] = useState(0);
+
+    // Erros obrigatórios de uma etapa (ou de todas, ao guardar)
+    const requiredErrors = (onlyStep?: number) => {
         const found: Record<string, string> = {};
-        if (!values.firstName || values.firstName.trim().length < 2) found.firstName = 'Indique o nome';
-        if (!values.lastName || values.lastName.trim().length < 2) found.lastName = 'Indique o apelido';
-        if (!values.position || values.position.trim().length < 2) found.position = 'Indique o cargo';
-        if (!values.hireDate) found.hireDate = 'Indique a data de admissão';
+        const check = (index: number) => onlyStep === undefined || onlyStep === index;
+        if (check(0) && (!values.firstName || values.firstName.trim().length < 2)) found.firstName = 'Indique o nome';
+        if (check(0) && (!values.lastName || values.lastName.trim().length < 2)) found.lastName = 'Indique o apelido';
+        if (check(2) && (!values.position || values.position.trim().length < 2)) found.position = 'Indique o cargo';
+        if (check(2) && !values.hireDate) found.hireDate = 'Indique a data de admissão';
+        return found;
+    };
+
+    const stepOfField = (key: string) => EMPLOYEE_STEPS.findIndex(s => s.fields.includes(key as keyof Employee));
+    const stepsWithErrors = new Set(Object.keys(errors).map(stepOfField).filter(i => i >= 0));
+
+    const goTo = (index: number) => {
+        setStep(index);
+        setVisited(prev => Math.max(prev, index));
+    };
+
+    const next = () => {
+        const found = requiredErrors(step);
+        setErrors(prev => {
+            const rest = Object.fromEntries(Object.entries(prev).filter(([key]) => stepOfField(key) !== step));
+            return { ...rest, ...found };
+        });
+        if (Object.keys(found).length === 0) goTo(Math.min(step + 1, EMPLOYEE_STEPS.length - 1));
+    };
+
+    const save = async () => {
+        const found = requiredErrors();
         setErrors(found);
-        if (Object.keys(found).length) return;
+        if (Object.keys(found).length) {
+            // leva o utilizador à primeira etapa com problemas
+            goTo(Math.min(...Object.keys(found).map(stepOfField)));
+            return;
+        }
         try {
             setSaving(true);
             const payload = {
@@ -295,7 +336,10 @@ const EmployeeDialog: React.FC<{ initial: Partial<Employee>; onClose: () => void
             showSuccess(initial.uuid ? 'Ficha atualizada' : 'Funcionário criado', saved.fullName);
             onSaved(saved);
         } catch (err) {
-            setErrors(getApiFieldErrors(err));
+            const apiErrors = getApiFieldErrors(err);
+            setErrors(apiErrors);
+            const firstStep = Object.keys(apiErrors).map(stepOfField).filter(i => i >= 0);
+            if (firstStep.length) goTo(Math.min(...firstStep));
             showError('Não foi possível guardar', getApiErrorMessage(err, 'Tente novamente.'));
         } finally {
             setSaving(false);
@@ -306,51 +350,109 @@ const EmployeeDialog: React.FC<{ initial: Partial<Employee>; onClose: () => void
         <Modal isOpen onClose={onClose} title={initial.uuid ? `Editar · ${initial.fullName}` : 'Novo funcionário'} size="xl">
             <div className={schedules.dialogBody}>
                 {initial.isTeacher && <div className={`${evaluation.banner} ${evaluation.bannerInfo}`}>Ficha de professor: o nome e os contactos são atualizados a partir da ficha do professor.</div>}
-                <div className={schedules.formGrid}>
-                    {field('firstName', 'Nome *')}
-                    {field('lastName', 'Apelido *')}
-                    {field('middleName', 'Nome do meio')}
-                    <label className={schedules.field} style={{ maxWidth: 'none' }}>
-                        <span className={schedules.fieldLabel}>Género *</span>
-                        <select className={schedules.nativeSelect} value={values.gender ?? 'FEMALE'} onChange={event => set('gender', event.target.value)}>
-                            <option value="FEMALE">Feminino</option>
-                            <option value="MALE">Masculino</option>
-                        </select>
-                    </label>
-                    {field('birthDate', 'Data de nascimento', { type: 'date' })}
-                    {field('taxNumber', 'NUIT')}
-                    <label className={schedules.field} style={{ maxWidth: 'none' }}>
-                        <span className={schedules.fieldLabel}>Tipo de documento</span>
-                        <select className={schedules.nativeSelect} value={values.documentType ?? ''} onChange={event => set('documentType', event.target.value)}>
-                            {DOCUMENT_TYPE_OPTIONS.map(option => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                    {field('documentNumber', 'Nº do documento')}
-                    {field('phone', 'Telefone')}
-                    {field('email', 'Email', { type: 'email' })}
-                    <div className={schedules.fullRow}>{field('address', 'Endereço')}</div>
-                    {field('position', 'Cargo *', { placeholder: 'Ex.: Secretária, Guarda, Contabilista' })}
-                    {field('department', 'Departamento', { placeholder: 'Ex.: Secretaria, Docência' })}
-                    {field('hireDate', 'Data de admissão *', { type: 'date' })}
-                    {field('annualLeaveDays', 'Dias de férias por ano', { type: 'number', min: 0, max: 60 })}
-                    {field('bankName', 'Banco')}
-                    {field('bankAccount', 'Conta / NIB')}
-                    {field('emergencyContactName', 'Contacto de emergência')}
-                    {field('emergencyContactPhone', 'Telefone de emergência')}
-                    <div className={schedules.fullRow}>{field('notes', 'Observações')}</div>
-                </div>
-                <div className={schedules.dialogActions}>
-                    <div className={schedules.dialogActionsRight}>
-                        <Button variant="secondary" onClick={onClose} disabled={saving}>
-                            Cancelar
-                        </Button>
-                        <Button onClick={save} isLoading={saving}>
-                            Guardar
-                        </Button>
+                <div className={wizard.wizard}>
+                    <ol className={wizard.rail}>
+                        {EMPLOYEE_STEPS.map((s, index) => {
+                            const reachable = isEditing || index <= visited;
+                            const classes = [
+                                wizard.railStep,
+                                index === step ? wizard.current : '',
+                                index !== step && index <= visited ? wizard.done : '',
+                                stepsWithErrors.has(index) ? wizard.hasError : '',
+                            ].join(' ');
+                            return (
+                                <li key={s.key}>
+                                    <button type="button" className={classes} disabled={!reachable} onClick={() => goTo(index)}>
+                                        <span className={wizard.railNumber}>{index !== step && index <= visited && !stepsWithErrors.has(index) ? '✓' : index + 1}</span>
+                                        <span className={wizard.railText}>
+                                            <small>Etapa {index + 1}</small>
+                                            <strong>{s.title}</strong>
+                                        </span>
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ol>
+
+                    <div className={wizard.content} key={step}>
+                        <h3 className={wizard.stepTitle}>{EMPLOYEE_STEPS[step].title}</h3>
+                        <p className={wizard.stepDescription}>{EMPLOYEE_STEPS[step].description}</p>
+                        <div className={schedules.formGrid}>
+                            {step === 0 && (
+                                <>
+                                    {field('firstName', 'Nome *')}
+                                    {field('lastName', 'Apelido *')}
+                                    {field('middleName', 'Segundo nome')}
+                                    <label className={schedules.field} style={{ maxWidth: 'none' }}>
+                                        <span className={schedules.fieldLabel}>Género *</span>
+                                        <select className={schedules.nativeSelect} value={values.gender ?? 'FEMALE'} onChange={event => set('gender', event.target.value)}>
+                                            <option value="FEMALE">Feminino</option>
+                                            <option value="MALE">Masculino</option>
+                                        </select>
+                                    </label>
+                                    {field('birthDate', 'Data de nascimento', { type: 'date' })}
+                                </>
+                            )}
+                            {step === 1 && (
+                                <>
+                                    <label className={schedules.field} style={{ maxWidth: 'none' }}>
+                                        <span className={schedules.fieldLabel}>Tipo de documento</span>
+                                        <select className={schedules.nativeSelect} value={values.documentType ?? ''} onChange={event => set('documentType', event.target.value)}>
+                                            {DOCUMENT_TYPE_OPTIONS.map(option => (
+                                                <option key={option.value} value={option.value}>
+                                                    {option.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </label>
+                                    {field('documentNumber', 'Nº do documento')}
+                                    {field('taxNumber', 'NUIT')}
+                                    {field('phone', 'Telefone')}
+                                    {field('email', 'Email', { type: 'email' })}
+                                    <div className={schedules.fullRow}>{field('address', 'Endereço')}</div>
+                                </>
+                            )}
+                            {step === 2 && (
+                                <>
+                                    {field('position', 'Cargo *', { placeholder: 'Ex.: Secretária, Guarda, Contabilista' })}
+                                    {field('department', 'Departamento', { placeholder: 'Ex.: Secretaria, Docência' })}
+                                    {field('hireDate', 'Data de admissão *', { type: 'date' })}
+                                    {field('annualLeaveDays', 'Dias de férias por ano', { type: 'number', min: 0, max: 60 })}
+                                </>
+                            )}
+                            {step === 3 && (
+                                <>
+                                    {field('bankName', 'Banco')}
+                                    {field('bankAccount', 'Conta / NIB')}
+                                    {field('emergencyContactName', 'Contacto de emergência')}
+                                    {field('emergencyContactPhone', 'Telefone de emergência')}
+                                    <div className={schedules.fullRow}>{field('notes', 'Observações')}</div>
+                                </>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className={wizard.actions}>
+                        {step > 0 && (
+                            <Button variant="secondary" icon={<ChevronLeft size={16} />} onClick={() => setStep(step - 1)} disabled={saving}>
+                                Anterior
+                            </Button>
+                        )}
+                        <div className={wizard.actionsRight}>
+                            <Button variant="secondary" onClick={onClose} disabled={saving}>
+                                Cancelar
+                            </Button>
+                            {step < EMPLOYEE_STEPS.length - 1 && (
+                                <Button variant={isEditing ? 'secondary' : 'primary'} icon={<ChevronRight size={16} />} iconPosition="right" onClick={next}>
+                                    Próximo
+                                </Button>
+                            )}
+                            {(isEditing || step === EMPLOYEE_STEPS.length - 1) && (
+                                <Button onClick={save} isLoading={saving}>
+                                    {isEditing ? 'Guardar alterações' : 'Criar funcionário'}
+                                </Button>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>

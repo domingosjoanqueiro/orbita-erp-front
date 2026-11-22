@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { platformAuthService } from '@/shared/services/platform/auth.service';
 import { useLoading } from './LoadingContext';
 import { useToast } from './ToastContext';
+import { SESSION_COOKIE_MAX_AGE } from '@/shared/services/api/client';
 
 export interface PlatformUser {
   id: number;
@@ -53,11 +54,11 @@ export const PlatformAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const { startLoading, stopLoading } = useLoading();
   const { showSuccess, showError } = useToast();
 
-  // Extrair dados do usuário da resposta da API
+  // Extrair dados do utilizador da resposta da API
   const extractUserData = (data: any): PlatformUser => {
     const userData = data.user || data;
     
-    // Construir o objeto do usuário da plataforma
+    // Construir o objeto do utilizador da plataforma
     const platformUser: PlatformUser = {
       id: userData.id || 0,
       uuid: userData.uuid || '',
@@ -67,7 +68,7 @@ export const PlatformAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
       username: userData.username || '',
       isRoot: userData.isRoot || false,
       isActive: userData.isActive !== undefined ? userData.isActive : true,
-      isPlatformUser: true, // Sempre true para usuários da plataforma
+      isPlatformUser: true, // Sempre true para utilizadores da plataforma
       createdAt: userData.createdAt || '',
       updatedAt: userData.updatedAt || '',
       // Adicionar uma role virtual para compatibilidade com a lógica do Sidebar
@@ -126,7 +127,7 @@ export const PlatformAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
       setUser(userData);
       localStorage.setItem(PLATFORM_USER_KEY, JSON.stringify(userData));
     } catch (error) {
-      console.error('Erro ao buscar usuário da plataforma:', error);
+      console.error('Erro ao procurar utilizador da plataforma:', error);
       throw error;
     }
   };
@@ -151,23 +152,23 @@ export const PlatformAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
         throw new Error('Token de acesso não encontrado na resposta');
       }
 
-      // Salvar tokens
+      // Guardar tokens
       localStorage.setItem(PLATFORM_TOKEN_KEY, data.accessToken);
       if (data.refreshToken) {
         localStorage.setItem(PLATFORM_REFRESH_TOKEN_KEY, data.refreshToken);
       }
       
-      // Salvar usuário
+      // Guardar utilizador
       const userData = extractUserData(data);
       if (!userData) {
-        throw new Error('Dados do usuário não encontrados');
+        throw new Error('Dados do utilizador não encontrados');
       }
 
       setUser(userData);
       localStorage.setItem(PLATFORM_USER_KEY, JSON.stringify(userData));
 
-      // Salvar cookie para o middleware
-      document.cookie = `${PLATFORM_TOKEN_KEY}=${data.accessToken}; path=/; max-age=3600`;
+      // Guardar cookie para o middleware
+      document.cookie = `${PLATFORM_TOKEN_KEY}=${data.accessToken}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
 
       showSuccess('Bem-vindo!', `Olá ${userData.firstName || 'Admin'}!`);
 
@@ -203,7 +204,7 @@ export const PlatformAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
     try {
       startLoading();
       await platformAuthService.logout();
-      showSuccess('Até logo!', 'Você saiu do sistema da plataforma');
+      showSuccess('Até logo!', 'Saiu da plataforma');
     } catch (error) {
       console.error('Erro no logout:', error);
     } finally {

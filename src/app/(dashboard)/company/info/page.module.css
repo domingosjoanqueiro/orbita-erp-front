@@ -1,5 +1,6 @@
 .page {
-  max-width: 1200px;
+  width: 100%;
+  max-width: var(--page-max-width);
   margin: 0 auto;
   animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -55,13 +56,13 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  background: var(--gradient-primary);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 
 .title {
@@ -74,7 +75,7 @@
 
 .subtitle {
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   margin: 0;
 }
 
@@ -86,7 +87,7 @@
   background: rgba(16, 185, 129, 0.1);
   color: var(--success);
   border-radius: var(--radius-sm);
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 500;
   border: 1px solid rgba(16, 185, 129, 0.15);
 }
@@ -109,13 +110,12 @@
 
 .saveButton {
   background: linear-gradient(135deg, var(--primary), var(--primary-hover)) !important;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
   border: none !important;
 }
 
 .saveButton:hover {
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
-  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4) !important;
 }
 
 .cancelButton {
@@ -207,7 +207,7 @@
   color: var(--text-primary);
   border: none;
   border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -279,7 +279,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
   flex-wrap: wrap;
 }
@@ -293,7 +293,7 @@
   font-weight: 500;
   background: rgba(16, 185, 129, 0.1);
   color: var(--success);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
 }
 
 .metaDot {
@@ -327,7 +327,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(79, 70, 229, 0.08);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -337,14 +337,14 @@
 
 .quickStatValue {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .quickStatLabel {
   display: block;
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--text-secondary);
 }
 
@@ -392,7 +392,7 @@
 }
 
 .cardTitle {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -412,17 +412,17 @@
 }
 
 .fieldLabel {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .fieldInput {
-  font-size: 0.875rem !important;
+  font-size: 0.9286rem !important;
 }
 
 .fieldSelect {
-  font-size: 0.875rem !important;
+  font-size: 0.9286rem !important;
 }
 
 /* ============ SYSTEM INFO ============ */
@@ -437,7 +437,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -458,14 +458,14 @@
 }
 
 .systemInfoLabel {
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .systemInfoValue {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   color: var(--text-primary);
   font-family: monospace;
@@ -590,4 +590,64 @@
 
 [data-theme="dark"] .quickStat {
   background: var(--bg-tertiary);
+}
+
+/* === ERP: cabeçalho de página compacto === */
+.header {
+  padding: 0 0 var(--spacing-md);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: var(--spacing-lg);
+}
+
+.header:hover {
+  box-shadow: none;
+}
+
+.headerIcon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+
+.headerIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 0.8929rem;
+}
+
+/* === Orbita: página === */
+.headerIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+  color: var(--area-tone, #4F46E5);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-tone, #4F46E5) 18%, transparent);
+}
+
+.headerIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.title {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }

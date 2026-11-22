@@ -107,7 +107,7 @@ export default function PlatformRolesPage() {
   const [selectedRole, setSelectedRole] = useState<PlatformRole | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [viewMode, setViewMode] = useState<ViewMode>('table');
   
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
@@ -200,7 +200,7 @@ export default function PlatformRolesPage() {
 
   const handleDelete = (role: PlatformRole) => {
     if (role.isSystem) {
-      showError('Ação não permitida', 'Roles do sistema não podem ser excluídas');
+      showError('Ação não permitida', 'Roles do sistema não podem ser eliminadas');
       return;
     }
     setConfirmDialog({
@@ -233,7 +233,7 @@ export default function PlatformRolesPage() {
 
       if (type === 'delete') {
         await platformRoleService.remove(roleUuid!);
-        showSuccess('Role excluída', `${roleName} foi removida com sucesso`);
+        showSuccess('Role eliminada', `${roleName} foi removida com sucesso`);
       } else if (type === 'toggle') {
         await platformRoleService.toggleStatus(roleUuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
@@ -326,7 +326,7 @@ export default function PlatformRolesPage() {
                     <button
                       className={styles.iconButton}
                       onClick={() => handleDelete(role)}
-                      title="Excluir"
+                      title="Eliminar"
                     >
                       <Trash2 size={16} className={styles.actionDanger} />
                     </button>
@@ -339,7 +339,7 @@ export default function PlatformRolesPage() {
               <div className={styles.cardInfo}>
                 <div className={styles.infoItem}>
                   <Users size={14} />
-                  <span>{role.usersCount || 0} usuários</span>
+                  <span>{role.usersCount || 0} utilizadores</span>
                 </div>
                 {role.permissions && (
                   <div className={styles.infoItem}>
@@ -350,7 +350,7 @@ export default function PlatformRolesPage() {
                 {role.companyId && (
                   <div className={styles.infoItem}>
                     <Building2 size={14} />
-                    <span>Empresa ID: {role.companyId}</span>
+                    <span>ID da escola: {role.companyId}</span>
                   </div>
                 )}
               </div>
@@ -386,7 +386,7 @@ export default function PlatformRolesPage() {
             <tr>
               <th className={styles.th}>Role</th>
               <th className={styles.th}>Tipo</th>
-              <th className={styles.th}>Usuários</th>
+              <th className={styles.th}>Utilizadores</th>
               <th className={styles.th}>Status</th>
               <th className={styles.th} style={{ textAlign: 'right' }}>Ações</th>
             </tr>
@@ -442,7 +442,7 @@ export default function PlatformRolesPage() {
                         <button
                           className={styles.actionButton}
                           onClick={() => handleDelete(role)}
-                          title="Excluir"
+                          title="Eliminar"
                         >
                           <Trash2 size={16} className={styles.actionDanger} />
                         </button>
@@ -464,7 +464,7 @@ export default function PlatformRolesPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Roles da Plataforma</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -490,7 +490,7 @@ export default function PlatformRolesPage() {
           <div>
             <h1 className={styles.title}>Roles da Plataforma</h1>
             <p className={styles.subtitle}>
-              Gerencie as roles de administração da plataforma
+              Perfis de administração da plataforma
             </p>
           </div>
           <span className={styles.totalCount}>
@@ -627,14 +627,14 @@ export default function PlatformRolesPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Role'
+            ? 'Eliminar Role'
             : confirmDialog.isActive
             ? 'Desativar Role'
             : 'Ativar Role'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a role "${confirmDialog.roleName}"? Esta ação não pode ser desfeita.`
+            ? `Tem certeza que deseja eliminar a role "${confirmDialog.roleName}"? Esta ação não pode ser desfeita.`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar a role "${confirmDialog.roleName}"?`
             : `Tem certeza que deseja ativar a role "${confirmDialog.roleName}"?`
@@ -642,7 +642,7 @@ export default function PlatformRolesPage() {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'

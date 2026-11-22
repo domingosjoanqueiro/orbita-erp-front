@@ -9,18 +9,18 @@
 
 .badge.sm {
   padding: 0.125rem 0.5rem;
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   height: 20px;
 }
 
 .badge.md {
   padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   height: 24px;
 }
 
 .badge.primary {
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   color: var(--primary);
 }
 
@@ -47,4 +47,9 @@
 .badge.neutral {
   background: var(--bg-secondary);
   color: var(--text-secondary);
+}
+/* Orbita: etiquetas em cápsula */
+.badge {
+  border-radius: var(--radius-full);
+  font-weight: 550;
 }

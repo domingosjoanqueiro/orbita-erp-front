@@ -44,7 +44,7 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 600;
   color: var(--sp-accent);
   text-decoration: none;
@@ -53,7 +53,7 @@
 
 .muted {
   color: var(--sp-text-2);
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
 }
 
 /* ---------- Cartões ---------- */
@@ -105,7 +105,7 @@
 }
 
 .heroEyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   opacity: 0.85;
 }
@@ -134,7 +134,7 @@
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.18);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -178,7 +178,7 @@
 }
 
 .statLabel {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--sp-text-2);
   font-weight: 500;
   line-height: 1.25;
@@ -230,7 +230,7 @@ a.listItem:active {
   height: 40px;
   border-radius: 12px;
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: 0.8929rem;
   font-weight: 800;
 }
 
@@ -252,7 +252,7 @@ a.listItem:active {
 }
 
 .listSubtitle {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   color: var(--sp-text-2);
   white-space: nowrap;
   overflow: hidden;
@@ -296,7 +296,7 @@ a.listItem:active {
   background: var(--sp-surface);
   color: var(--sp-text-2);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -325,7 +325,7 @@ a.listItem:active {
   gap: 4px;
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 0.6875rem;
+  font-size: 0.7857rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -393,7 +393,7 @@ a.listItem:active {
 
 .ringLabel span {
   margin-top: 3px;
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--sp-text-3);
   font-weight: 600;
 }
@@ -428,7 +428,7 @@ a.listItem:active {
 
 .emptyText {
   max-width: 320px;
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   color: var(--sp-text-2);
   line-height: 1.45;
 }
@@ -445,7 +445,7 @@ a.listItem:active {
   background: var(--sp-accent);
   color: #FFFFFF;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
@@ -496,4 +496,19 @@ a.listItem:active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
+}
+
+/* === Orbita: secções de formulário === */
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sectionTitle svg {
+  display: none;
 }

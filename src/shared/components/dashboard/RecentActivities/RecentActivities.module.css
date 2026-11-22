@@ -25,7 +25,6 @@
 
 .container:hover {
   box-shadow: 0 8px 32px var(--shadow-color);
-  transform: translateY(-2px);
   border-color: var(--primary-light);
 }
 
@@ -55,13 +54,13 @@
 }
 
 .title {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .count {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-secondary);
@@ -76,7 +75,7 @@
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 500;
   cursor: pointer;
   padding: 4px 10px;
@@ -147,7 +146,7 @@
 }
 
 .titleText {
-  font-size: 0.813rem;
+  font-size: 0.8929rem;
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -156,7 +155,7 @@
 }
 
 .time {
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -231,11 +230,11 @@
 .emptyTitle {
   font-weight: 500;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .emptySub {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -259,7 +258,7 @@
   }
 
   .titleText {
-    font-size: 0.75rem;
+    font-size: 0.8214rem;
   }
 }
 

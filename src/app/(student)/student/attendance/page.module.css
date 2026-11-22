@@ -45,7 +45,7 @@
 }
 
 .counter span {
-  font-size: 0.6875rem;
+  font-size: 0.7857rem;
   font-weight: 600;
   opacity: 0.9;
 }
@@ -70,7 +70,7 @@
 }
 
 .subjectName {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -78,7 +78,7 @@
 }
 
 .subjectMeta {
-  font-size: 0.8125rem;
+  font-size: 0.8929rem;
   white-space: nowrap;
   color: var(--sp-text-2);
 }
@@ -95,7 +95,7 @@
 
 .dayLabel {
   padding: 0 4px;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;

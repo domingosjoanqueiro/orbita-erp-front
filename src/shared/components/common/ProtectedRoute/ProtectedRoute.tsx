@@ -38,7 +38,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         flexDirection: 'column',
         gap: '1rem'
       }}>
-        <div>Carregando...</div>
+        <div>A carregar...</div>
       </div>
     );
   }
@@ -67,7 +67,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
             Sem permissão
           </h2>
           <p style={{ color: 'var(--text-secondary)' }}>
-            Você não tem permissão para acessar esta página
+            Não tem permissão para aceder a esta página
           </p>
         </div>
       );
@@ -94,7 +94,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
             Acesso negado
           </h2>
           <p style={{ color: 'var(--text-secondary)' }}>
-            Você não tem permissão para acessar esta página
+            Não tem permissão para aceder a esta página
           </p>
         </div>
       );

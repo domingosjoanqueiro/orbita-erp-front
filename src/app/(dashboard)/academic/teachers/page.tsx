@@ -120,7 +120,7 @@ export default function TeachersPage() {
       setTeachers(response.data.map(t => ({ ...t, isActive: Boolean(t.isActive) })));
       setTotal(response.total);
       setTotalPages(Math.max(1, response.totalPages));
-      // página vazia depois de excluir o último da página: recua uma
+      // página vazia depois de eliminar o último da página: recua uma
       if (response.data.length === 0 && (filters.page ?? 1) > 1) {
         setFilters(prev => ({ ...prev, page: Math.max(1, (prev.page ?? 1) - 1) }));
       }
@@ -183,7 +183,7 @@ export default function TeachersPage() {
       startLoading();
       if (type === 'delete') {
         await teacherService.remove(teacher.uuid);
-        showSuccess('Professor excluído', `${teacher.fullName} foi removido.`);
+        showSuccess('Professor eliminado', `${teacher.fullName} foi removido.`);
         if (detailsTeacher?.uuid === teacher.uuid) setDetailsTeacher(null);
         setConfirmDialog({ isOpen: false, type: 'delete' });
         await loadTeachers();
@@ -228,7 +228,7 @@ export default function TeachersPage() {
         </button>
       )}
       {canDelete && (
-        <button className={buttonClass} onClick={() => setConfirmDialog({ isOpen: true, type: 'delete', teacher })} title="Excluir" aria-label="Excluir">
+        <button className={buttonClass} onClick={() => setConfirmDialog({ isOpen: true, type: 'delete', teacher })} title="Eliminar" aria-label="Eliminar">
           <Trash2 size={16} className={styles.actionDanger} />
         </button>
       )}
@@ -445,7 +445,7 @@ export default function TeachersPage() {
           </div>
           <div>
             <h1 className={styles.title}>Professores</h1>
-            <p className={styles.subtitle}>Gerencie os professores da instituição</p>
+            <p className={styles.subtitle}>Gestão dos professores da instituição</p>
           </div>
           <span className={styles.totalCount}>{total} professores</span>
         </div>
@@ -577,25 +577,25 @@ export default function TeachersPage() {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Professor'
+            ? 'Eliminar Professor'
             : confirmTeacher?.isActive
               ? 'Desativar Professor'
               : 'Ativar Professor'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem a certeza que deseja excluir o professor "${confirmTeacher?.fullName}"? O acesso ao sistema também deixa de funcionar.`
+            ? `Tem a certeza que deseja eliminar o professor "${confirmTeacher?.fullName}"? O acesso ao sistema também deixa de funcionar.`
             : confirmTeacher?.isActive
               ? `Tem a certeza que deseja desativar o professor "${confirmTeacher?.fullName}"?${confirmTeacher?.user ? ' O acesso ao sistema também fica desativado.' : ''}`
               : `Tem a certeza que deseja ativar o professor "${confirmTeacher?.fullName}"?${confirmTeacher?.user ? ' O acesso ao sistema volta a ficar ativo.' : ''}`
         }
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
-        confirmText={confirmDialog.type === 'delete' ? 'Excluir' : confirmTeacher?.isActive ? 'Desativar' : 'Ativar'}
+        confirmText={confirmDialog.type === 'delete' ? 'Eliminar' : confirmTeacher?.isActive ? 'Desativar' : 'Ativar'}
         isLoading={isSubmittingAction}
       />
 
       {/* Formulário */}
-      <Modal isOpen={isFormOpen} onClose={closeForm} title={editingTeacher ? 'Editar Professor' : 'Novo Professor'} size="lg">
+      <Modal isOpen={isFormOpen} onClose={closeForm} title={editingTeacher ? 'Editar Professor' : 'Novo Professor'} size="xl">
         {isFormOpen && (
           <TeacherForm
             key={editingTeacher?.uuid ?? 'new'}

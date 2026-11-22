@@ -24,7 +24,6 @@ class ClassService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
     
-    console.log('📥 ClassService.getAll - Resposta:', response);
     const extracted = extractApiList<ClassWithDetails>(response);
     return {
       data: extracted.data,

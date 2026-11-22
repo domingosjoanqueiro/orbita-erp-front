@@ -11,7 +11,7 @@
 }
 
 .label {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
 }
@@ -28,7 +28,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   transition: all var(--transition-fast);
   outline: none;
   resize: vertical;
@@ -42,7 +42,7 @@
 
 .textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 .textarea.error {
@@ -105,7 +105,7 @@
 }
 
 .errorMessage {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--error);
 }
 
@@ -115,7 +115,7 @@
 
 @media (max-width: 480px) {
   .textarea {
-    font-size: 0.813rem;
+    font-size: 0.8929rem;
     padding: 0.4rem 0.625rem;
     min-height: 60px;
   }
@@ -164,7 +164,7 @@
 
 [data-theme="dark"] .textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
 [data-theme="dark"] .leftIcon {
@@ -173,4 +173,25 @@
 
 [data-theme="dark"] .rightIcon {
   color: var(--text-tertiary);
+}
+/* Orbita: área de texto igual aos campos */
+.textarea {
+  border-radius: 10px;
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9375rem;
+}
+
+.textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 550;
 }

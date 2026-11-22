@@ -1,11 +1,12 @@
 .header {
-  height: 72px;
+  height: var(--header-height);
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-xl);
+  padding: 0 var(--page-padding);
+  gap: var(--spacing-md);
   position: sticky;
   top: 0;
   z-index: var(--z-dropdown);
@@ -22,7 +23,11 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  flex: 1;
+  flex: 0 0 auto;
+}
+
+.left:empty {
+  display: none;
 }
 
 .menuButton {
@@ -53,7 +58,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   min-width: 240px;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .searchButton:hover {
@@ -63,7 +68,7 @@
 
 .searchButton:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 .searchText {
@@ -72,7 +77,7 @@
 }
 
 .searchShortcut {
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   padding: 0.125rem 0.5rem;
   background: var(--bg-primary);
   border-radius: var(--radius-sm);
@@ -90,7 +95,7 @@
   background: linear-gradient(135deg, #F59E0B, #D97706);
   color: white;
   border-radius: var(--radius-md);
-  font-size: 0.688rem;
+  font-size: 0.7857rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -103,20 +108,56 @@
 .center {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  min-width: 0;
 }
 
 .breadcrumb {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  font-size: 0.875rem;
+  gap: 2px;
+  font-size: 0.8929rem;
   color: var(--text-secondary);
+  list-style: none;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.breadcrumbEntry {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.breadcrumbSep {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.breadcrumbMuted {
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.breadcrumbLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.breadcrumbLink:hover {
+  color: var(--primary);
+  background: var(--bg-hover);
 }
 
 .breadcrumbItem {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ============ RIGHT ============ */
@@ -162,7 +203,7 @@
   background: var(--error);
   color: white;
   border-radius: 50%;
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,7 +244,7 @@
   background: none;
   border: none;
   color: var(--primary);
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -241,12 +282,12 @@
 }
 
 .notificationText {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   color: var(--text-primary);
 }
 
 .notificationTime {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -260,7 +301,7 @@
   background: none;
   border: none;
   color: var(--primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -305,7 +346,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
 }
 
 .statusDot {
@@ -327,13 +368,13 @@
 }
 
 .userName {
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .userRole {
-  font-size: 0.625rem;
+  font-size: 0.7143rem;
   color: var(--text-secondary);
 }
 
@@ -377,7 +418,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .dropdownUserInfo {
@@ -388,11 +429,11 @@
 .dropdownUserName {
   font-weight: 500;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
 }
 
 .dropdownUserEmail {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   color: var(--text-secondary);
 }
 
@@ -410,7 +451,7 @@
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
   cursor: pointer;
   transition: all 0.2s ease;
   width: 100%;
@@ -508,7 +549,7 @@
 }
 
 .searchSectionTitle {
-  font-size: 0.75rem;
+  font-size: 0.8214rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -521,16 +562,38 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
+  width: 100%;
   padding: 0.5rem 0.75rem;
+  border: none;
+  background: none;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   cursor: pointer;
   transition: background 0.2s ease;
-  font-size: 0.875rem;
+  font-size: 0.9286rem;
+  text-align: left;
 }
 
-.searchResultItem:hover {
+.searchResultItem:hover,
+.searchResultItem.selected {
   background: var(--bg-hover);
+}
+
+.searchResultItem.selected {
+  color: var(--primary);
+}
+
+.searchResultGroup {
+  margin-left: auto;
+  font-size: 0.8214rem;
+  color: var(--text-tertiary);
+}
+
+.searchEmpty {
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9286rem;
 }
 
 /* ============ ANIMATIONS ============ */
@@ -556,11 +619,22 @@
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1024px) {
-  .searchButton {
-    min-width: 180px;
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  
-  .center {
+
+  .searchButton {
+    min-width: 0;
+  }
+
+  /* Em ecrãs estreitos só fica o nome da página */
+  .breadcrumbEntry:not(:last-child) {
+    display: none;
+  }
+
+  .breadcrumbEntry:last-child .breadcrumbSep {
     display: none;
   }
 
@@ -570,16 +644,6 @@
 }
 
 @media (max-width: 768px) {
-  .header {
-    padding: 0 var(--spacing-md);
-  }
-
-  .menuButton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .searchButton {
     min-width: auto;
     padding: 0.5rem;
@@ -612,21 +676,26 @@
   }
 }
 
-@media (max-width: 480px) {
-  .notificationDropdown {
-    width: 280px;
-    right: -80px;
+/* Em ecrãs pequenos os menus ocupam a largura do ecrã (não saem pela direita) */
+@media (max-width: 640px) {
+  .notificationDropdown,
+  .dropdown {
+    position: fixed;
+    top: calc(var(--header-height) - 4px);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: auto;
+    min-width: 0;
   }
 
-  .dropdown {
-    right: -40px;
-    min-width: 200px;
+  .searchOverlay {
+    padding-top: var(--spacing-md);
   }
 }
 
 /* ============ DARK THEME ============ */
 [data-theme="dark"] .notificationItem.unread {
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(79, 70, 229, 0.1);
 }
 
 [data-theme="dark"] .dropdownItem.danger:hover {
@@ -635,4 +704,108 @@
 
 [data-theme="dark"] .platformBadge {
   background: linear-gradient(135deg, #D97706, #B45309);
+}
+/* ============================================================
+   Orbita: cabeçalho dentro do painel flutuante
+   ============================================================ */
+.header,
+.header.scrolled {
+  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: none;
+  padding: 0 var(--page-padding);
+}
+
+.breadcrumbItem {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Pesquisa como barra de comandos */
+.searchButton {
+  height: 32px;
+  min-width: 260px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-tertiary);
+  font-size: 0.9286rem;
+}
+
+.searchButton:hover {
+  background: var(--bg-primary);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.searchShortcut {
+  font-size: 0.7143rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 0 var(--border-color);
+  color: var(--text-tertiary);
+}
+
+.iconButton {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+}
+
+.avatar,
+.dropdownAvatar {
+  background: var(--gradient-brand);
+  color: #fff;
+}
+
+.userButton {
+  border-radius: var(--radius-md);
+  padding: 3px 6px 3px 3px;
+}
+
+.dropdown,
+.notificationDropdown,
+.searchModal {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+}
+
+.searchOverlay {
+  background: rgba(17, 18, 24, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 1024px) {
+  .header,
+  .header.scrolled {
+    position: sticky;
+    top: 0;
+  }
+
+  .searchButton {
+    min-width: 0;
+  }
+}
+
+/* === Orbita: cabeçalho enxuto (perfil e pesquisa estão no sidebar) === */
+@media (min-width: 1025px) {
+  .searchButton {
+    display: none;
+  }
+
+  .userInfo,
+  .chevron {
+    display: none;
+  }
+
+  .userButton {
+    padding: 3px;
+    border-radius: 50%;
+  }
 }

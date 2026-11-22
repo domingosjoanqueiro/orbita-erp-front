@@ -28,7 +28,6 @@ class EnrollmentService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
     
-    console.log('📥 EnrollmentService.getAll - Resposta:', response);
     const extracted = extractApiList<Enrollment>(response);
     return {
       data: extracted.data,
@@ -44,33 +43,29 @@ class EnrollmentService extends ApiService {
     return extractApiData<Enrollment>(response);
   }
 
-  // ✅ Criar matrícula para estudante existente
+  // ✅ Criar matrícula para aluno existente
   async create(data: CreateEnrollmentRequest): Promise<EnrollmentResponse> {
     const response = await this.post<any>(`${this.basePath}`, data);
-    console.log('📥 EnrollmentService.create - Resposta:', response);
     return extractApiData<EnrollmentResponse>(response);
   }
 
-  // ✅ Criar matrícula com novo estudante
+  // ✅ Criar matrícula com novo aluno
   async createWithStudent(data: CreateEnrollmentWithStudentRequest): Promise<EnrollmentResponse> {
     const response = await this.post<any>(`${this.basePath}/register-student`, data);
-    console.log('📥 EnrollmentService.createWithStudent - Resposta:', response);
     return extractApiData<EnrollmentResponse>(response);
   }
 
   // ✅ Atualizar matrícula
   async update(uuid: string, data: UpdateEnrollmentRequest): Promise<Enrollment> {
     const response = await this.patch<any>(`${this.basePath}/${uuid}`, data);
-    console.log('📥 EnrollmentService.update - Resposta:', response);
     return extractApiData<Enrollment>(response);
   }
 
-  // ✅ Pesquisar estudantes
+  // ✅ Pesquisar alunos
  async searchStudents(query: string): Promise<StudentSearchResult[]> {
     const response = await this.get<any>(`${this.basePath}/students`, { 
       params: { q: query } 
     });
-    console.log('📥 EnrollmentService.searchStudents - Resposta:', response);
     return extractApiList<StudentSearchResult>(response).data;
   }
 

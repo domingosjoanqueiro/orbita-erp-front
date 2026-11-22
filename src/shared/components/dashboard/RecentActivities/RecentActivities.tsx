@@ -32,7 +32,7 @@ interface RecentActivitiesProps {
 
 const getTypeConfig = (type: Activity['type']) => {
   const configs = {
-    student: { icon: <UserPlus size={14} />, color: '#2563EB', bg: 'rgba(37, 99, 235, 0.12)' },
+    student: { icon: <UserPlus size={14} />, color: '#2563EB', bg: 'rgba(79, 70, 229, 0.12)' },
     teacher: { icon: <UserCheck size={14} />, color: '#8B5CF6', bg: 'rgba(139, 92, 246, 0.12)' },
     enrollment: { icon: <BookOpen size={14} />, color: '#10B981', bg: 'rgba(16, 185, 129, 0.12)' },
     grade: { icon: <CheckCircle size={14} />, color: '#06B6D4', bg: 'rgba(6, 182, 212, 0.12)' },
@@ -101,9 +101,6 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
                 <span className={styles.statusDot} style={{ color: statusConfig.color }}>
                   {statusConfig.icon}
                 </span>
-                <button className={styles.moreBtn}>
-                  <MoreHorizontal size={14} />
-                </button>
               </div>
             </div>
           );

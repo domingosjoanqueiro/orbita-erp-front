@@ -43,5 +43,5 @@ class PermissionService extends ApiService {
 // Painel da plataforma (super admin)
 export const permissionService = new PermissionService('platform');
 
-// Painel da empresa: leitura do catálogo para montar as roles
+// Painel da escola: leitura do catálogo para montar as roles
 export const companyPermissionService = new PermissionService('company');

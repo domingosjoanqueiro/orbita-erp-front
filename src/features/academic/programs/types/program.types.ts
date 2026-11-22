@@ -26,7 +26,7 @@ export interface Program {
 export interface CreateProgramRequest {
   name: string;
   code: string;
-  schoolLevelId: number;  // Obrigatório na criação
+  schoolLevelUuid: string; // a API identifica o nível pelo uuid
   description?: string;
   isActive?: boolean;
 }
@@ -34,14 +34,14 @@ export interface CreateProgramRequest {
 export interface UpdateProgramRequest {
   name?: string;
   code?: string;
-  schoolLevelId?: number;
+  schoolLevelUuid?: string;
   description?: string;
   isActive?: boolean;
 }
 
 export interface ProgramFilters {
   search?: string;
-  schoolLevelId?: number;
+  schoolLevelUuid?: string;
   isActive?: boolean;
   page?: number;
   limit?: number;

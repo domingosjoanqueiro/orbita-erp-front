@@ -33,13 +33,13 @@ export const CompanyProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simular carregamento de empresas
+    // Simular carregamento de escolas
     const mockCompanies: Company[] = [
       {
         id: '1',
-        name: 'Empresa A',
+        name: 'Escola A',
         document: '12.345.678/0001-90',
-        email: 'contato@empresaa.com',
+        email: 'contacto@escolaa.com',
         phone: '(11) 99999-9999',
         address: {
           street: 'Rua Exemplo',
@@ -52,9 +52,9 @@ export const CompanyProvider: React.FC<{ children: React.ReactNode }> = ({ child
       },
       {
         id: '2',
-        name: 'Empresa B',
+        name: 'Escola B',
         document: '98.765.432/0001-10',
-        email: 'contato@empresab.com',
+        email: 'contacto@escolab.com',
         phone: '(11) 88888-8888',
         address: {
           street: 'Avenida Teste',
@@ -69,7 +69,7 @@ export const CompanyProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     setCompanies(mockCompanies);
 
-    // Recuperar empresa atual do localStorage
+    // Recuperar escola atual do localStorage
     const savedCompanyId = localStorage.getItem('currentCompanyId');
     if (savedCompanyId) {
       const foundCompany = mockCompanies.find(c => c.id === savedCompanyId);

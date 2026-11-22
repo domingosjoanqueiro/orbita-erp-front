@@ -4,9 +4,8 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { User, Mail, Phone, Lock, Shield, X, Crown } from 'lucide-react';
+import { User, Mail, Phone, Lock, X, Crown } from 'lucide-react';
 import { Input } from '@/shared/components/ui/Input/Input';
-import { Select } from '@/shared/components/ui/Select/Select';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { useToast } from '@/shared/contexts/ToastContext';
 import { useLoading } from '@/shared/contexts/LoadingContext';
@@ -25,31 +24,22 @@ const createSchema = z.object({
   firstName: z.string().min(2, 'Nome deve ter no mínimo 2 caracteres'),
   lastName: z.string().min(2, 'Sobrenome deve ter no mínimo 2 caracteres'),
   email: z.string().email('Email inválido'),
-  username: z.string().min(3, 'Usuário deve ter no mínimo 3 caracteres'),
-  password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres'),
+  username: z.string().min(3, 'Utilizador deve ter no mínimo 3 caracteres'),
+  password: z.string().min(6, 'A senha deve ter pelo menos 6 caracteres'),
   phone: z.string().optional(),
-  roleIds: z.array(z.string()).min(1, 'Selecione pelo menos uma role'),
 });
 
 const updateSchema = z.object({
   firstName: z.string().min(2, 'Nome deve ter no mínimo 2 caracteres').optional(),
   lastName: z.string().min(2, 'Sobrenome deve ter no mínimo 2 caracteres').optional(),
   email: z.string().email('Email inválido').optional(),
-  username: z.string().min(3, 'Usuário deve ter no mínimo 3 caracteres').optional(),
+  username: z.string().min(3, 'Utilizador deve ter no mínimo 3 caracteres').optional(),
   phone: z.string().optional(),
-  roleIds: z.array(z.string()).min(1, 'Selecione pelo menos uma role').optional(),
 });
 
 // Tipos separados para create e update
 type CreateFormData = z.infer<typeof createSchema>;
 type UpdateFormData = z.infer<typeof updateSchema>;
-
-// Mock de roles (substituir pela API real)
-const roleOptions = [
-  { value: '1', label: 'Super Admin' },
-  { value: '2', label: 'Admin' },
-  { value: '3', label: 'Gestor' },
-];
 
 export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
   user,
@@ -65,8 +55,6 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
     register,
     handleSubmit,
     formState: { errors },
-    setValue,
-    watch,
   } = useForm<CreateFormData | UpdateFormData>({
     resolver: zodResolver(isEditing ? updateSchema : createSchema),
     defaultValues: isEditing && user ? {
@@ -75,7 +63,6 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
       email: user.email || '',
       username: user.username || '',
       phone: user.phone || '',
-      roleIds: user.roles?.map(r => String(r.id)) || [],
     } : {
       firstName: '',
       lastName: '',
@@ -83,11 +70,8 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
       username: '',
       password: '',
       phone: '',
-      roleIds: [],
     },
   });
-
-  const selectedRoles = (watch('roleIds') as string[]) || [];
 
   const onSubmit = async (data: CreateFormData | UpdateFormData) => {
     try {
@@ -101,7 +85,6 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
         email: data.email,
         username: data.username,
         phone: data.phone || undefined,
-        roleIds: (data.roleIds || []).map(Number),
       };
 
       // Adicionar password apenas se for criação
@@ -112,16 +95,16 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
       let response;
       if (isEditing && user) {
         response = await platformUsersService.update(user.uuid, basePayload);
-        showSuccess('Usuário atualizado', `${response.firstName} ${response.lastName} foi atualizado com sucesso`);
+        showSuccess('Utilizador atualizado', `${response.firstName} ${response.lastName} foi atualizado com sucesso`);
       } else {
         response = await platformUsersService.create(basePayload);
-        showSuccess('Usuário criado', `${response.firstName} ${response.lastName} foi criado com sucesso`);
+        showSuccess('Utilizador criado', `${response.firstName} ${response.lastName} foi criado com sucesso`);
       }
 
       onSuccess();
     } catch (error: any) {
-      console.error('Erro ao salvar usuário:', error);
-      let errorMessage = 'Erro ao salvar usuário. Tente novamente.';
+      console.error('Erro ao guardar utilizador:', error);
+      let errorMessage = 'Erro ao guardar utilizador. Tente novamente.';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       } else if (error.response?.data?.errors) {
@@ -135,14 +118,6 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
     }
   };
 
-  const toggleRole = (roleId: string) => {
-    const current = selectedRoles;
-    const newSelection = current.includes(roleId)
-      ? current.filter(id => id !== roleId)
-      : [...current, roleId];
-    setValue('roleIds', newSelection as any);
-  };
-
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.section}>
@@ -151,7 +126,7 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
           <div className={styles.field}>
             <Input
               label="Nome"
-              placeholder="Digite o nome"
+              placeholder="Introduza o nome"
               leftIcon={<User size={16} />}
               {...register('firstName')}
               error={errors.firstName?.message}
@@ -161,7 +136,7 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
           <div className={styles.field}>
             <Input
               label="Sobrenome"
-              placeholder="Digite o sobrenome"
+              placeholder="Introduza o sobrenome"
               leftIcon={<User size={16} />}
               {...register('lastName')}
               error={errors.lastName?.message}
@@ -181,8 +156,8 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
           </div>
           <div className={styles.field}>
             <Input
-              label="Usuário"
-              placeholder="Digite o nome de usuário"
+              label="Utilizador"
+              placeholder="Introduza o nome de utilizador"
               leftIcon={<User size={16} />}
               {...register('username')}
               error={errors.username?.message}
@@ -204,7 +179,7 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
               <Input
                 label="Senha"
                 type="password"
-                placeholder="Digite uma senha forte"
+                placeholder="Introduza uma senha forte"
                 leftIcon={<Lock size={16} />}
                 {...register('password')}
                 error={(errors as any).password?.message}
@@ -215,36 +190,10 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
         </div>
       </div>
 
-      <div className={styles.section}>
-        <h4 className={styles.sectionTitle}>
-          <Shield size={16} />
-          Roles
-        </h4>
-        <div className={styles.rolesContainer}>
-          {roleOptions.map((role) => (
-            <label
-              key={role.value}
-              className={`${styles.roleOption} ${selectedRoles.includes(role.value) ? styles.selected : ''}`}
-            >
-              <input
-                type="checkbox"
-                checked={selectedRoles.includes(role.value)}
-                onChange={() => toggleRole(role.value)}
-              />
-              <span>{role.label}</span>
-              {role.value === '1' && <Crown size={12} className={styles.crownIcon} />}
-            </label>
-          ))}
-        </div>
-        {errors.roleIds && (
-          <span className={styles.errorMessage}>{errors.roleIds.message}</span>
-        )}
-      </div>
-
       {isEditing && user?.isRoot && (
         <div className={styles.warningBox}>
           <Crown size={16} />
-          <span>Este é um usuário Root. Algumas permissões não podem ser alteradas.</span>
+          <span>Este é um utilizador Root. Algumas permissões não podem ser alteradas.</span>
         </div>
       )}
 
@@ -262,7 +211,7 @@ export const PlatformUserForm: React.FC<PlatformUserFormProps> = ({
           isLoading={isSubmitting}
           icon={<User size={18} />}
         >
-          {isEditing ? 'Atualizar' : 'Criar'} Usuário
+          {isEditing ? 'Atualizar' : 'Criar'} Utilizador
         </Button>
       </div>
     </form>

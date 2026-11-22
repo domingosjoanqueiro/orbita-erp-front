@@ -208,14 +208,14 @@ const AccessSettingsSection: React.FC<AccessSettingsSectionProps> = ({
       {isExpanded && (
         <div className={styles.accessSettingsBody}>
           <p className={styles.accessSettingsDescription}>
-            Defina quais perfis serão utilizados para estudantes e professores no módulo Académico.
+            Defina quais perfis serão utilizados para alunos e professores no módulo Académico.
           </p>
 
           <div className={styles.accessSettingsForm}>
             <div className={styles.accessSettingsRow}>
               <div className={styles.accessSettingsField}>
                 <label className={styles.accessSettingsLabel}>
-                  Role de Estudante
+                  Perfil de aluno
                 </label>
                 <Select
                   value={studentRoleId}
@@ -289,7 +289,7 @@ export default function ProgramSettingsPage() {
   const [selectedSetting, setSelectedSetting] = useState<ProgramAcademicSetting | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
     type: 'delete' | 'toggle';
@@ -372,7 +372,7 @@ const loadAcademicSettings = async () => {
 const handleSaveAcademicSettings = async () => {
   // Validações
   if (!studentRoleId) {
-    showError('Validação', 'Selecione uma Role para Estudante');
+    showError('Validação', 'Selecione uma perfil para os alunos');
     return;
   }
 
@@ -382,7 +382,7 @@ const handleSaveAcademicSettings = async () => {
   }
 
   if (studentRoleId === teacherRoleId) {
-    showError('Validação', 'Selecione Roles diferentes para estudante e professor');
+    showError('Validação', 'Selecione Roles diferentes para aluno e professor');
     return;
   }
 
@@ -408,10 +408,10 @@ const handleSaveAcademicSettings = async () => {
       'Configuração de acesso académico atualizada com sucesso'
     );
   } catch (error: any) {
-    console.error('Erro ao salvar configuração:', error);
+    console.error('Erro ao guardar configuração:', error);
     showError(
       'Erro',
-      error.response?.data?.message || 'Erro ao salvar configuração'
+      error.response?.data?.message || 'Erro ao guardar configuração'
     );
   } finally {
     setIsSavingAccessSettings(false);
@@ -463,7 +463,7 @@ const handleSaveAcademicSettings = async () => {
       startLoading();
       if (type === 'delete') {
         await programSettingService.remove(uuid!);
-        showSuccess('Configuração excluída', `Configuração de ${name} foi removida`);
+        showSuccess('Configuração eliminada', `Configuração de ${name} foi removida`);
       } else if (type === 'toggle') {
         await programSettingService.toggleStatus(uuid!, !isActive);
         const newStatus = isActive ? 'desativada' : 'ativada';
@@ -548,7 +548,7 @@ const handleSaveAcademicSettings = async () => {
           <button
             className={styles.actionButton}
             onClick={() => handleDelete(item)}
-            title="Excluir"
+            title="Eliminar"
           >
             <Trash2 size={16} className={styles.actionDanger} />
           </button>
@@ -627,7 +627,7 @@ const handleSaveAcademicSettings = async () => {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleDelete(setting)}
-                  title="Excluir"
+                  title="Eliminar"
                 >
                   <Trash2 size={16} className={styles.actionDanger} />
                 </button>
@@ -705,7 +705,7 @@ const handleSaveAcademicSettings = async () => {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Configuração Académica</h1>
-            <p className={styles.subtitle}>Carregando...</p>
+            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -843,14 +843,14 @@ const handleSaveAcademicSettings = async () => {
         onConfirm={handleConfirmAction}
         title={
           confirmDialog.type === 'delete'
-            ? 'Excluir Configuração'
+            ? 'Eliminar Configuração'
             : confirmDialog.isActive
             ? 'Desativar Configuração'
             : 'Ativar Configuração'
         }
         message={
           confirmDialog.type === 'delete'
-            ? `Tem certeza que deseja excluir a configuração de "${confirmDialog.name}"?`
+            ? `Tem certeza que deseja eliminar a configuração de "${confirmDialog.name}"?`
             : confirmDialog.isActive
             ? `Tem certeza que deseja desativar a configuração de "${confirmDialog.name}"?`
             : `Tem certeza que deseja ativar a configuração de "${confirmDialog.name}"?`
@@ -858,7 +858,7 @@ const handleSaveAcademicSettings = async () => {
         type={confirmDialog.type === 'delete' ? 'danger' : 'warning'}
         confirmText={
           confirmDialog.type === 'delete'
-            ? 'Excluir'
+            ? 'Eliminar'
             : confirmDialog.isActive
             ? 'Desativar'
             : 'Ativar'

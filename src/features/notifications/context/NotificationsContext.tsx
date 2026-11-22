@@ -84,7 +84,7 @@ export const NotificationsProvider: React.FC<{ children: React.ReactNode }> = ({
     );
 };
 
-// Devolve null fora do painel da empresa (ex.: painel da plataforma)
+// Devolve null fora do painel da escola (ex.: painel da plataforma)
 export const useNotifications = () => useContext(NotificationsContext);
 
 // "há 5 min", "há 2 h", "ontem"...

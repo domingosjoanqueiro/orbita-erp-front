@@ -15,6 +15,16 @@ export const TOKEN_KEYS = {
 
 export type AuthType = 'platform' | 'company';
 
+// Validade dos cookies de sessão lidos pelo proxy do Next (igual à dos tokens da API: 7 dias)
+export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
+
+// Cada pedido leva o tipo de sessão que deve usar (evita trocas entre pedidos simultâneos)
+declare module 'axios' {
+  interface AxiosRequestConfig {
+    authType?: AuthType;
+  }
+}
+
 export interface ApiResponse<T = any> {
   success: boolean;
   data: T;
@@ -59,7 +69,7 @@ class ApiClient {
     // Request interceptor
     this.client.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        const token = this.getAccessToken();
+        const token = this.getAccessToken(config.authType);
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
@@ -72,38 +82,41 @@ class ApiClient {
     this.client.interceptors.response.use(
       (response) => response,
       async (error: AxiosError) => {
-        const originalRequest = error.config as any;
+        const originalRequest = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined;
+        const authType: AuthType = originalRequest?.authType ?? this.authType;
 
-        const refreshPath = this.authType === 'platform'
+        const refreshPath = authType === 'platform'
           ? '/system/auth/refresh'
           : '/auth/refresh';
-        // Um 401 do próprio pedido de renovação não pode disparar nova renovação
-        const isRefreshRequest = typeof originalRequest?.url === 'string'
-          && originalRequest.url.includes(refreshPath);
+        // 401 de login, renovação ou senha atual errada são respostas normais, não sessão expirada
+        const isAuthRequest = typeof originalRequest?.url === 'string'
+          && /\/auth\/(login|refresh)|\/change-password/.test(originalRequest.url);
 
-        if (error.response?.status === 401 && originalRequest && !originalRequest._retry && !isRefreshRequest) {
+        if (error.response?.status === 401 && originalRequest && !originalRequest._retry && !isAuthRequest) {
           originalRequest._retry = true;
           try {
-            const refreshToken = this.getRefreshToken();
+            const refreshToken = this.getRefreshToken(authType);
             if (refreshToken) {
-              const response = await this.client.post(refreshPath, { refreshToken });
+              const response = await this.client.post(refreshPath, { refreshToken }, { authType });
               // A API responde { success, message, data: { accessToken, refreshToken } }
               const tokens = response.data?.data ?? response.data;
               const accessToken: string | undefined = tokens?.accessToken;
               if (!accessToken) {
                 throw new Error('Resposta de renovação de sessão inválida');
               }
-              this.setAccessToken(accessToken);
+              this.setAccessToken(accessToken, authType);
               if (tokens.refreshToken) {
-                this.setRefreshToken(tokens.refreshToken);
+                this.setRefreshToken(tokens.refreshToken, authType);
               }
               originalRequest.headers.Authorization = `Bearer ${accessToken}`;
               return this.client(originalRequest);
             }
-          } catch (refreshError) {
-            this.clearTokens();
+            // Sem refresh token não há como renovar: termina a sessão
+            throw new Error('Sessão expirada');
+          } catch {
+            this.clearTokens(authType);
             if (typeof window !== 'undefined') {
-              const loginPath = this.authType === 'platform' 
+              const loginPath = authType === 'platform'
                 ? '/platform-login' 
                 : '/login';
               window.location.href = loginPath;
@@ -115,9 +128,9 @@ class ApiClient {
     );
   }
 
-  private getAccessToken(): string | null {
+  private getAccessToken(authType: AuthType = this.authType): string | null {
     if (typeof window !== 'undefined') {
-      const key = this.authType === 'platform' 
+      const key = authType === 'platform'
         ? TOKEN_KEYS.platform 
         : TOKEN_KEYS.company;
       return localStorage.getItem(key);
@@ -125,9 +138,9 @@ class ApiClient {
     return null;
   }
 
-  private getRefreshToken(): string | null {
+  private getRefreshToken(authType: AuthType = this.authType): string | null {
     if (typeof window !== 'undefined') {
-      const key = this.authType === 'platform' 
+      const key = authType === 'platform'
         ? TOKEN_KEYS.platformRefresh 
         : TOKEN_KEYS.companyRefresh;
       return localStorage.getItem(key);
@@ -135,39 +148,42 @@ class ApiClient {
     return null;
   }
 
-  private setAccessToken(token: string): void {
+  private setAccessToken(token: string, authType: AuthType = this.authType): void {
     if (typeof window !== 'undefined') {
-      const key = this.authType === 'platform'
+      const key = authType === 'platform'
         ? TOKEN_KEYS.platform
         : TOKEN_KEYS.company;
       localStorage.setItem(key, token);
       // O middleware do Next valida a sessão pelo cookie
-      document.cookie = `${key}=${token}; path=/; max-age=3600; SameSite=Lax`;
+      document.cookie = `${key}=${token}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
     }
   }
 
-  private setRefreshToken(token: string): void {
+  private setRefreshToken(token: string, authType: AuthType = this.authType): void {
     if (typeof window !== 'undefined') {
-      const key = this.authType === 'platform'
+      const key = authType === 'platform'
         ? TOKEN_KEYS.platformRefresh
         : TOKEN_KEYS.companyRefresh;
       localStorage.setItem(key, token);
-      document.cookie = `${key}=${token}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `${key}=${token}; path=/; max-age=${SESSION_COOKIE_MAX_AGE}; SameSite=Lax`;
     }
   }
 
-  private clearTokens(): void {
+  private clearTokens(authType: AuthType = this.authType): void {
     if (typeof window !== 'undefined') {
-      const tokenKey = this.authType === 'platform' 
-        ? TOKEN_KEYS.platform 
+      const tokenKey = authType === 'platform'
+        ? TOKEN_KEYS.platform
         : TOKEN_KEYS.company;
-      const refreshKey = this.authType === 'platform' 
+      const refreshKey = authType === 'platform'
         ? TOKEN_KEYS.platformRefresh 
         : TOKEN_KEYS.companyRefresh;
       
       localStorage.removeItem(tokenKey);
       localStorage.removeItem(refreshKey);
-      localStorage.removeItem(env.auth.userKey);
+      localStorage.removeItem(authType === 'platform' ? 'platformUser' : 'userorbitavisionapi@2026');
+      // Sem isto o proxy continuaria a ver uma sessão e reenviaria /login -> /dashboard em ciclo
+      document.cookie = `${tokenKey}=; path=/; max-age=0`;
+      document.cookie = `${refreshKey}=; path=/; max-age=0`;
     }
   }
 

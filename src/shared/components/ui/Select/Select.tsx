@@ -36,7 +36,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const errorMessage = getErrorMessage(error);
 
     const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
-      console.log('🔍 Select interno - valor:', e.target.value);
       if (onChange) {
         onChange(e);
       }

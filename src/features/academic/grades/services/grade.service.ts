@@ -23,7 +23,6 @@ class GradeService extends ApiService {
   }> {
     const response = await this.get<any>(`${this.basePath}`, { params: filters });
 
-    console.log('📥 GradeService.getAll - Resposta:', response);
     const extracted = extractApiList<Grade>(response);
     return {
       data: extracted.data,
@@ -46,7 +45,6 @@ class GradeService extends ApiService {
 
   async update(uuid: string, data: UpdateGradeRequest): Promise<Grade> {
     const response = await this.patch<any>(`${this.basePath}/${uuid}`, data);
-    console.log("a resposta",response)
     return extractApiData<Grade>(response);
   }
 

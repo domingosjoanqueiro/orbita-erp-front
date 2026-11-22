@@ -11,7 +11,7 @@
   --text-inverse: #FFFFFF;
   
   --border-color: #E5E7EB;
-  --border-focus: #2563EB;
+  --border-focus: var(--primary);
   
   --shadow-color: rgba(0, 0, 0, 0.1);
   --shadow-color-strong: rgba(0, 0, 0, 0.25);
