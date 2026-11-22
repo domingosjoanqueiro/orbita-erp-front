@@ -7,7 +7,6 @@ import type {
     CreateAssessmentRuleRequest,
     UpdateAssessmentRuleRequest,
     AssessmentRuleFilters,
-    ProgramOption,
     WeightSummary,
 } from '../types/assessment-rule.types';
 
@@ -67,16 +66,9 @@ class AssessmentRuleService extends ApiService {
         await this.delete<void>(`${this.basePath}/${uuid}`);
     }
 
-    // ✅ Procurar programas para o filtro
-    async getPrograms(): Promise<ProgramOption[]> {
-        // Só programas ativos: o backend rejeita regras em programas inativos
-        const response = await this.get<any>('/programs', { params: { limit: 100, status: true } });
-        return extractApiList<ProgramOption>(response).data;
-    }
-
-    // ✅ Calcular peso total por programa
-    async getWeightSummary(programUuid: string): Promise<WeightSummary> {
-        const response = await this.get<any>(`${this.basePath}/weight-summary/${programUuid}`);
+    // ✅ Peso total das componentes ativas da escola
+    async getWeightSummary(): Promise<WeightSummary> {
+        const response = await this.get<any>(`${this.basePath}/weight-summary`);
         return extractApiData<WeightSummary>(response);
     }
 }

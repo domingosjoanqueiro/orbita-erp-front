@@ -1511,3 +1511,12 @@
   margin-right: auto;
   color: var(--text-tertiary);
 }
+
+/* === Orbita: colunas da lista de perfis (descrição encolhe, ações não são cortadas) === */
+@media (min-width: 1025px) {
+  .listHeader,
+  .listItem {
+    grid-template-columns: 170px minmax(0, 1fr) 200px 120px 110px 84px;
+    column-gap: 12px;
+  }
+}

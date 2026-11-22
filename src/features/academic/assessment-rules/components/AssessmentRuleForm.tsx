@@ -17,7 +17,6 @@ import {
     Shield,
 } from 'lucide-react';
 import { Input } from '@/shared/components/ui/Input/Input';
-import { Select } from '@/shared/components/ui/Select/Select';
 import { Textarea } from '@/shared/components/ui/Textarea/Textarea';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Badge } from '@/shared/components/ui/Badge/Badge';
@@ -28,7 +27,6 @@ import { assessmentRuleService } from '../services/assessment-rule.service';
 import type {
     AssessmentRule,
     CreateAssessmentRuleRequest,
-    ProgramOption,
     WeightSummary,
 } from '../types/assessment-rule.types';
 import styles from './AssessmentRuleForm.module.css';
@@ -42,7 +40,6 @@ interface AssessmentRuleFormProps {
 
 // Espelha createAssessmentRuleValidator do backend
 const schema = z.object({
-    programUuid: z.string().min(1, 'Programa é obrigatório'),
     code: z.string().trim().min(2, 'Código deve ter no mínimo 2 caracteres').max(20, 'Código deve ter no máximo 20 caracteres'),
     name: z.string().trim().min(2, 'Nome deve ter no mínimo 2 caracteres').max(150, 'Nome deve ter no máximo 150 caracteres'),
     sequence: z.number({ message: 'Sequência é obrigatória' }).int('A sequência deve ser um número inteiro').min(1, 'A sequência deve ser maior que zero'),
@@ -54,7 +51,7 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-const FORM_FIELDS: (keyof FormData)[] = ['programUuid', 'code', 'name', 'sequence', 'weight', 'maximumScore', 'description', 'isActive'];
+const FORM_FIELDS: (keyof FormData)[] = ['code', 'name', 'sequence', 'weight', 'maximumScore', 'description', 'isActive'];
 
 const toNumber = (value: string): number => (value === '' ? Number.NaN : Number(value));
 
@@ -65,9 +62,7 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
     isEditing = false,
 }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [programs, setPrograms] = useState<ProgramOption[]>([]);
     const [weightSummary, setWeightSummary] = useState<WeightSummary | null>(null);
-    const [isLoadingPrograms, setIsLoadingPrograms] = useState(false);
 
     const { showSuccess, showError } = useToast();
     const { startLoading, stopLoading } = useLoading();
@@ -82,7 +77,6 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
     } = useForm<FormData>({
         resolver: zodResolver(schema),
         defaultValues: {
-            programUuid: '',
             code: '',
             name: '',
             sequence: Number.NaN,
@@ -93,35 +87,14 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
         },
     });
 
-    const watchedProgram = watch('programUuid');
     const watchedWeight = watch('weight');
     const watchedActive = watch('isActive');
 
-    // ✅ Carregar programas
+    // Resumo dos pesos das regras da escola
     useEffect(() => {
-        const loadPrograms = async () => {
-            try {
-                setIsLoadingPrograms(true);
-                const data = await assessmentRuleService.getPrograms();
-                setPrograms(data || []);
-            } catch (error) {
-                showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar os programas'));
-            } finally {
-                setIsLoadingPrograms(false);
-            }
-        };
-        loadPrograms();
-    }, []);
-
-    // ✅ Carregar resumo de pesos quando o programa mudar
-    useEffect(() => {
-        if (!watchedProgram) {
-            setWeightSummary(null);
-            return;
-        }
         let cancelled = false;
         assessmentRuleService
-            .getWeightSummary(watchedProgram)
+            .getWeightSummary()
             .then(summary => {
                 if (!cancelled) setWeightSummary(summary);
             })
@@ -131,13 +104,12 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
         return () => {
             cancelled = true;
         };
-    }, [watchedProgram]);
+    }, []);
 
     // ✅ Preencher formulário para edição
     useEffect(() => {
         if (isEditing && ruleToEdit) {
             reset({
-                programUuid: ruleToEdit.programUuid || '',
                 code: ruleToEdit.code || '',
                 name: ruleToEdit.name || '',
                 sequence: Number(ruleToEdit.sequence),
@@ -149,11 +121,11 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
         }
     }, [isEditing, ruleToEdit, reset]);
 
-    // Soma das outras regras ativas do programa (exclui a própria regra em edição)
+    // Soma das outras regras ativas da escola (exclui a própria regra em edição)
     const otherRulesWeight = (() => {
         if (!weightSummary) return 0;
         const ownWeight =
-            isEditing && ruleToEdit && ruleToEdit.isActive && ruleToEdit.programUuid === watchedProgram
+            isEditing && ruleToEdit && ruleToEdit.isActive
                 ? Number(ruleToEdit.weight)
                 : 0;
         return Number((weightSummary.totalWeight - ownWeight).toFixed(2));
@@ -173,7 +145,6 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
             startLoading();
 
             const payload: CreateAssessmentRuleRequest = {
-                programUuid: data.programUuid,
                 code: data.code.trim().toUpperCase(),
                 name: data.name.trim(),
                 sequence: data.sequence,
@@ -207,35 +178,11 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
         }
     };
 
-    const programOptions = programs.map(p => ({
-        value: p.uuid,
-        label: `${p.name} (${p.code})`,
-    }));
-
     const numberValue = (value: number) => (Number.isFinite(value) ? value : '');
 
     return (
         <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className={styles.content}>
-                {/* Programa */}
-                <div className={styles.field}>
-                    <Select
-                        label="Programa *"
-                        options={[
-                            { value: '', label: 'Selecione um programa...' },
-                            ...programOptions,
-                        ]}
-                        value={watchedProgram || ''}
-                        onChange={(e) => setValue('programUuid', e.target.value, { shouldValidate: true })}
-                        error={errors.programUuid?.message}
-                        fullWidth
-                        disabled={isLoadingPrograms || isEditing}
-                    />
-                    {isEditing && (
-                        <p className={styles.fieldHint}>Programa não pode ser alterado na edição</p>
-                    )}
-                </div>
-
                 {/* Código e Nome */}
                 <div className={styles.field}>
                     <Input
@@ -277,7 +224,7 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
                         error={errors.sequence?.message}
                         fullWidth
                     />
-                    <p className={styles.fieldHint}>Ordem de exibição das regras (única no programa)</p>
+                    <p className={styles.fieldHint}>Ordem de exibição das regras (única na escola)</p>
                 </div>
 
                 <div className={styles.field}>
@@ -346,11 +293,11 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
                 </div>
 
                 {/* Resumo de Pesos */}
-                {watchedProgram && weightSummary && (
+                {weightSummary && (
                     <div className={styles.weightSummary}>
                         <div className={styles.weightSummaryHeader}>
                             <Shield size={18} />
-                            <span>Resumo de Pesos do Programa</span>
+                            <span>Pesos das componentes da escola</span>
                         </div>
                         <div className={styles.weightSummaryGrid}>
                             <div className={styles.weightSummaryItem}>
@@ -398,7 +345,7 @@ export const AssessmentRuleForm: React.FC<AssessmentRuleFormProps> = ({
                         )}
                         {!projectedExceeds && projectedWeight < 100 && (
                             <p className={styles.weightSummaryHint}>
-                                ℹ️ Faltam {projectedRemaining}% para o programa atingir 100%.
+                                ℹ️ Faltam {projectedRemaining}% para a soma chegar a 100%.
                             </p>
                         )}
                     </div>

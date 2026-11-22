@@ -246,7 +246,7 @@ export default function StudentHomePage() {
               </span>
               <span className={styles.listBody}>
                 <span className={styles.listSubtitle}>Curso</span>
-                <span className={styles.listTitle}>{enrollment.programName}</span>
+                <span className={styles.listTitle}>{enrollment.gradeName}</span>
               </span>
             </div>
           </div>

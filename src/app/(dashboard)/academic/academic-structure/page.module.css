@@ -660,3 +660,199 @@
   background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-tone, #4F46E5) 18%, transparent);
 }
+
+/* ============================================================
+   Orbita: lista de classes (sem ciclos)
+   ============================================================ */
+.summaryLink {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.classList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.classRow {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.classNumber {
+  width: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  color: var(--area-tone, #4F46E5);
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 10%, transparent);
+}
+
+.classCards {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.classCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.classCard:hover {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border-color));
+  box-shadow: var(--shadow-md);
+}
+
+.classInactive {
+  opacity: 0.6;
+}
+
+.classIcon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--area-tone, #4F46E5);
+  background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
+}
+
+.classInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.classInfo strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.classTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tagCode,
+.tagTrack,
+.tagExam,
+.tagFinal,
+.tagOff {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 650;
+}
+
+.tagCode {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.tagTrack {
+  color: #0284C7;
+  background: color-mix(in srgb, #0284C7 11%, transparent);
+}
+
+.tagExam {
+  color: #EA580C;
+  background: color-mix(in srgb, #EA580C 11%, transparent);
+}
+
+.tagFinal {
+  color: #7C3AED;
+  background: color-mix(in srgb, #7C3AED 11%, transparent);
+}
+
+.tagOff {
+  color: var(--text-tertiary);
+  background: var(--bg-secondary);
+}
+
+.classActions {
+  display: flex;
+  gap: 2px;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.classCard:hover .classActions {
+  opacity: 1;
+}
+
+.iconBtn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.iconDanger:hover {
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+@media (max-width: 640px) {
+  .classRow {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .classNumber {
+    width: auto;
+    justify-content: flex-start;
+    padding: 4px 10px;
+    align-self: flex-start;
+    font-size: 0.9375rem;
+  }
+
+  .summaryLink {
+    margin-left: 0;
+  }
+}

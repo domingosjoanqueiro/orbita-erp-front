@@ -65,9 +65,9 @@ class ClassService extends ApiService {
     return extractApiList<{ id: number; uuid: string; name: string; year: number }>(response).data;
   }
 
-  async getGrades(): Promise<{ id: number; uuid: string; name: string; code: string; programName: string }[]> {
+  async getGrades(): Promise<{ id: number; uuid: string; name: string; code: string; track?: string | null }[]> {
     const response = await this.get<any>('/grades');
-    return extractApiList<{ id: number; uuid: string; name: string; code: string; programName: string }>(response).data;
+    return extractApiList<{ id: number; uuid: string; name: string; code: string; track?: string | null }>(response).data;
   }
 }
 

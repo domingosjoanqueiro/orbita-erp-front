@@ -13,10 +13,10 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { usePermission } from '@/shared/hooks/usePermission';
 import { resolveCompanyModules, type CompanyModule } from '@/shared/constants/company-modules';
 import { academicYearService } from '@/features/academic/academic-years/services/academic-year.service';
-import { programService } from '@/features/academic/programs/services/program.service';
 import { gradeService } from '@/features/academic/grades/services/grade.service';
 import { gradeSubjectService } from '@/features/academic/grade-subjects/services/grade-subject.service';
 import { classService } from '@/features/academic/classes/services/class.service';
+import { assessmentRuleService } from '@/features/academic/assessment-rules/services/assessment-rule.service';
 import { enrollmentService } from '@/features/academic/enrollments/services/enrollment.service';
 import { financeService } from '@/features/finance/services/finance.service';
 import styles from './GettingStarted.module.css';
@@ -47,14 +47,11 @@ const STEPS: Step[] = [
   {
     key: 'structure',
     title: 'Estrutura de ensino',
-    description: 'Ciclos e classes — pode importar o currículo oficial do ESG.',
+    description: 'As classes da escola — pode importar o currículo oficial do ESG.',
     href: '/academic/academic-structure',
     action: 'Configurar estrutura',
-    permissions: ['programs.read', 'grades.read'],
-    check: async () => {
-      const [p, g] = await Promise.all([programService.getAll(ONE), gradeService.getAll(ONE)]);
-      return (p.total ?? 0) > 0 && (g.total ?? 0) > 0;
-    },
+    permissions: ['grades.read'],
+    check: async () => ((await gradeService.getAll(ONE)).total ?? 0) > 0,
   },
   {
     key: 'curriculum',
@@ -64,6 +61,16 @@ const STEPS: Step[] = [
     action: 'Definir disciplinas',
     permissions: ['gradeSubjects.read'],
     check: async () => ((await gradeSubjectService.getAll(ONE)).total ?? 0) > 0,
+  },
+  {
+    key: 'assessment',
+    title: 'Avaliação',
+    description: 'Trimestres e componentes da nota (a soma dos pesos tem de dar 100%).',
+    href: '/academic/assessment-settings',
+    action: 'Configurar avaliação',
+    permissions: ['programAcademicSettings.read', 'assessmentRules.read'],
+    module: 'assessment',
+    check: async () => (await assessmentRuleService.getWeightSummary()).isComplete,
   },
   {
     key: 'classes',

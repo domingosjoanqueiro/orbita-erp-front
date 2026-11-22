@@ -34,16 +34,21 @@ import { companyPermissionService } from '@/features/identity/permissions/servic
 import type { Role, RoleFilters } from '@/features/identity/roles/types/role.types';
 import type { Permission } from '@/features/identity/permissions/types/permission.types';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
+import { AcademicAccessCard } from '@/features/identity/roles/components/AcademicAccessCard';
+import { useAuth } from '@/shared/contexts/AuthContext';
+import { usePermission } from '@/shared/hooks/usePermission';
 import styles from './page.module.css';
 
 type ViewMode = 'list' | 'cards';
 
-const getSystemBadge = (isSystem: boolean) => {
+// Administrador = protegido; Aluno/Professor/Secretaria = padrão; restantes = personalizados
+const getSystemBadge = (role: Role) => {
+  const label = role.isAdmin ? 'Protegido' : role.isSystem ? 'Padrão' : 'Personalizado';
   return (
-    <Badge variant={isSystem ? 'warning' : 'neutral'} size="sm">
+    <Badge variant={role.isAdmin ? 'error' : role.isSystem ? 'warning' : 'neutral'} size="sm">
       <span className={styles.systemBadge}>
-        {isSystem ? <Lock size={10} /> : <Unlock size={10} />}
-        {isSystem ? 'Sistema' : 'Custom'}
+        {role.isAdmin || role.isSystem ? <Lock size={10} /> : <Unlock size={10} />}
+        {label}
       </span>
     </Badge>
   );
@@ -65,6 +70,8 @@ export default function RolesPage() {
   const { showSuccess, showError } = useToast();
 
   const [roles, setRoles] = useState<Role[]>([]);
+  const { user } = useAuth();
+  const { hasPermission } = usePermission();
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [total, setTotal] = useState(0);
   const [filters, setFilters] = useState<RoleFilters>({
@@ -133,6 +140,14 @@ export default function RolesPage() {
   const handleCreate = () => {
     setSelectedRole(null);
     setIsModalOpen(true);
+  };
+
+  // Perfis que não podem ser editados aqui (a API também recusa)
+  const ownRoleIds = (user?.roles ?? []).map((r) => r.id);
+  const editBlockedReason = (role: Role): string | null => {
+    if (role.isAdmin) return 'Perfil protegido: tem sempre todas as permissões';
+    if (ownRoleIds.includes(role.id)) return 'É o seu perfil: peça a outro utilizador para o alterar';
+    return null;
   };
 
   const handleEdit = (role: Role) => {
@@ -230,7 +245,7 @@ export default function RolesPage() {
               </div>
             </div>
             <div className={styles.listItemCell}>
-              {getSystemBadge(role.isSystem)}
+              {getSystemBadge(role)}
             </div>
             <div className={styles.listItemCell}>
               <span className={styles.listItemUsers}>
@@ -243,7 +258,8 @@ export default function RolesPage() {
                 <button
                   className={styles.listItemAction}
                   onClick={() => handleEdit(role)}
-                  title="Editar"
+                  title={editBlockedReason(role) ?? 'Editar'}
+                  disabled={!!editBlockedReason(role)}
                 >
                   <Edit size={16} />
                 </button>
@@ -251,9 +267,9 @@ export default function RolesPage() {
                   className={styles.listItemAction}
                   onClick={() => handleDelete(role)}
                   title="Eliminar"
-                  disabled={role.isSystem}
+                  disabled={role.isSystem || role.isAdmin}
                 >
-                  <Trash2 size={16} className={role.isSystem ? styles.actionDisabled : styles.actionDanger} />
+                  <Trash2 size={16} className={role.isSystem || role.isAdmin ? styles.actionDisabled : styles.actionDanger} />
                 </button>
               </div>
             </div>
@@ -293,7 +309,8 @@ export default function RolesPage() {
                 <button
                   className={styles.iconButton}
                   onClick={() => handleEdit(role)}
-                  title="Editar"
+                  title={editBlockedReason(role) ?? 'Editar'}
+                  disabled={!!editBlockedReason(role)}
                 >
                   <Edit size={16} />
                 </button>
@@ -301,9 +318,9 @@ export default function RolesPage() {
                   className={styles.iconButton}
                   onClick={() => handleDelete(role)}
                   title="Eliminar"
-                  disabled={role.isSystem}
+                  disabled={role.isSystem || role.isAdmin}
                 >
-                  <Trash2 size={16} className={role.isSystem ? styles.actionDisabled : styles.actionDanger} />
+                  <Trash2 size={16} className={role.isSystem || role.isAdmin ? styles.actionDisabled : styles.actionDanger} />
                 </button>
               </div>
             </div>
@@ -333,7 +350,7 @@ export default function RolesPage() {
 
             <div className={styles.cardFooter}>
               <div className={styles.cardTags}>
-                {getSystemBadge(role.isSystem)}
+                {getSystemBadge(role)}
               </div>
               <div className={styles.cardStats}>
                 <span className={styles.statItem}>
@@ -418,6 +435,9 @@ export default function RolesPage() {
           </Button>
         </div>
       </div>
+
+      {/* Perfil dado automaticamente a alunos e professores */}
+      <AcademicAccessCard roles={roles} canEdit={hasPermission('roles.update')} />
 
       {/* Toolbar */}
       <div className={styles.toolbar}>

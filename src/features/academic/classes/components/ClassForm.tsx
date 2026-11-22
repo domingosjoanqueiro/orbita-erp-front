@@ -89,7 +89,7 @@ export const ClassForm: React.FC<ClassFormProps> = ({
   const isEditing = !!classData;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [academicYears, setAcademicYears] = useState<{ id: number; uuid: string; name: string; year: number }[]>([]);
-  const [grades, setGrades] = useState<{ id: number; uuid: string; name: string; code: string; programName: string }[]>([]);
+  const [grades, setGrades] = useState<{ id: number; uuid: string; name: string; code: string; track?: string | null }[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const { showSuccess, showError } = useToast();
   const { startLoading, stopLoading } = useLoading();
@@ -225,7 +225,7 @@ export const ClassForm: React.FC<ClassFormProps> = ({
 
   const gradeOptions = grades.map(g => ({
     value: g.uuid,
-    label: `${g.name} (${g.code}) - ${g.programName}`,
+    label: `${g.name} (${g.code})${g.track ? ` · ${g.track}` : ''}`,
   }));
 
   return (

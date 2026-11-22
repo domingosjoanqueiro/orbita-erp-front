@@ -62,7 +62,7 @@ export interface ClassWithDetails extends Class {
     uuid: string;
     name: string;
     code: string;
-    programName: string;
+    track?: string | null;
   };
   studentCount?: number;
 }

@@ -43,7 +43,7 @@ export const GradebookPanel: React.FC = () => {
             .catch(err => showError('Erro', getApiErrorMessage(err, 'Não foi possível carregar as atribuições')));
     }, [isTeacher]);
 
-    // Os períodos vêm da configuração académica do programa da turma
+    // Os períodos vêm da definições de avaliação da escola
     useEffect(() => {
         setGradebook(null);
         setContext(null);

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -39,6 +40,9 @@ type FormData = z.infer<typeof createSchema>;
 
 export const UserForm: React.FC<UserFormProps> = ({ user, onSuccess, onCancel }) => {
   const isEditing = !!user;
+  // Ninguém altera os próprios perfis de acesso (a API também recusa)
+  const { user: currentUser } = useAuth();
+  const isSelf = !!user && user.uuid === currentUser?.uuid;
   const { showSuccess, showError } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [roles, setRoles] = useState<Role[]>([]);
@@ -112,7 +116,9 @@ export const UserForm: React.FC<UserFormProps> = ({ user, onSuccess, onCancel })
         ? await userService.update(user.uuid, payload)
         : await userService.create({ ...payload, password: data.password });
 
-      await userService.syncRoles(saved.uuid ?? user!.uuid, data.roleUuids);
+      if (!isSelf) {
+        await userService.syncRoles(saved.uuid ?? user!.uuid, data.roleUuids);
+      }
 
       showSuccess(
         isEditing ? 'Utilizador atualizado' : 'Utilizador criado',
@@ -220,13 +226,14 @@ export const UserForm: React.FC<UserFormProps> = ({ user, onSuccess, onCancel })
               const selected = selectedRoles.includes(role.uuid);
               return (
                 <label key={role.uuid} className={`${styles.roleOption} ${selected ? styles.selected : ''}`}>
-                  <input type="checkbox" checked={selected} onChange={() => toggleRole(role.uuid)} />
+                  <input type="checkbox" checked={selected} disabled={isSelf} onChange={() => toggleRole(role.uuid)} />
                   <span>{role.name}</span>
                 </label>
               );
             })}
           </div>
         )}
+        {isSelf && <p className={styles.hint}>É a sua conta: os seus perfis só podem ser alterados por outro utilizador.</p>}
         {errors.roleUuids && <span className={styles.errorMessage}>{errors.roleUuids.message}</span>}
       </div>
 

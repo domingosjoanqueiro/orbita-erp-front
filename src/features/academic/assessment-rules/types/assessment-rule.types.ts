@@ -2,9 +2,7 @@
 
 // Espelha AssessmentRuleResponseDTO do backend
 export interface AssessmentRule {
-    uuid: string;
-    programUuid: string;
-    programName: string;
+    uuid: string;
     code: string;
     name: string;
     sequence: number;
@@ -16,8 +14,7 @@ export interface AssessmentRule {
     updatedAt: string;
 }
 
-export interface CreateAssessmentRuleRequest {
-    programUuid: string;
+export interface CreateAssessmentRuleRequest {
     code: string;
     name: string;
     sequence: number;
@@ -27,8 +24,7 @@ export interface CreateAssessmentRuleRequest {
     isActive?: boolean;
 }
 
-export interface UpdateAssessmentRuleRequest {
-    programUuid?: string;
+export interface UpdateAssessmentRuleRequest {
     code?: string;
     name?: string;
     sequence?: number;
@@ -39,8 +35,7 @@ export interface UpdateAssessmentRuleRequest {
 }
 
 export interface AssessmentRuleFilters {
-    search?: string;
-    programUuid?: string;
+    search?: string;
     isActive?: boolean;
     page?: number;
     limit?: number;
@@ -53,7 +48,7 @@ export interface ProgramOption {
     label: string;
 }
 
-// Soma dos pesos das regras ATIVAS do programa
+// Soma dos pesos das regras ATIVAS da escola
 export interface WeightSummary {
     totalWeight: number;
     rulesCount: number;

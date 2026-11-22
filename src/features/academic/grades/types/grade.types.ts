@@ -2,18 +2,14 @@ export interface Grade {
   id: number;
   uuid: string;
   companyId: number;
-  programUuid: string;
-  programName: string;
-  program?: {
-    id: number;
-    uuid: string;
-    name: string;
-    code: string;
-  };
   name: string;
   code: string;
+  // área/curso opcional (ex.: CCS, MCN)
+  track: string | null;
   order: number;
   isTerminal: boolean;
+  // "esta classe tem exame"
+  hasExam: boolean;
   description?: string;
   isActive: boolean;
   createdAt: string;
@@ -24,7 +20,8 @@ export interface Grade {
 export interface CreateGradeRequest {
   name: string;
   code: string;
-  programUuid: string;
+  track?: string | null;
+  hasExam?: boolean;
   order: number;
   isTerminal?: boolean;
   description?: string;
@@ -34,7 +31,8 @@ export interface CreateGradeRequest {
 export interface UpdateGradeRequest {
   name?: string;
   code?: string;
-  programuId?:string;
+  track?: string | null;
+  hasExam?: boolean;
   order?: number;
   isTerminal?: boolean;
   description?: string;
@@ -43,7 +41,6 @@ export interface UpdateGradeRequest {
 
 export interface GradeFilters {
   search?: string;
-  programId?: number;
   isActive?: boolean;
   page?: number;
   limit?: number;

@@ -465,7 +465,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
     const handleNext = async () => {
         if (currentStep === 4) {
             if (!studentRole) {
-                showError('Configuração necessária', 'A Perfil de aluno ainda não foi configurada para esta escola.');
+                showError('Configuração necessária', 'O perfil de acesso dos alunos ainda não foi escolhido (Perfis de acesso).');
                 return;
             }
         }
@@ -1011,7 +1011,7 @@ export const StudentForm = forwardRef<{ getData: () => StudentFormData | null },
                                             variant="primary"
                                             size="sm"
                                             onClick={() => {
-                                                window.location.href = '/academic/program-settings';
+                                                window.location.href = '/roles';
                                             }}
                                         >
                                             Configurar agora

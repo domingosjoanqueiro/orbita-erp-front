@@ -580,7 +580,7 @@ export const TeacherForm: React.FC<TeacherFormProps> = ({
                                         <Button
                                             variant="primary"
                                             size="sm"
-                                            onClick={() => router.push('/academic/program-settings')}
+                                            onClick={() => router.push('/roles')}
                                         >
                                             Configurar agora
                                         </Button>

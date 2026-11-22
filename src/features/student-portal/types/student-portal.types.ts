@@ -19,7 +19,6 @@ export interface StudentEnrollment {
     shift: string | null;
     room: string | null;
     gradeName: string;
-    programName: string;
     academicYearName: string;
     academicYearStart: string | null;
     academicYearEnd: string | null;

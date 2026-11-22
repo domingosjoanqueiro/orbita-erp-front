@@ -59,8 +59,7 @@ export interface AssessmentContext {
         gradeName: string;
         subjectName: string;
         academicYearName: string;
-        programUuid: string;
-        programName: string;
+        gradeHasExam: boolean;
     };
     workflow: AssessmentWorkflow;
     publishMode: 'MANUAL' | 'AUTOMATIC';

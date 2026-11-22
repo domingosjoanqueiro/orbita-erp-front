@@ -92,11 +92,10 @@ export interface SetupStep {
 
 export const ACADEMIC_SETUP_STEPS: SetupStep[] = [
   { key: 'years', label: 'Anos letivos', description: 'Defina o ano letivo em curso e as suas datas.', href: '/academic/academic-years', icon: <CalendarDays size={18} />, permissions: ['academic-years.read'] },
-  { key: 'structure', label: 'Estrutura de ensino', description: 'Ciclos e classes da escola (ou importe o currículo oficial).', href: '/academic/academic-structure', icon: <Layers size={18} />, permissions: ['programs.read', 'grades.read'] },
-  { key: 'program-settings', label: 'Períodos e avaliação', description: 'Trimestres, escala de notas e fluxo de aprovação de pautas.', href: '/academic/program-settings', icon: <Settings size={18} />, permissions: ['programAcademicSettings.read'] },
+  { key: 'structure', label: 'Estrutura de ensino', description: 'As classes da escola (ou importe o currículo oficial).', href: '/academic/academic-structure', icon: <Layers size={18} />, permissions: ['grades.read'] },
   { key: 'subjects', label: 'Disciplinas', description: 'Catálogo de disciplinas lecionadas na escola.', href: '/academic/subjects', icon: <BookMarked size={18} />, permissions: ['subjects.read'] },
   { key: 'curriculum', label: 'Plano curricular', description: 'Que disciplinas tem cada classe neste ano letivo.', href: '/academic/grade-subjects', icon: <BookOpen size={18} />, permissions: ['gradeSubjects.read'] },
-  { key: 'rules', label: 'Regras de avaliação', description: 'Pesos de testes, trabalhos e exames por programa.', href: '/academic/assessment-rules', module: 'assessment', icon: <BarChart3 size={18} />, permissions: ['assessmentRules.read'] },
+  { key: 'assessment', label: 'Avaliação', description: 'Trimestres, componentes da nota, exames e publicação das pautas.', href: '/academic/assessment-settings', module: 'assessment', icon: <BarChart3 size={18} />, permissions: ['programAcademicSettings.read', 'assessmentRules.read'] },
   { key: 'classes', label: 'Turmas', description: 'Turmas de cada classe, com turno e capacidade.', href: '/academic/classes', icon: <School size={18} />, permissions: ['classes.read'] },
   { key: 'schedule-settings', label: 'Tempos e salas', description: 'Tempos letivos e salas, para montar horários.', href: '/academic/schedule-settings', module: 'schedules', icon: <Settings2 size={18} />, permissions: ['schedules.read'], optional: true },
 ];

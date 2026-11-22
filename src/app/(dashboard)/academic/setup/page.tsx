@@ -14,8 +14,6 @@ import { usePermission } from '@/shared/hooks/usePermission';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { resolveCompanyModules } from '@/shared/constants/company-modules';
 import { academicYearService } from '@/features/academic/academic-years/services/academic-year.service';
-import { programService } from '@/features/academic/programs/services/program.service';
-import { programSettingService } from '@/features/academic/program-settings/services/program-setting.service';
 import { gradeService } from '@/features/academic/grades/services/grade.service';
 import { subjectService } from '@/features/academic/subjects/services/subject.service';
 import { gradeSubjectService } from '@/features/academic/grade-subjects/services/grade-subject.service';
@@ -41,15 +39,8 @@ const LOADERS: Record<string, () => Promise<StepStatus>> = {
     return { count: res.total, summary: active ? `Ano ativo: ${active.name}` : 'Nenhum ano ativo' };
   },
   structure: async () => {
-    const [programs, grades] = await Promise.all([
-      total(programService.getAll(ONE)),
-      total(gradeService.getAll(ONE)),
-    ]);
-    return { count: Math.min(programs, grades), summary: `${programs} ciclo(s) · ${grades} classe(s)` };
-  },
-  'program-settings': async () => {
-    const n = await total(programSettingService.getAll(ONE));
-    return { count: n, summary: `${n} programa(s) configurado(s)` };
+    const n = await total(gradeService.getAll(ONE));
+    return { count: n, summary: `${n} classe(s)` };
   },
   subjects: async () => {
     const n = await total(subjectService.getAll(ONE));
@@ -59,9 +50,13 @@ const LOADERS: Record<string, () => Promise<StepStatus>> = {
     const n = await total(gradeSubjectService.getAll(ONE));
     return { count: n, summary: `${n} disciplina(s) atribuída(s) a classes` };
   },
-  rules: async () => {
-    const n = await total(assessmentRuleService.getAll(ONE));
-    return { count: n, summary: `${n} regra(s)` };
+  // Só fica concluído quando as componentes da nota somam 100%
+  assessment: async () => {
+    const summary = await assessmentRuleService.getWeightSummary();
+    return {
+      count: summary.isComplete ? summary.rulesCount : 0,
+      summary: `${summary.rulesCount} componente(s) · ${summary.totalWeight}% de 100%`,
+    };
   },
   classes: async () => {
     const n = await total(classService.getAll(ONE));

@@ -1,21 +1,27 @@
 'use client';
 
+/*
+ * Estrutura de ensino — as classes da escola.
+ * Sem níveis nem ciclos: cada classe tem número, área opcional (ex.: CCS, MCN)
+ * e as opções "tem exame" e "última classe".
+ */
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  Layers,
-  BookOpen,
-  Plus,
-  Pencil,
-  Trash2,
-  Sparkles,
-  Flag,
-  GraduationCap,
-  CheckCircle2,
-  ArrowRight,
-  Library,
-  Download,
   AlertTriangle,
+  Award,
+  CheckCircle2,
+  Download,
+  FileCheck2,
+  GraduationCap,
+  Layers,
+  Library,
+  Pencil,
+  Plus,
+  Sparkles,
+  Trash2,
+  BookOpen,
 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Modal } from '@/shared/components/ui/Modal/Modal';
@@ -23,53 +29,26 @@ import { ConfirmDialog } from '@/shared/components/ui/ConfirmDialog/ConfirmDialo
 import { useToast } from '@/shared/contexts/ToastContext';
 import { usePermission } from '@/shared/hooks/usePermission';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
-import { schoolLevelService } from '@/features/academic/school-levels/services/school-level.service';
-import { programService } from '@/features/academic/programs/services/program.service';
 import { gradeService } from '@/features/academic/grades/services/grade.service';
-import { SchoolLevelForm } from '@/features/academic/school-levels/components/SchoolLevelForm';
-import { ProgramForm } from '@/features/academic/programs/components/ProgramForm';
 import { GradeForm } from '@/features/academic/grades/components/GradeForm';
 import {
   curriculumTemplateService,
   type CurriculumImportResult,
   type CurriculumTemplate,
 } from '@/features/academic/curriculum-templates/curriculum-template.service';
-import type { SchoolLevel } from '@/features/academic/school-levels/types/school-level.types';
-import type { Program } from '@/features/academic/programs/types/program.types';
 import type { Grade } from '@/features/academic/grades/types/grade.types';
 import styles from './page.module.css';
 
-// A API devolve booleanos do MySQL como 0/1
-const truthy = (v: unknown) => v === true || v === 1 || v === '1';
-
-type Editor =
-  | { kind: 'level'; level: SchoolLevel }
-  | { kind: 'program'; program: Program | null; levelUuid?: string }
-  | { kind: 'grade'; grade: Grade | null; programUuid?: string; order?: number };
-
-type Removal =
-  | { kind: 'level'; uuid: string; name: string }
-  | { kind: 'program'; uuid: string; name: string }
-  | { kind: 'grade'; uuid: string; name: string };
-
-/*
- * Estrutura de ensino: níveis, ciclos/cursos e classes num só ecrã.
- * O nível é um agrupador (com um só nível aparece apenas como título).
- */
 export default function AcademicStructurePage() {
   const { showSuccess, showError } = useToast();
-  const { hasPermission } = usePermission();
-  const canEdit = hasPermission('programs.create') || hasPermission('programs.update');
-  const canEditGrades = hasPermission('grades.create') || hasPermission('grades.update');
+  const { hasAnyPermission } = usePermission();
+  const canEdit = hasAnyPermission(['grades.create', 'grades.update']);
 
-  const [levels, setLevels] = useState<SchoolLevel[]>([]);
-  const [programs, setPrograms] = useState<Program[]>([]);
   const [grades, setGrades] = useState<Grade[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [templates, setTemplates] = useState<CurriculumTemplate[]>([]);
-
-  const [editor, setEditor] = useState<Editor | null>(null);
-  const [removal, setRemoval] = useState<Removal | null>(null);
+  const [editor, setEditor] = useState<{ grade: Grade | null; order?: number } | null>(null);
+  const [removal, setRemoval] = useState<Grade | null>(null);
   const [removing, setRemoving] = useState(false);
   const [importing, setImporting] = useState<CurriculumTemplate | null>(null);
   const [importBusy, setImportBusy] = useState(false);
@@ -77,64 +56,42 @@ export default function AcademicStructurePage() {
 
   const load = useCallback(async () => {
     try {
-      const [l, p, g] = await Promise.all([
-        schoolLevelService.getAll({ page: 1, limit: 100 }),
-        programService.getAll({ page: 1, limit: 100 }),
-        gradeService.getAll({ page: 1, limit: 100 }),
-      ]);
-      setLevels(l.data);
-      setPrograms(p.data);
-      setGrades(g.data);
+      const response = await gradeService.getAll({ page: 1, limit: 200 });
+      setGrades(response.data ?? []);
     } catch (error) {
-      showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar a estrutura de ensino.'));
+      showError('Erro', getApiErrorMessage(error, 'Não foi possível carregar as classes.'));
     } finally {
       setLoaded(true);
     }
   }, [showError]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- carregamento inicial dos dados
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial
     load();
     curriculumTemplateService.list().then(setTemplates).catch(() => setTemplates([]));
   }, [load]);
 
-  // Árvore nível → ciclos → classes (ordenadas)
-  const tree = useMemo(() => {
-    const byProgram = new Map<string, Grade[]>();
-    for (const g of grades) {
-      const list = byProgram.get(g.programUuid) ?? [];
-      list.push(g);
-      byProgram.set(g.programUuid, list);
+  // Classes agrupadas pelo número (ex.: 11ª CCS e 11ª MCN na mesma linha)
+  const rows = useMemo(() => {
+    const byOrder = new Map<number, Grade[]>();
+    for (const g of [...grades].sort((a, b) => a.order - b.order || (a.track ?? '').localeCompare(b.track ?? ''))) {
+      byOrder.set(g.order, [...(byOrder.get(g.order) ?? []), g]);
     }
-    for (const list of byProgram.values()) list.sort((a, b) => a.order - b.order);
+    return [...byOrder.entries()];
+  }, [grades]);
 
-    return levels.map((level) => ({
-      level,
-      programs: programs
-        .filter((p) => p.schoolLevelUuid === level.uuid)
-        .sort((a, b) => a.code.localeCompare(b.code, 'pt', { numeric: true }))
-        .map((program) => ({ program, grades: byProgram.get(program.uuid) ?? [] })),
-    }));
-  }, [levels, programs, grades]);
-
-  const singleLevel = levels.length === 1;
-  const isEmpty = loaded && programs.length === 0;
   const template = templates[0];
-
-  const closeEditor = () => setEditor(null);
-  const afterSave = () => {
-    setEditor(null);
-    load();
-  };
+  const isEmpty = loaded && grades.length === 0;
+  const nextOrder = grades.length ? Math.max(...grades.map((g) => g.order)) + 1 : undefined;
+  const withExam = grades.filter((g) => g.hasExam).length;
+  const tracks = [...new Set(grades.map((g) => g.track).filter(Boolean))];
 
   const confirmRemoval = async () => {
     if (!removal) return;
     setRemoving(true);
     try {
-      if (removal.kind === 'level') await schoolLevelService.remove(removal.uuid);
-      if (removal.kind === 'program') await programService.remove(removal.uuid);
-      if (removal.kind === 'grade') await gradeService.remove(removal.uuid);
-      showSuccess('Removido', removal.name);
+      await gradeService.remove(removal.uuid);
+      showSuccess('Classe removida', removal.name);
       setRemoval(null);
       await load();
     } catch (error) {
@@ -163,19 +120,14 @@ export default function AcademicStructurePage() {
     setImportResult(null);
   };
 
-  const totals = { levels: levels.length, programs: programs.length, grades: grades.length };
-
   return (
     <div className={styles.page}>
-      {/* Cabeçalho */}
       <header className={styles.pageHeader}>
         <div className={styles.titleBlock}>
           <span className={styles.titleIcon}><Layers size={18} /></span>
           <div>
             <h1 className={styles.title}>Estrutura de ensino</h1>
-            <p className={styles.subtitle}>
-              Os ciclos ou cursos da escola e as classes de cada um.
-            </p>
+            <p className={styles.subtitle}>As classes da escola, com a área (quando existe) e as que têm exame.</p>
           </div>
         </div>
         <div className={styles.headerActions}>
@@ -184,9 +136,9 @@ export default function AcademicStructurePage() {
               Importar currículo oficial
             </Button>
           )}
-          {canEdit && (
-            <Button icon={<Plus size={16} />} onClick={() => setEditor({ kind: 'program', program: null, levelUuid: singleLevel ? levels[0].uuid : undefined })}>
-              Novo ciclo
+          {canEdit && !isEmpty && (
+            <Button icon={<Plus size={16} />} onClick={() => setEditor({ grade: null, order: nextOrder })}>
+              Nova classe
             </Button>
           )}
         </div>
@@ -197,7 +149,6 @@ export default function AcademicStructurePage() {
           {[0, 1, 2].map((i) => <div key={i} className={styles.skeleton} />)}
         </div>
       ) : isEmpty ? (
-        /* Escola nova: importar o currículo oficial ou começar do zero */
         <div className={styles.onboarding}>
           {template && (
             <div className={`${styles.choice} ${styles.choiceFeatured}`}>
@@ -206,7 +157,6 @@ export default function AcademicStructurePage() {
               <h2 className={styles.choiceTitle}>Importar o currículo oficial</h2>
               <p className={styles.choiceText}>{template.name}. {template.description}</p>
               <ul className={styles.choiceStats}>
-                <li><strong>{template.programs}</strong> ciclos</li>
                 <li><strong>{template.grades}</strong> classes</li>
                 <li><strong>{template.subjects}</strong> disciplinas</li>
               </ul>
@@ -221,13 +171,10 @@ export default function AcademicStructurePage() {
           <div className={styles.choice}>
             <span className={styles.choiceIcon}><Plus size={22} /></span>
             <h2 className={styles.choiceTitle}>Começar do zero</h2>
-            <p className={styles.choiceText}>
-              Crie os seus próprios ciclos ou cursos (ex.: 1º Ciclo, Curso de Contabilidade) e
-              depois as classes de cada um.
-            </p>
+            <p className={styles.choiceText}>Crie as classes que a escola tem (ex.: 8ª, 9ª, 10ª Classe).</p>
             {canEdit && (
-              <Button variant="secondary" icon={<Plus size={16} />} onClick={() => setEditor({ kind: 'program', program: null })}>
-                Criar o primeiro ciclo
+              <Button variant="secondary" icon={<Plus size={16} />} onClick={() => setEditor({ grade: null, order: 1 })}>
+                Criar a primeira classe
               </Button>
             )}
           </div>
@@ -235,146 +182,75 @@ export default function AcademicStructurePage() {
       ) : (
         <>
           <div className={styles.summary}>
-            <span><strong>{totals.programs}</strong> {totals.programs === 1 ? 'ciclo' : 'ciclos'}</span>
-            <span className={styles.dot} />
-            <span><strong>{totals.grades}</strong> {totals.grades === 1 ? 'classe' : 'classes'}</span>
-            {totals.levels > 1 && (
+            <span><strong>{grades.length}</strong> {grades.length === 1 ? 'classe' : 'classes'}</span>
+            {tracks.length > 0 && (
               <>
                 <span className={styles.dot} />
-                <span><strong>{totals.levels}</strong> níveis de ensino</span>
+                <span><strong>{tracks.length}</strong> {tracks.length === 1 ? 'área' : 'áreas'} ({tracks.join(', ')})</span>
               </>
             )}
+            <span className={styles.dot} />
+            <span><strong>{withExam}</strong> com exame</span>
             <Link href="/academic/grade-subjects" className={styles.summaryLink}>
-              Ver plano curricular <ArrowRight size={14} />
+              <BookOpen size={14} /> Disciplinas por classe
             </Link>
           </div>
 
-          {tree.map(({ level, programs: levelPrograms }) => (
-            <section key={level.uuid} className={styles.levelSection}>
-              <div className={styles.levelHeader}>
-                <span className={styles.levelName}>
-                  {level.name}
-                  <span className={styles.code}>{level.code}</span>
-                </span>
-                {canEdit && (
-                  <span className={styles.levelActions}>
-                    <button type="button" className={styles.iconBtn} title="Editar nível" onClick={() => setEditor({ kind: 'level', level })}>
-                      <Pencil size={14} />
-                    </button>
-                    {levelPrograms.length === 0 && (
-                      <button type="button" className={`${styles.iconBtn} ${styles.danger}`} title="Remover nível" onClick={() => setRemoval({ kind: 'level', uuid: level.uuid, name: level.name })}>
-                        <Trash2 size={14} />
-                      </button>
-                    )}
-                    {!singleLevel && (
-                      <button type="button" className={styles.textBtn} onClick={() => setEditor({ kind: 'program', program: null, levelUuid: level.uuid })}>
-                        <Plus size={14} /> Ciclo
-                      </button>
-                    )}
-                  </span>
-                )}
-              </div>
-
-              <div className={styles.programGrid}>
-                {levelPrograms.map(({ program, grades: programGrades }) => (
-                  <article key={program.uuid} className={`${styles.program} ${!truthy(program.isActive) ? styles.inactive : ''}`}>
-                    <div className={styles.programHead}>
-                      <span className={styles.programIcon}><BookOpen size={16} /></span>
-                      <div className={styles.programInfo}>
-                        <h3 className={styles.programName}>
-                          {program.name}
-                          <span className={styles.code}>{program.code}</span>
-                        </h3>
-                        {program.description && <p className={styles.programDesc}>{program.description}</p>}
+          <div className={styles.classList}>
+            {rows.map(([order, items]) => (
+              <div key={order} className={styles.classRow}>
+                <span className={styles.classNumber}>{order}ª</span>
+                <div className={styles.classCards}>
+                  {items.map((g) => (
+                    <div key={g.uuid} className={`${styles.classCard} ${!g.isActive ? styles.classInactive : ''}`}>
+                      <span className={styles.classIcon}><GraduationCap size={16} /></span>
+                      <div className={styles.classInfo}>
+                        <strong>{g.name}</strong>
+                        <div className={styles.classTags}>
+                          <span className={styles.tagCode}>{g.code}</span>
+                          {g.track && <span className={styles.tagTrack}>{g.track}</span>}
+                          {g.hasExam && <span className={styles.tagExam}><FileCheck2 size={11} /> Exame</span>}
+                          {g.isTerminal && <span className={styles.tagFinal}><Award size={11} /> Última</span>}
+                          {!g.isActive && <span className={styles.tagOff}>Inativa</span>}
+                        </div>
                       </div>
                       {canEdit && (
-                        <div className={styles.programActions}>
-                          <button type="button" className={styles.iconBtn} title="Editar ciclo" onClick={() => setEditor({ kind: 'program', program })}>
+                        <div className={styles.classActions}>
+                          <button type="button" className={styles.iconBtn} onClick={() => setEditor({ grade: g })} aria-label={`Editar ${g.name}`} title="Editar">
                             <Pencil size={14} />
                           </button>
-                          <button type="button" className={`${styles.iconBtn} ${styles.danger}`} title="Remover ciclo" onClick={() => setRemoval({ kind: 'program', uuid: program.uuid, name: program.name })}>
+                          <button type="button" className={`${styles.iconBtn} ${styles.iconDanger}`} onClick={() => setRemoval(g)} aria-label={`Remover ${g.name}`} title="Remover">
                             <Trash2 size={14} />
                           </button>
                         </div>
                       )}
                     </div>
-
-                    {/* Classes como sequência: 7ª → 8ª → 9ª */}
-                    <ol className={styles.gradeTrack}>
-                      {programGrades.map((grade) => (
-                        <li key={grade.uuid} className={styles.gradeStep}>
-                          <button
-                            type="button"
-                            className={styles.gradeChip}
-                            disabled={!canEditGrades}
-                            onClick={() => setEditor({ kind: 'grade', grade })}
-                            title={canEditGrades ? 'Editar classe' : grade.name}
-                          >
-                            <span className={styles.gradeOrder}>{grade.order}</span>
-                            <span className={styles.gradeName}>{grade.name}</span>
-                            {truthy(grade.isTerminal) && (
-                              <span className={styles.terminal} title="Classe terminal (fim de ciclo)"><Flag size={11} /></span>
-                            )}
-                          </button>
-                          {canEditGrades && (
-                            <button
-                              type="button"
-                              className={styles.gradeRemove}
-                              title="Remover classe"
-                              onClick={() => setRemoval({ kind: 'grade', uuid: grade.uuid, name: grade.name })}
-                            >
-                              <Trash2 size={12} />
-                            </button>
-                          )}
-                        </li>
-                      ))}
-                      {canEditGrades && (
-                        <li className={styles.gradeStep}>
-                          <button
-                            type="button"
-                            className={styles.addGrade}
-                            onClick={() => setEditor({
-                              kind: 'grade',
-                              grade: null,
-                              programUuid: program.uuid,
-                              order: (programGrades[programGrades.length - 1]?.order ?? 0) + 1,
-                            })}
-                          >
-                            <Plus size={14} /> Classe
-                          </button>
-                        </li>
-                      )}
-                    </ol>
-                    {programGrades.length === 0 && (
-                      <p className={styles.programEmpty}>
-                        <GraduationCap size={14} /> Ainda sem classes. Adicione a primeira (ex.: 7ª Classe).
-                      </p>
-                    )}
-                  </article>
-                ))}
+                  ))}
+                </div>
               </div>
-            </section>
-          ))}
+            ))}
+          </div>
         </>
       )}
 
-      {/* Formulários */}
+      {/* Criar / editar classe */}
       <Modal
         isOpen={!!editor}
-        onClose={closeEditor}
-        size="lg"
-        title={
-          editor?.kind === 'level' ? 'Editar nível de ensino'
-            : editor?.kind === 'program' ? (editor.program ? 'Editar ciclo' : 'Novo ciclo')
-              : editor?.kind === 'grade' ? (editor.grade ? 'Editar classe' : 'Nova classe') : ''
-        }
+        onClose={() => setEditor(null)}
+        title={editor?.grade ? `Editar ${editor.grade.name}` : 'Nova classe'}
+        size="md"
       >
-        {editor?.kind === 'level' && <SchoolLevelForm level={editor.level} onSuccess={afterSave} onCancel={closeEditor} />}
-        {editor?.kind === 'program' && (
-          <ProgramForm program={editor.program} defaultSchoolLevelUuid={editor.levelUuid} onSuccess={afterSave} onCancel={closeEditor} />
-        )}
-        {editor?.kind === 'grade' && (
-          <GradeForm grade={editor.grade} defaultProgramUuid={editor.programUuid} defaultOrder={editor.order} onSuccess={afterSave} onCancel={closeEditor} />
+        {editor && (
+          <GradeForm
+            key={editor.grade?.uuid ?? 'new'}
+            grade={editor.grade}
+            defaultOrder={editor.order}
+            onCancel={() => setEditor(null)}
+            onSuccess={() => {
+              setEditor(null);
+              load();
+            }}
+          />
         )}
       </Modal>
 
@@ -391,9 +267,10 @@ export default function AcademicStructurePage() {
               </div>
             </div>
             <ul className={styles.importList}>
-              <li><CheckCircle2 size={15} /> {importing.programs} ciclos e {importing.grades} classes</li>
+              <li><CheckCircle2 size={15} /> {importing.grades} classes (com as áreas CCS e MCN no 2º ciclo)</li>
               <li><CheckCircle2 size={15} /> {importing.subjects} disciplinas</li>
               <li><CheckCircle2 size={15} /> Plano curricular com as cargas horárias semanais oficiais, no ano letivo ativo</li>
+              <li><CheckCircle2 size={15} /> 9ª e 12ª classes marcadas com exame</li>
             </ul>
             <p className={styles.importNote}>
               Nada é duplicado: o que já existir (pelo código ou pelo nome) é reaproveitado. Pode ajustar tudo depois.
@@ -408,7 +285,6 @@ export default function AcademicStructurePage() {
           <div className={styles.importBody}>
             <div className={styles.resultGrid}>
               {([
-                ['Ciclos', 'programs'],
                 ['Classes', 'grades'],
                 ['Disciplinas', 'subjects'],
                 ['Plano curricular', 'gradeSubjects'],
@@ -439,7 +315,7 @@ export default function AcademicStructurePage() {
         isOpen={!!removal}
         onClose={() => setRemoval(null)}
         onConfirm={confirmRemoval}
-        title={removal?.kind === 'grade' ? 'Remover classe' : removal?.kind === 'program' ? 'Remover ciclo' : 'Remover nível'}
+        title="Remover classe"
         message={`Tem a certeza de que pretende remover "${removal?.name ?? ''}"? Se já tiver turmas ou matrículas associadas, a remoção será recusada.`}
         type="danger"
         confirmText="Remover"

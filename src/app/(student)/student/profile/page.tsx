@@ -190,7 +190,7 @@ export default function StudentProfilePage() {
                 <>
                   <InfoRow label="Nº de matrícula" value={enrollment.enrollmentNumber} />
                   <InfoRow label="Classe e turma" value={`${enrollment.gradeName} · Turma ${enrollment.className}`} />
-                  <InfoRow label="Curso" value={enrollment.programName} />
+                  <InfoRow label="Classe" value={enrollment.gradeName} />
                   <InfoRow label="Ano letivo" value={enrollment.academicYearName} />
                   <InfoRow label="Turno" value={enrollment.shift ? SHIFT_LABEL[enrollment.shift] ?? enrollment.shift : null} />
                   <InfoRow label="Sala" value={enrollment.room} />

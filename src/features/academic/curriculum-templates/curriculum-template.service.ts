@@ -6,12 +6,11 @@ export interface CurriculumTemplate {
   name: string;
   description: string;
   source: string;
-  programs: number;
   grades: number;
   subjects: number;
 }
 
-type Counts = Record<'levels' | 'programs' | 'grades' | 'subjects' | 'gradeSubjects', number>;
+type Counts = Record<'grades' | 'subjects' | 'gradeSubjects', number>;
 
 export interface CurriculumImportResult {
   template: string;

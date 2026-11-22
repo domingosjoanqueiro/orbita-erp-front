@@ -347,7 +347,7 @@ export const ScoreEntryPanel: React.FC = () => {
                 <div className={styles.panel}>
                     <div className={styles.summaryGrid}>
                         <SummaryTile tone="purple" icon={<BookOpen size={18} />} value={context.teacherAssignment.subjectName} label={`${context.teacherAssignment.gradeName} ${context.teacherAssignment.className}`} />
-                        <SummaryTile tone="blue" icon={<CalendarDays size={18} />} value={context.teacherAssignment.academicYearName} label={context.teacherAssignment.programName} />
+                        <SummaryTile tone="blue" icon={<CalendarDays size={18} />} value={context.teacherAssignment.academicYearName} label={context.teacherAssignment.gradeHasExam ? 'Classe com exame' : 'Ano letivo'} />
                         <SummaryTile tone="amber" icon={<GitBranch size={18} />} value={WORKFLOW_LABELS[context.workflow] ?? context.workflow} label="Fluxo de aprovação" />
                         <SummaryTile tone={context.totalWeight === 100 ? 'green' : 'red'} icon={<Scale size={18} />} value={`${context.totalWeight}%`} label="Peso das avaliações" />
                     </div>
@@ -356,7 +356,7 @@ export const ScoreEntryPanel: React.FC = () => {
                         <div className={`${styles.banner} ${styles.bannerWarning}`} style={{ marginTop: 'var(--spacing-md)' }}>
                             <AlertTriangle size={18} />
                             <span>
-                                As regras de avaliação ativas deste programa somam {context.totalWeight}%. Pode lançar notas,
+                                As componentes da nota da escola somam {context.totalWeight}%. Pode lançar notas,
                                 mas o cálculo das médias e a publicação exigem 100%.
                             </span>
                         </div>
@@ -365,7 +365,7 @@ export const ScoreEntryPanel: React.FC = () => {
                     {context.periods.length === 0 ? (
                         <div className={`${styles.banner} ${styles.bannerWarning}`} style={{ marginTop: 'var(--spacing-md)' }}>
                             <AlertTriangle size={18} />
-                            <span>O programa não tem períodos configurados em Config. Académica.</span>
+                            <span>A escola não tem períodos configurados (Configurar ensino › Avaliação).</span>
                         </div>
                     ) : (
                         <div className={styles.chipGroup} style={{ marginTop: 'var(--spacing-md)' }}>
@@ -387,7 +387,7 @@ export const ScoreEntryPanel: React.FC = () => {
                     {context.assessmentRules.length === 0 ? (
                         <div className={`${styles.banner} ${styles.bannerWarning}`}>
                             <AlertTriangle size={18} />
-                            <span>O programa não tem regras de avaliação ativas.</span>
+                            <span>A escola ainda não tem componentes da nota (Configurar ensino › Avaliação).</span>
                         </div>
                     ) : (
                         <div className={styles.chipGroup}>

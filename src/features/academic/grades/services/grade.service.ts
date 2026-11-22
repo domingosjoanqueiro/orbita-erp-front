@@ -57,11 +57,6 @@ class GradeService extends ApiService {
     const response = await this.delete<any>(`${this.basePath}/${uuid}`);
     return extractApiData<{ success: boolean }>(response);
   }
-
-  async getPrograms(): Promise<{ id: number; uuid: string; name: string; code: string }[]> {
-    const response = await this.get<any>('/programs');
-    return extractApiList<{ id: number; uuid: string; name: string; code: string }>(response).data;
-  }
 }
 
 export const gradeService = new GradeService();

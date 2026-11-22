@@ -1407,7 +1407,7 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
                                 <Button
                                     variant="primary"
                                     size="sm"
-                                    onClick={() => { window.location.href = '/academic/program-settings'; }}
+                                    onClick={() => { window.location.href = '/roles'; }}
                                 >
                                     Configurar agora
                                 </Button>
