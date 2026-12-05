@@ -24,9 +24,8 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 const SLIDES: LoginSlide[] = [
-  { image: '/login/slide-4.jpg', tag: 'Escolas', title: 'Todas as escolas num só sítio.', text: 'Criar, ativar e acompanhar as escolas que usam o Orbita.' },
-  { image: '/login/slide-2.jpg', tag: 'Módulos', title: 'Cada escola com os módulos que precisa.', text: 'Escola, Avaliação, Financeiro e RH, com preço por módulo.' },
-  { image: '/login/slide-3.jpg', tag: 'Equipa', title: 'Acesso reservado à equipa Orbita.', text: 'Gestão da plataforma, utilizadores e perfis de administração.' },
+  { image: '/login/login2.jpeg', tag: 'Escolas', title: 'Todas as escolas num só sítio.', text: 'Criar, ativar e acompanhar as escolas que usam o Orbita.' },
+  { image: '/login/login1.jpeg', tag: 'Módulos', title: 'Cada escola com os módulos que precisa.', text: 'Escola, Avaliação, Financeiro e RH, com preço por módulo.' },
 ];
 
 function BrandMark({ size = 22 }: { size?: number }) {

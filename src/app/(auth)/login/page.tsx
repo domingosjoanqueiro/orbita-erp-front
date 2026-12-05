@@ -32,10 +32,8 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 // Imagens em /public/login (podem ser trocadas por fotografias da escola)
 const SLIDES: LoginSlide[] = [
-  { image: '/login/slide-1.jpg', tag: 'Professores', title: 'As notas lançadas por quem dá a aula.', text: 'Cada professor lança as notas das suas turmas; a direção valida e publica.' },
-  { image: '/login/slide-2.jpg', tag: 'Avaliação', title: 'Pautas e boletins prontos num instante.', text: 'Médias, exames e classificação final calculados automaticamente.' },
-  { image: '/login/slide-3.jpg', tag: 'Alunos', title: 'O aluno acompanha tudo no telemóvel.', text: 'Notas, presenças, horário e propinas, sempre à mão.' },
-  { image: '/login/slide-4.jpg', tag: 'Secretaria', title: 'Matrículas e turmas organizadas.', text: 'Da inscrição ao fim do ano letivo, tudo no mesmo sítio.' },
+  { image: '/login/login1.jpeg', tag: 'Alunos', title: 'Notas, presenças e horário no telemóvel.', text: 'Cada aluno acompanha o seu percurso escolar, quando quiser.' },
+  { image: '/login/login2.jpeg', tag: 'Escola', title: 'Secretaria e professores no mesmo sistema.', text: 'Matrículas, notas, pautas e propinas, tudo ligado.' },
 ];
 
 // Símbolo da marca (o mesmo da barra lateral)

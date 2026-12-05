@@ -1,8 +1,0 @@
-Fotografias do ecrã de entrada — Unsplash (licença Unsplash: uso livre, incluindo comercial).
-slide-1.jpg  https://unsplash.com/photos/1509062522246-3755977927d7  (sala de aula)
-slide-2.jpg  https://unsplash.com/photos/1497633762265-9d179a990aa6  (livros)
-slide-3.jpg  https://unsplash.com/photos/1427504494785-3a9ca7044f45  (biblioteca)
-slide-4.jpg  https://unsplash.com/photos/1503676260728-1c00da094a0b  (secretária com livros)
-
-Para usar fotografias da sua escola: substitua estes ficheiros mantendo os nomes
-(de preferência imagens horizontais, ~1200 px de largura).
