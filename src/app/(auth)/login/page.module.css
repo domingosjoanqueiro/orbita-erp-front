@@ -67,8 +67,8 @@
 
 .brandName {
   font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .brandName span {
@@ -82,9 +82,9 @@
 
 .brandTitle {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 750;
+  font-weight: 650;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .brandText {
@@ -191,8 +191,8 @@
 
 .mobileBrandName {
   font-size: 1.1875rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -202,8 +202,8 @@
 
 .title {
   font-size: 1.875rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 

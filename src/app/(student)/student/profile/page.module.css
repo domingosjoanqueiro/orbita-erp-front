@@ -18,14 +18,14 @@
   background: var(--sp-gradient);
   color: #FFFFFF;
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 650;
   box-shadow: 0 12px 28px rgba(79, 70, 229, 0.3);
 }
 
 .name {
   font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .number {
@@ -158,7 +158,7 @@
 
 .sheetHeader h2 {
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 650;
 }
 
 .close {

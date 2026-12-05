@@ -74,10 +74,10 @@
 
 .studentName {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
 }
 
 .studentMeta {
@@ -158,7 +158,7 @@
     font-weight: 600;
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
 }
 
 /* ============================================================
@@ -664,7 +664,7 @@
 
 .credentialsTitle {
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-primary);
     margin: 0;
 }
@@ -716,7 +716,7 @@
     font-size: 0.9286rem;
     font-weight: 600;
     color: var(--text-primary);
-    font-family: 'Courier New', monospace;
+    font-family: inherit;
     background: var(--bg-primary);
     padding: 2px 10px;
     border-radius: var(--radius-sm);
@@ -877,8 +877,8 @@
   align-items: center;
   justify-content: center;
   font-size: 1.625rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: #fff;
   background: linear-gradient(135deg, #6366F1, #A855F7 60%, #EC4899);
   box-shadow: 0 0 0 4px var(--bg-primary), 0 10px 22px -10px rgba(79, 70, 229, 0.8);
@@ -887,8 +887,8 @@
 .studentName {
   margin: 0;
   font-size: 1.375rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -958,7 +958,7 @@
 .sectionTitle {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-primary);

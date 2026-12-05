@@ -16,7 +16,7 @@
   color: var(--sp-accent);
   font: inherit;
   font-size: 0.8929rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -30,7 +30,7 @@
 
 .title {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--sp-text);
 }
 

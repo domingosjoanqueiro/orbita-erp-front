@@ -20,7 +20,7 @@
 
 .summaryText strong {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .counters {
@@ -40,7 +40,7 @@
 
 .counter strong {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.1;
 }
 
@@ -96,7 +96,7 @@
 .dayLabel {
   padding: 0 4px;
   font-size: 0.8214rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--sp-text-3);

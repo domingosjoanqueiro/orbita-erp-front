@@ -67,8 +67,8 @@
 .heroTitle {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -186,7 +186,7 @@ a.kpi:hover {
 .kpiValue {
   font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
@@ -443,7 +443,7 @@ a.kpi:hover {
 .meterValue {
   font-size: 34px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -943,8 +943,8 @@ a.kpi:hover,
 
 .kpiValue {
   font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .kpi.toned .kpiIcon,
@@ -976,8 +976,8 @@ a.kpi:hover,
 
 .heroTitle {
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .heroIcon {

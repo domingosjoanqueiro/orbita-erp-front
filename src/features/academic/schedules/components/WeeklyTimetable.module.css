@@ -16,7 +16,7 @@
   top: 0;
   padding: 10px 8px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -128,7 +128,7 @@ button.lesson:focus-visible {
 
 .lessonTitle {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -183,7 +183,7 @@ button.lesson:focus-visible {
 
 .dayTitle {
   padding: 10px 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);

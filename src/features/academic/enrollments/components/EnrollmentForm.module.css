@@ -405,7 +405,7 @@
 .searchResultNumber {
   font-size: 0.7857rem;
   color: var(--text-secondary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
 }
 
 .searchResultEmail {
@@ -471,7 +471,7 @@
 .selectedStudentNumber {
   font-size: 0.8214rem;
   color: var(--text-secondary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
 }
 
 .selectedStudentBadges {
@@ -801,7 +801,7 @@
   font-size: 0.9286rem;
   font-weight: 500;
   color: var(--text-primary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
 }
 
 .credentialsCopyBtn {
@@ -1424,7 +1424,7 @@
   color: var(--text-tertiary);
   box-shadow: none;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Número da etapa no lugar do ícone */
@@ -1498,7 +1498,7 @@
 
 .form > .progressContainer .progressStep.current .progressStepLabel {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .form > .progressContainer .progressStep.current .progressStepLabel::before {
@@ -1520,7 +1520,7 @@
 .form .stepTitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }

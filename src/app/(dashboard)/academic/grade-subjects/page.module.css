@@ -66,9 +66,9 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -382,7 +382,7 @@
   font-size: 0.8214rem;
   color: var(--text-secondary);
   margin-left: var(--spacing-xs);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
   font-weight: 500;
 }
 
@@ -483,7 +483,7 @@
 .subjectItemCode {
   font-size: 0.7857rem;
   color: var(--text-secondary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
 }
 
 .subjectItemWorkload {
@@ -657,7 +657,7 @@
   font-size: 0.8929rem;
   font-weight: 500;
   color: var(--text-primary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
 }
 
 .cardFooter {
@@ -1464,8 +1464,8 @@
 
 .title {
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .associationCard,
@@ -1671,7 +1671,7 @@
 
 .emptyTitle {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 

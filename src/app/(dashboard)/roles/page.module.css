@@ -71,9 +71,9 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -417,7 +417,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   font-size: 0.7143rem;
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
   color: var(--text-secondary);
 }
 
@@ -621,7 +621,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   font-size: 0.7143rem;
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
   color: var(--text-secondary);
   transition: all var(--transition-fast);
 }
@@ -1307,8 +1307,8 @@
 
 .title {
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .listContainer,
@@ -1501,7 +1501,7 @@
 
 .emptyTitle {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 

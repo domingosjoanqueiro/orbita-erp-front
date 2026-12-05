@@ -63,7 +63,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-tertiary);
   border: 1.5px solid var(--border-strong, var(--border-color));
   background: var(--bg-primary);
@@ -133,7 +133,7 @@
 .stepTitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }

@@ -35,7 +35,7 @@
 
 .sectionTitle {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--sp-text);
 }
@@ -113,8 +113,8 @@
 .heroTitle {
   margin-top: 2px;
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
@@ -172,8 +172,8 @@
 
 .statValue {
   font-size: 1.375rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
@@ -231,7 +231,7 @@ a.listItem:active {
   border-radius: 12px;
   flex-shrink: 0;
   font-size: 0.8929rem;
-  font-weight: 800;
+  font-weight: 650;
 }
 
 .listBody {
@@ -326,7 +326,7 @@ a.listItem:active {
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.7857rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -387,8 +387,8 @@ a.listItem:active {
 }
 
 .ringLabel strong {
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .ringLabel span {
@@ -423,7 +423,7 @@ a.listItem:active {
 
 .emptyTitle {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .emptyText {
@@ -446,7 +446,7 @@ a.listItem:active {
   color: #FFFFFF;
   font: inherit;
   font-size: 0.9286rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
 }

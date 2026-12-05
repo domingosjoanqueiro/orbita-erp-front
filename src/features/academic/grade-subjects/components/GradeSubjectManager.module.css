@@ -84,10 +84,10 @@
 
 .title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
@@ -156,7 +156,7 @@
 
 .statValue {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin-top: 4px;
 }
@@ -419,7 +419,7 @@
 .subjectCode {
   font-size: 0.7857rem;
   color: var(--text-secondary);
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
   font-weight: 500;
 }
 
@@ -962,7 +962,7 @@
 /* Destaque para o total de horas */
 .totalHours {
   color: var(--primary);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1em;
 }
 
@@ -1028,7 +1028,7 @@
 
 .emptyTitle {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 

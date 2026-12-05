@@ -39,8 +39,8 @@
 
 .title {
   font-size: 1.5714rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -126,7 +126,7 @@
 }
 
 .code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: inherit;
   font-size: 0.7143rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -288,7 +288,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.7857rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--primary);
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
@@ -456,8 +456,8 @@
 
 .choiceTitle {
   font-size: 1.2857rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -480,9 +480,9 @@
 .choiceStats strong {
   display: block;
   font-size: 1.5714rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 
@@ -568,8 +568,8 @@
 
 .resultValue {
   font-size: 1.7143rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -695,7 +695,7 @@
   justify-content: center;
   border-radius: 14px;
   font-size: 1.125rem;
-  font-weight: 750;
+  font-weight: 650;
   color: var(--area-tone, #4F46E5);
   background: color-mix(in srgb, var(--area-tone, #4F46E5) 10%, transparent);
 }
@@ -781,7 +781,7 @@
 .tagCode {
   color: var(--text-secondary);
   background: var(--bg-secondary);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: inherit;
 }
 
 .tagTrack {

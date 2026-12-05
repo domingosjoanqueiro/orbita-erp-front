@@ -90,8 +90,8 @@
 .heroTitle {
     margin: 2px 0 4px;
     font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 650;
+    letter-spacing: -0.01em;
 }
 
 .heroSubtitle {
@@ -120,7 +120,7 @@
 .heroStatValue {
     display: block;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
@@ -216,9 +216,9 @@
 .className {
     margin: 2px 0 0;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 
 .yearTag {
@@ -240,7 +240,7 @@
     background: #FFFFFF;
     color: #6D28D9;
     font-size: 0.7857rem;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
@@ -277,7 +277,7 @@
 .cardStatValue {
     display: block;
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text-primary);
     line-height: 1.1;
 }
@@ -297,7 +297,7 @@
 
 .subjectsLabel {
     font-size: 0.7857rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-tertiary);
@@ -379,7 +379,7 @@
     background: var(--gradient-primary);
     color: #FFFFFF;
     font-size: 0.9286rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
@@ -433,7 +433,7 @@
 .emptyTitle {
     margin: 0;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-primary);
 }
 
@@ -546,7 +546,7 @@
     flex-shrink: 0;
     color: #FFFFFF;
     font-size: 0.9286rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .studentInfo {
@@ -557,7 +557,7 @@
 
 .studentName {
     font-size: 0.9286rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
@@ -573,7 +573,7 @@
 .studentIndex {
     margin-left: auto;
     font-size: 0.7857rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-tertiary);
 }
 
@@ -665,7 +665,7 @@
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   outline: none;
 }

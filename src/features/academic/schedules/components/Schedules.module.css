@@ -74,7 +74,7 @@
 
 .sideTitle {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -201,7 +201,7 @@
 }
 
 .optionTitle {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
 }
 

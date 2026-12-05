@@ -245,9 +245,9 @@
 
 .value {
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 
@@ -291,7 +291,7 @@
 }
 
 .trendValue {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .trendLabel {
@@ -501,8 +501,8 @@
 
 .value {
   font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 

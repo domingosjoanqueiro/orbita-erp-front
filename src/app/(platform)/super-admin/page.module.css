@@ -48,9 +48,9 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -157,7 +157,7 @@
 
 .statValue {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   display: block;
 }
@@ -514,8 +514,8 @@
 
 .title {
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /* === Orbita: estado vazio === */
@@ -550,7 +550,7 @@
 
 .emptyTitle {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -605,8 +605,8 @@
 .title {
   color: #fff;
   font-size: 1.875rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .subtitle {

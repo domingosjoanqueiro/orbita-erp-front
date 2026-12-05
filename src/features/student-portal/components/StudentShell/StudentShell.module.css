@@ -93,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   letter-spacing: -0.01em;
 }
@@ -108,8 +108,8 @@
 
 .appBarTitle h1 {
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -130,7 +130,7 @@
   border-radius: 10px;
   background: var(--sp-gradient);
   color: #FFFFFF;
-  font-weight: 800;
+  font-weight: 650;
   font-size: 0.95rem;
   flex-shrink: 0;
 }
@@ -168,7 +168,7 @@
   background: #EF4444;
   color: #FFFFFF;
   font-size: 0.7143rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 13px;
   text-align: center;
 }
@@ -183,7 +183,7 @@
   background: var(--sp-gradient);
   color: #FFFFFF;
   font-size: 0.8929rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -347,7 +347,7 @@
     border-radius: 14px;
     background: #FFFFFF;
     color: #4F46E5;
-    font-weight: 800;
+    font-weight: 650;
   }
 
   .railProfileText {
@@ -418,7 +418,7 @@
     background: #EF4444;
     color: #FFFFFF;
     font-size: 0.7857rem;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
   }
 
@@ -481,7 +481,7 @@
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 650;
   animation: pulse 1.4s ease-in-out infinite;
 }
 

@@ -403,7 +403,7 @@
 
 .permissionName {
   font-size: 0.8214rem;
-  font-family: 'Courier New', monospace;
+  font-family: inherit;
   color: var(--text-secondary);
   flex: 1;
   min-width: 0;

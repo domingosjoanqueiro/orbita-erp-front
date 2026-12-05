@@ -28,8 +28,8 @@
 .title {
   margin: 0;
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -100,7 +100,7 @@
 .cardTitle {
   margin: 0;
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -192,7 +192,7 @@
   min-width: 56px;
   text-align: right;
   font-size: 1.5rem;
-  font-weight: 750;
+  font-weight: 650;
   color: #EA580C;
 }
 
@@ -316,7 +316,7 @@
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   background: var(--bg-secondary);
 }
@@ -340,7 +340,7 @@
 .ruleWeight {
   text-align: right;
   font-size: 1rem;
-  font-weight: 750;
+  font-weight: 650;
   color: var(--text-primary);
 }
 

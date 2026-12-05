@@ -21,8 +21,8 @@
 
 .summaryValue {
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1;
   color: var(--sp-text);
 }
@@ -132,7 +132,7 @@
   background: var(--sp-surface-2);
   color: var(--sp-text-2);
   font-size: 0.7857rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .assessmentScore {
@@ -237,7 +237,7 @@
   flex-direction: column;
   align-items: flex-end;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
