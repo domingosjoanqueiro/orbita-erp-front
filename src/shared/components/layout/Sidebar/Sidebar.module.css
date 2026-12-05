@@ -1374,3 +1374,9 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+
+/* Item ativo sem negrito: o destaque é o fundo, a letra fica igual às restantes */
+.navItem.active,
+[data-theme="dark"] .navItem.active {
+  font-weight: 500;
+}
