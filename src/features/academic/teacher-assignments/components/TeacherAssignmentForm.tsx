@@ -4,6 +4,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { compareGrades, gradeLabel } from '@/features/academic/grades/utils/grade-label';
 import {
     User,
     X,
@@ -713,9 +714,9 @@ const onSubmit = async (data: FormData) => {
                                     label="Classe *"
                                     options={[
                                         { value: '', label: 'Selecione uma classe...' },
-                                        ...grades.map(g => ({
+                                        ...[...grades].sort(compareGrades).map(g => ({
                                             value: g.uuid,
-                                            label: `${g.name} (${g.code})`,
+                                            label: gradeLabel(g),
                                         })),
                                     ]}
                                     value={watchedGrade || ''}

@@ -4,6 +4,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { DOCUMENT_TYPE_OPTIONS } from '@/shared/constants/document-types';
+import { compareGrades, gradeLabel } from '@/features/academic/grades/utils/grade-label';
 import { toDateInputValue } from '@/shared/utils/date.utils';
 import { useForm } from 'react-hook-form';
 import {
@@ -483,9 +484,9 @@ export const EnrollmentForm: React.FC<EnrollmentFormProps> = ({
         }
     }, [selectedGradeUuid, classes]);
 
-    const gradeOptions = grades.map(g => ({
+    const gradeOptions = [...grades].sort(compareGrades).map(g => ({
         value: g.uuid,
-        label: `${g.name} (${g.code})`,
+        label: gradeLabel(g),
     }));
 
     const classOptions = filteredClasses.map(c => ({

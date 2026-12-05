@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { compareGrades, gradeLabel } from '@/features/academic/grades/utils/grade-label';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
@@ -223,9 +224,9 @@ export const ClassForm: React.FC<ClassFormProps> = ({
     label: `${ay.name}`,
   }));
 
-  const gradeOptions = grades.map(g => ({
+  const gradeOptions = [...grades].sort(compareGrades).map(g => ({
     value: g.uuid,
-    label: `${g.name} (${g.code})${g.track ? ` · ${g.track}` : ''}`,
+    label: gradeLabel(g),
   }));
 
   return (

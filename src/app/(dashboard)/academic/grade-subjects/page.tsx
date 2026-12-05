@@ -35,6 +35,7 @@ import { academicYearService } from '@/features/academic/academic-years/services
 import type { AcademicYear } from '@/features/academic/academic-years/types/academic-year.types';
 import type { GradeSubjectWithDetails, GradeSubjectFilters } from '@/features/academic/grade-subjects/types/grade-subject.types';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
+import { compareGrades, gradeLabel } from '@/features/academic/grades/utils/grade-label';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table' | 'grouped';
@@ -720,7 +721,7 @@ export default function GradeSubjectsPage() {
                             onChange={(e) => setFilters({ ...filters, gradeUuid: e.target.value || undefined })}
                             options={[
                                 { value: '', label: 'Todas as classes' },
-                                ...grades.map(g => ({ value: g.uuid, label: `${g.name} (${g.code})` })),
+                                ...[...grades].sort(compareGrades).map(g => ({ value: g.uuid, label: gradeLabel(g) })),
                             ]}
                             fullWidth
                         />
@@ -807,9 +808,9 @@ export default function GradeSubjectsPage() {
                         onChange={(e) => setTempSelectedClass(e.target.value)}
                         options={[
                             { value: '', label: 'Selecione uma classe...' },
-                            ...grades.map(g => ({
+                            ...[...grades].sort(compareGrades).map(g => ({
                                 value: g.uuid,
-                                label: `${g.name} (${g.code})`
+                                label: gradeLabel(g)
                             })),
                         ]}
                         fullWidth
