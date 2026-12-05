@@ -13,10 +13,6 @@ import {
   Sun,
   User,
   Lock,
-  GraduationCap,
-  ClipboardCheck,
-  Wallet,
-  ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useTheme } from '@/shared/contexts/ThemeContext';
@@ -24,6 +20,7 @@ import { Button } from '@/shared/components/ui/Button/Button';
 import { Input } from '@/shared/components/ui/Input/Input';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { env } from '@/shared/config/env';
+import { LoginSlider, type LoginSlide } from '@/shared/components/auth/LoginSlider/LoginSlider';
 import styles from './page.module.css';
 
 const loginSchema = z.object({
@@ -33,10 +30,12 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
-const HIGHLIGHTS = [
-  { icon: <GraduationCap size={18} />, title: 'Secretaria', text: 'Alunos, matrículas e turmas' },
-  { icon: <ClipboardCheck size={18} />, title: 'Avaliação', text: 'Notas, pautas e boletins' },
-  { icon: <Wallet size={18} />, title: 'Financeiro', text: 'Propinas, recibos e devedores' },
+// Imagens em /public/login (podem ser trocadas por fotografias da escola)
+const SLIDES: LoginSlide[] = [
+  { image: '/login/slide-1.jpg', tag: 'Professores', title: 'As notas lançadas por quem dá a aula.', text: 'Cada professor lança as notas das suas turmas; a direção valida e publica.' },
+  { image: '/login/slide-2.jpg', tag: 'Avaliação', title: 'Pautas e boletins prontos num instante.', text: 'Médias, exames e classificação final calculados automaticamente.' },
+  { image: '/login/slide-3.jpg', tag: 'Alunos', title: 'O aluno acompanha tudo no telemóvel.', text: 'Notas, presenças, horário e propinas, sempre à mão.' },
+  { image: '/login/slide-4.jpg', tag: 'Secretaria', title: 'Matrículas e turmas organizadas.', text: 'Da inscrição ao fim do ano letivo, tudo no mesmo sítio.' },
 ];
 
 // Símbolo da marca (o mesmo da barra lateral)
@@ -79,41 +78,16 @@ export default function LoginPage() {
 
   return (
     <div className={styles.container}>
-      {/* Painel da marca */}
-      <aside className={styles.brand} aria-hidden>
-        <div className={styles.brandGlow} />
-        <div className={styles.brandGrid} />
-
-        <div className={styles.brandTop}>
-          <span className={styles.brandMark}><BrandMark /></span>
-          <span className={styles.brandName}>Orbita <span>ERP</span></span>
-        </div>
-
-        <div className={styles.brandBody}>
-          <h2 className={styles.brandTitle}>
-            A gestão da sua escola,<br />num só lugar.
-          </h2>
-          <p className={styles.brandText}>
-            Da matrícula ao boletim, das propinas aos horários: tudo ligado, sempre atualizado.
-          </p>
-
-          <ul className={styles.highlights}>
-            {HIGHLIGHTS.map((h) => (
-              <li key={h.title} className={styles.highlight}>
-                <span className={styles.highlightIcon}>{h.icon}</span>
-                <span>
-                  <strong>{h.title}</strong>
-                  <small>{h.text}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className={styles.brandFoot}>
-          <ShieldCheck size={15} /> Ligação segura · dados da sua escola protegidos
-        </div>
-      </aside>
+      {/* Fotografias com cartões de texto */}
+      <LoginSlider
+        slides={SLIDES}
+        brand={
+          <div className={styles.brandTop}>
+            <span className={styles.brandMark}><BrandMark /></span>
+            <span className={styles.brandName}>Orbita</span>
+          </div>
+        }
+      />
 
       {/* Formulário */}
       <main className={styles.formSide}>

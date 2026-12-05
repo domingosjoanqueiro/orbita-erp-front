@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, ArrowRight, AlertCircle, Moon, Sun, User, Lock, Building2, Users, Activity, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, AlertCircle, Moon, Sun, User, Lock } from 'lucide-react';
 import { usePlatformAuth } from '@/shared/contexts/PlatformAuthContext';
 import { useTheme } from '@/shared/contexts/ThemeContext';
 import { Button } from '@/shared/components/ui/Button/Button';
@@ -12,6 +12,7 @@ import { Input } from '@/shared/components/ui/Input/Input';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { env } from '@/shared/config/env';
 // Mesmo desenho do login da escola
+import { LoginSlider, type LoginSlide } from '@/shared/components/auth/LoginSlider/LoginSlider';
 import styles from '../../(auth)/login/page.module.css';
 
 const loginSchema = z.object({
@@ -22,10 +23,10 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
-const HIGHLIGHTS = [
-  { icon: <Building2 size={18} />, title: 'Escolas', text: 'Criar, ativar e acompanhar escolas' },
-  { icon: <Users size={18} />, title: 'Utilizadores', text: 'Equipa de administração da plataforma' },
-  { icon: <Activity size={18} />, title: 'Visão geral', text: 'Indicadores de toda a plataforma' },
+const SLIDES: LoginSlide[] = [
+  { image: '/login/slide-4.jpg', tag: 'Escolas', title: 'Todas as escolas num só sítio.', text: 'Criar, ativar e acompanhar as escolas que usam o Orbita.' },
+  { image: '/login/slide-2.jpg', tag: 'Módulos', title: 'Cada escola com os módulos que precisa.', text: 'Escola, Avaliação, Financeiro e RH, com preço por módulo.' },
+  { image: '/login/slide-3.jpg', tag: 'Equipa', title: 'Acesso reservado à equipa Orbita.', text: 'Gestão da plataforma, utilizadores e perfis de administração.' },
 ];
 
 function BrandMark({ size = 22 }: { size?: number }) {
@@ -67,32 +68,15 @@ export default function PlatformLoginPage() {
 
   return (
     <div className={styles.container}>
-      <aside className={styles.brand} aria-hidden>
-        <div className={styles.brandGlow} />
-        <div className={styles.brandGrid} />
-        <div className={styles.brandTop}>
-          <span className={styles.brandMark}><BrandMark /></span>
-          <span className={styles.brandName}>Orbita <span>Platform</span></span>
-        </div>
-        <div className={styles.brandBody}>
-          <h2 className={styles.brandTitle}>Administração da plataforma.</h2>
-          <p className={styles.brandText}>Todas as escolas que usam o Orbita, geridas a partir de um só sítio.</p>
-          <ul className={styles.highlights}>
-            {HIGHLIGHTS.map((h) => (
-              <li key={h.title} className={styles.highlight}>
-                <span className={styles.highlightIcon}>{h.icon}</span>
-                <span>
-                  <strong>{h.title}</strong>
-                  <small>{h.text}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={styles.brandFoot}>
-          <ShieldCheck size={15} /> Acesso reservado à equipa Orbita
-        </div>
-      </aside>
+      <LoginSlider
+        slides={SLIDES}
+        brand={
+          <div className={styles.brandTop}>
+            <span className={styles.brandMark}><BrandMark /></span>
+            <span className={styles.brandName}>Orbita <span>Platform</span></span>
+          </div>
+        }
+      />
 
       <main className={styles.formSide}>
         <button
