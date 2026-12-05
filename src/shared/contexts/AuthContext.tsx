@@ -32,6 +32,8 @@ export interface User {
     name: string;
     // módulos opcionais ativos (ausente = todos)
     modules?: string[];
+    // logótipo da escola (caminho no servidor)
+    logo?: string | null;
   };
   // Preenchido quando o utilizador está associado a um professor (portal do professor)
   teacher?: {

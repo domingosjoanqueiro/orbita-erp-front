@@ -91,20 +91,20 @@ export interface SetupStep {
 }
 
 export const ACADEMIC_SETUP_STEPS: SetupStep[] = [
-  { key: 'years', label: 'Anos letivos', description: 'Defina o ano letivo em curso e as suas datas.', href: '/academic/academic-years', icon: <CalendarDays size={18} />, permissions: ['academic-years.read'] },
-  { key: 'structure', label: 'Estrutura de ensino', description: 'As classes da escola (ou importe o currículo oficial).', href: '/academic/academic-structure', icon: <Layers size={18} />, permissions: ['grades.read'] },
-  { key: 'subjects', label: 'Disciplinas', description: 'Catálogo de disciplinas lecionadas na escola.', href: '/academic/subjects', icon: <BookMarked size={18} />, permissions: ['subjects.read'] },
-  { key: 'curriculum', label: 'Plano curricular', description: 'Que disciplinas tem cada classe neste ano letivo.', href: '/academic/grade-subjects', icon: <BookOpen size={18} />, permissions: ['gradeSubjects.read'] },
+  { key: 'years', label: 'Anos letivos', description: 'Defina o ano letivo em curso e as suas datas.', href: '/academic/academic-years', module: 'school', icon: <CalendarDays size={18} />, permissions: ['academic-years.read'] },
+  { key: 'structure', label: 'Estrutura de ensino', description: 'As classes da escola (ou importe o currículo oficial).', href: '/academic/academic-structure', module: 'school', icon: <Layers size={18} />, permissions: ['grades.read'] },
+  { key: 'subjects', label: 'Disciplinas', description: 'Catálogo de disciplinas lecionadas na escola.', href: '/academic/subjects', module: 'school', icon: <BookMarked size={18} />, permissions: ['subjects.read'] },
+  { key: 'curriculum', label: 'Plano curricular', description: 'Que disciplinas tem cada classe neste ano letivo.', href: '/academic/grade-subjects', module: 'school', icon: <BookOpen size={18} />, permissions: ['gradeSubjects.read'] },
   { key: 'assessment', label: 'Avaliação', description: 'Trimestres, componentes da nota, exames e publicação das pautas.', href: '/academic/assessment-settings', module: 'assessment', icon: <BarChart3 size={18} />, permissions: ['programAcademicSettings.read', 'assessmentRules.read'] },
-  { key: 'classes', label: 'Turmas', description: 'Turmas de cada classe, com turno e capacidade.', href: '/academic/classes', icon: <School size={18} />, permissions: ['classes.read'] },
-  { key: 'schedule-settings', label: 'Tempos e salas', description: 'Tempos letivos e salas, para montar horários.', href: '/academic/schedule-settings', module: 'schedules', icon: <Settings2 size={18} />, permissions: ['schedules.read'], optional: true },
+  { key: 'classes', label: 'Turmas', description: 'Turmas de cada classe, com turno e capacidade.', href: '/academic/classes', module: 'school', icon: <School size={18} />, permissions: ['classes.read'] },
+  { key: 'schedule-settings', label: 'Tempos e salas', description: 'Tempos letivos e salas, para montar horários.', href: '/academic/schedule-settings', module: 'school', icon: <Settings2 size={18} />, permissions: ['schedules.read'], optional: true },
 ];
 
 const companyNav: NavConfig = {
   main: [
     { icon: <LayoutDashboard size={18} />, label: 'Dashboard', href: '/dashboard' },
-    { icon: <School size={18} />, label: 'As minhas turmas', href: '/academic/my-classes', teacherOnly: true },
-    { icon: <CalendarClock size={18} />, label: 'O meu horário', href: '/academic/my-schedule', module: 'schedules', teacherOnly: true },
+    { icon: <School size={18} />, label: 'As minhas turmas', href: '/academic/my-classes', module: 'school', teacherOnly: true },
+    { icon: <CalendarClock size={18} />, label: 'O meu horário', href: '/academic/my-schedule', module: 'school', teacherOnly: true },
     { icon: <CalendarDays size={18} />, label: 'As minhas férias', href: '/hr/my-leaves', module: 'hr', teacherOnly: true },
     { icon: <Calendar size={18} />, label: 'Calendário', href: '/calendar', hideInSidebar: true },
     { icon: <FileBarChart size={18} />, label: 'Relatórios', href: '/reports', hideForTeacher: true, permissions: ['students.read', 'attendance.read', 'gradebooks.read', 'finance.read', 'hr.read'] },
@@ -117,11 +117,11 @@ const companyNav: NavConfig = {
       label: 'Secretaria',
       icon: <Users size={16} />,
       items: [
-        { icon: <ClipboardList size={18} />, label: 'Matrículas', href: '/academic/enrollments', permissions: ['enrollments.read'] },
-        { icon: <Users size={18} />, label: 'Alunos', href: '/academic/students', permissions: ['students.read'] },
-        { icon: <UserCheck size={18} />, label: 'Professores', href: '/academic/teachers', permissions: ['teachers.read'], hideForTeacher: true },
-        { icon: <Briefcase size={18} />, label: 'Atribuições', href: '/academic/teacher-assignments', permissions: ['teacherAssignments.read'] },
-        { icon: <CalendarClock size={18} />, label: 'Horários', href: '/academic/schedules', module: 'schedules', permissions: ['schedules.read'], hideForTeacher: true },
+        { icon: <ClipboardList size={18} />, label: 'Matrículas', href: '/academic/enrollments', module: 'school', permissions: ['enrollments.read'] },
+        { icon: <Users size={18} />, label: 'Alunos', href: '/academic/students', module: 'school', permissions: ['students.read'] },
+        { icon: <UserCheck size={18} />, label: 'Professores', href: '/academic/teachers', module: 'school', permissions: ['teachers.read'], hideForTeacher: true },
+        { icon: <Briefcase size={18} />, label: 'Atribuições', href: '/academic/teacher-assignments', module: 'school', permissions: ['teacherAssignments.read'] },
+        { icon: <CalendarClock size={18} />, label: 'Horários', href: '/academic/schedules', module: 'school', permissions: ['schedules.read'], hideForTeacher: true },
       ],
     },
     {
@@ -131,7 +131,7 @@ const companyNav: NavConfig = {
       icon: <BarChart3 size={16} />,
       items: [
         { icon: <BarChart3 size={18} />, label: 'Notas de Alunos', href: '/academic/assessments', module: 'assessment', permissions: ['assessmentScores.read', 'assessmentSubmissions.validate', 'assessmentSubmissions.publish'] },
-        { icon: <CalendarCheck size={18} />, label: 'Presenças', href: '/attendance', module: 'attendance', permissions: ['attendance.read'] },
+        { icon: <CalendarCheck size={18} />, label: 'Presenças', href: '/attendance', module: 'school', permissions: ['attendance.read'] },
         { icon: <FileText size={18} />, label: 'Pautas e Boletins', href: '/academic-reports', module: 'assessment', permissions: ['gradebooks.read', 'classRankings.read', 'reportCards.read'] },
         { icon: <Archive size={18} />, label: 'Histórico Escolar', href: '/transcripts', module: 'assessment', permissions: ['academicTranscripts.read'] },
       ],
@@ -175,6 +175,7 @@ const companyNav: NavConfig = {
           icon: <Settings2 size={18} />,
           label: 'Configurar ensino',
           href: '/academic/setup',
+          module: 'school',
           hideForTeacher: true,
           permissions: ACADEMIC_SETUP_STEPS.flatMap((s) => s.permissions),
           matches: ACADEMIC_SETUP_STEPS.map((s) => s.href),
@@ -199,6 +200,7 @@ const platformNav: NavConfig = {
       icon: <Crown size={16} />,
       items: [
         { icon: <Building2 size={18} />, label: 'Escolas', href: '/companies' },
+        { icon: <CreditCard size={18} />, label: 'Módulos e preços', href: '/module-plans' },
         { icon: <UserCircle size={18} />, label: 'Utilizadores', href: '/users-platform' },
       ],
     },

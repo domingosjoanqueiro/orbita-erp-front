@@ -84,7 +84,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           <div className={`${styles.trend} ${getTrendColor()}`}>
             {getTrendIcon()}
             <span className={styles.trendValue}>
-              {Math.abs(trend.value)}%
+              {Math.abs(trend.value).toLocaleString('pt-PT', { maximumFractionDigits: 1 })}%
             </span>
           </div>
         )}

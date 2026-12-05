@@ -23,6 +23,8 @@ export interface Company {
   usersCount?: number;
   // módulos opcionais ativos (null = todos)
   modules?: string[] | string | null;
+  // ciclo de pagamento dos módulos
+  billing_cycle?: 'MONTHLY' | 'ANNUAL';
   created_at: string;
   updated_at: string;
 }

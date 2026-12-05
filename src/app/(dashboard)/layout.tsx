@@ -34,7 +34,7 @@ export default function DashboardLayout({
     <NotificationsProvider>
       <AppShell
         variant="company"
-        workspace={user?.company?.name ? { name: user.company.name, caption: user.teacher ? "Portal do professor" : "Escola" } : undefined}
+        workspace={user?.company?.name ? { name: user.company.name, caption: user.teacher ? "Portal do professor" : "Escola", logo: user.company.logo ?? null } : undefined}
         access={access}
         user={user ? {
           firstName: user.firstName,

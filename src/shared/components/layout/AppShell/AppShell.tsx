@@ -15,7 +15,7 @@ interface AppShellProps {
   access: NavAccess;
   user: HeaderUser | null;
   // Nome mostrado no topo da barra lateral (escola ou plataforma)
-  workspace?: { name: string; caption: string };
+  workspace?: { name: string; caption: string; logo?: string | null };
   onLogout: () => void;
   children: React.ReactNode;
 }

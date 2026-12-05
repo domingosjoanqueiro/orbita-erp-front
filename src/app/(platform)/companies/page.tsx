@@ -38,6 +38,7 @@ import { companyService } from '@/shared/services/core/company.service';
 import type { Company, CompanyFilters } from '@/shared/services/core/company.service';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
 import { COMPANY_MODULE_INFO, resolveCompanyModules } from '@/shared/constants/company-modules';
+import { formatMoney, modulePlansService, subscriptionTotal, type ModulePlan } from '@/features/platform/services/module-plans.service';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -72,6 +73,14 @@ export default function CompaniesPage() {
   const { showSuccess, showError } = useToast();
   
   const [companies, setCompanies] = useState<Company[]>([]);
+  
+  const [plans, setPlans] = useState<ModulePlan[]>([]);
+  
+  useEffect(() => {
+  
+    modulePlansService.list().then(setPlans).catch(() => setPlans([]));
+  
+  }, []);
   const [total, setTotal] = useState(0);
   const [filters, setFilters] = useState<CompanyFilters>({ page: 1, limit: 10 });
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -360,6 +369,7 @@ export default function CompaniesPage() {
               <th className={styles.th}>Email</th>
               <th className={styles.th}>Utilizadores</th>
               <th className={styles.th}>Módulos</th>
+              <th className={styles.th}>Mensalidade</th>
               <th className={styles.th}>Estado</th>
               <th className={styles.th} style={{ textAlign: 'right' }}>Ações</th>
             </tr>
@@ -402,6 +412,18 @@ export default function CompaniesPage() {
                     ))}
                     {resolveCompanyModules(company.modules).length === 0 && <span className={styles.moduleNone}>Só secretaria</span>}
                   </div>
+                </td>
+                <td className={styles.td}>
+                  {(() => {
+                    const cycle = company.billing_cycle === 'ANNUAL' ? 'ANNUAL' : 'MONTHLY';
+                    const total = subscriptionTotal(plans, resolveCompanyModules(company.modules), cycle);
+                    return (
+                      <span className={styles.priceCell}>
+                        <strong>{formatMoney(total, plans[0]?.currency ?? 'MZN')}</strong>
+                        <small>{cycle === 'ANNUAL' ? 'por ano' : 'por mês'}</small>
+                      </span>
+                    );
+                  })()}
                 </td>
                 <td className={styles.td}>{getStatusBadge(company.isActive)}</td>
                 <td className={styles.td} style={{ textAlign: 'right' }}>

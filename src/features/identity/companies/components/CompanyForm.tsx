@@ -20,8 +20,6 @@ import {
   CheckCircle,
   LayoutGrid,
   BarChart3,
-  CalendarCheck,
-  CalendarClock,
   Wallet,
   Users,
   ClipboardList,
@@ -30,6 +28,7 @@ import {
 import {
   COMPANY_MODULES,
   COMPANY_MODULE_INFO,
+  MODULE_DEPENDENCIES,
   resolveCompanyModules,
   type CompanyModule,
 } from '@/shared/constants/company-modules';
@@ -40,6 +39,7 @@ import { useToast } from '@/shared/contexts/ToastContext';
 import { useLoading } from '@/shared/contexts/LoadingContext';
 import { companyService } from '@/shared/services/core/company.service';
 import type { Company } from '@/shared/services/core/company.service';
+import { formatMoney, modulePlansService, subscriptionTotal, type BillingCycle, type ModulePlan } from '@/features/platform/services/module-plans.service';
 import styles from './CompanyForm.module.css';
 
 interface CompanyFormProps {
@@ -114,9 +114,8 @@ const STEPS = [
 ];
 
 const MODULE_ICONS: Record<CompanyModule, React.ReactNode> = {
+  school: <ClipboardList size={18} />,
   assessment: <BarChart3 size={18} />,
-  attendance: <CalendarCheck size={18} />,
-  schedules: <CalendarClock size={18} />,
   finance: <Wallet size={18} />,
   hr: <Users size={18} />,
 };
@@ -129,12 +128,34 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
   const isEditing = !!company;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [currentStep, setCurrentStep] = useState(0);
-  // Escolas novas começam com todos os módulos; na edição vêm da escola
+  // Nenhum módulo vem por defeito; na edição vêm da escola
   const [modules, setModules] = useState<CompanyModule[]>(() =>
-    company ? resolveCompanyModules(company.modules) : [...COMPANY_MODULES]
+    company ? resolveCompanyModules(company.modules) : []
   );
-  const toggleModule = (module: CompanyModule) =>
-    setModules((prev) => (prev.includes(module) ? prev.filter((m) => m !== module) : [...prev, module]));
+  const [modulesError, setModulesError] = useState<string | null>(null);
+  // Planos de pagamento por módulo
+  const [plans, setPlans] = useState<ModulePlan[]>([]);
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>(company?.billing_cycle === 'ANNUAL' ? 'ANNUAL' : 'MONTHLY');
+  React.useEffect(() => {
+    modulePlansService.list().then(setPlans).catch(() => setPlans([]));
+  }, []);
+  const currency = plans[0]?.currency ?? 'MZN';
+  const priceOf = (module: CompanyModule) => {
+    const plan = plans.find((p) => p.module === module);
+    return plan ? (billingCycle === 'ANNUAL' ? plan.annualPrice : plan.monthlyPrice) : 0;
+  };
+  const total = subscriptionTotal(plans, modules, billingCycle);
+  // Ligar um módulo liga também aquilo de que depende; desligar desliga quem depende dele
+  const toggleModule = (module: CompanyModule) => {
+    setModulesError(null);
+    setModules((prev) => {
+      if (prev.includes(module)) {
+        const dependents = COMPANY_MODULES.filter((m) => (MODULE_DEPENDENCIES[m] ?? []).includes(module));
+        return prev.filter((m) => m !== module && !dependents.includes(m));
+      }
+      return COMPANY_MODULES.filter((m) => m === module || prev.includes(m) || (MODULE_DEPENDENCIES[module] ?? []).includes(m));
+    });
+  };
   const { showSuccess, showError } = useToast();
   const { startLoading, stopLoading } = useLoading();
 
@@ -219,6 +240,10 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
   };
 
   const nextStep = async () => {
+    if (steps[currentStep]?.id === 'modules' && modules.length === 0) {
+      setModulesError('Escolha pelo menos um módulo.');
+      return;
+    }
     if (currentStep < totalSteps - 1) {
       const isValid = await validateStep(currentStep);
       if (isValid) {
@@ -450,20 +475,24 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
         return (
           <div className={styles.modulesStep}>
             <p className={styles.modulesHint}>
-              Escolha o que esta escola vai usar. Os módulos desligados deixam de aparecer no menu e ficam bloqueados.
-              Pode mudar isto mais tarde.
+              Escolha o que esta escola vai usar (pelo menos um). Os módulos desligados não aparecem no menu e ficam
+              bloqueados. Pode mudar isto mais tarde.
             </p>
+            <div className={styles.cycle} role="radiogroup" aria-label="Ciclo de pagamento">
+              {(['MONTHLY', 'ANNUAL'] as BillingCycle[]).map((cycle) => (
+                <button
+                  key={cycle}
+                  type="button"
+                  role="radio"
+                  aria-checked={billingCycle === cycle}
+                  className={billingCycle === cycle ? styles.cycleOn : styles.cycleOff}
+                  onClick={() => setBillingCycle(cycle)}
+                >
+                  {cycle === 'MONTHLY' ? 'Pagamento mensal' : 'Pagamento anual'}
+                </button>
+              ))}
+            </div>
             <div className={styles.moduleGrid}>
-              <div className={`${styles.moduleCard} ${styles.moduleCardOn} ${styles.moduleCardFixed}`}>
-                <span className={styles.moduleIcon} style={{ '--tone': '#4F46E5' } as React.CSSProperties}>
-                  <ClipboardList size={18} />
-                </span>
-                <span className={styles.moduleText}>
-                  <strong>Secretaria</strong>
-                  <small>Alunos, professores, matrículas, turmas e estrutura de ensino</small>
-                </span>
-                <span className={styles.moduleFixedTag}>Sempre incluído</span>
-              </div>
               {COMPANY_MODULES.map((module) => {
                 const info = COMPANY_MODULE_INFO[module];
                 const on = modules.includes(module);
@@ -482,14 +511,27 @@ export const CompanyForm: React.FC<CompanyFormProps> = ({
                     <span className={styles.moduleText}>
                       <strong>{info.label}</strong>
                       <small>{info.description}</small>
+                      {(MODULE_DEPENDENCIES[module] ?? []).length > 0 && (
+                        <small className={styles.moduleNeeds}>
+                          Precisa de: {(MODULE_DEPENDENCIES[module] ?? []).map((d) => COMPANY_MODULE_INFO[d].label).join(', ')}
+                        </small>
+                      )}
+                    </span>
+                    <span className={styles.modulePrice}>
+                      {formatMoney(priceOf(module), currency)}
+                      <small>{billingCycle === 'ANNUAL' ? '/ano' : '/mês'}</small>
                     </span>
                     <span className={styles.moduleCheck} aria-hidden>{on && <Check size={14} />}</span>
                   </button>
                 );
               })}
             </div>
-            <p className={styles.modulesCount}>
-              {modules.length} de {COMPANY_MODULES.length} módulos opcionais ativos
+            <div className={styles.totalBar}>
+              <span>Total a pagar ({modules.length} {modules.length === 1 ? 'módulo' : 'módulos'})</span>
+              <strong>{formatMoney(total, currency)}<small>{billingCycle === 'ANNUAL' ? '/ano' : '/mês'}</small></strong>
+            </div>
+            <p className={modulesError ? styles.modulesError : styles.modulesCount}>
+              {modulesError ?? `${modules.length} de ${COMPANY_MODULES.length} módulos escolhidos`}
             </p>
           </div>
         );
@@ -550,6 +592,11 @@ const extractAdminName = (response: any): string => {
 };
 
 const onSubmit = async (data: any) => {
+  if (modules.length === 0) {
+    setModulesError('Escolha pelo menos um módulo.');
+    setCurrentStep(steps.findIndex((step) => step.id === 'modules'));
+    return;
+  }
   try {
     setIsSubmitting(true);
     startLoading();
@@ -572,6 +619,7 @@ const onSubmit = async (data: any) => {
       if (data.timezone) payload.timezone = data.timezone;
       if (data.currency) payload.currency = data.currency;
       payload.modules = modules;
+      payload.billingCycle = billingCycle;
 
       const response = await companyService.update(company.uuid, payload);
       const companyName = extractCompanyName(response, company.name);
@@ -593,6 +641,7 @@ const onSubmit = async (data: any) => {
       if (data.timezone) companyData.timezone = data.timezone;
       if (data.currency) companyData.currency = data.currency;
       companyData.modules = modules;
+      companyData.billingCycle = billingCycle;
 
       const adminData = {
         firstName: data.adminFirstName,

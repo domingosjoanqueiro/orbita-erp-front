@@ -1044,3 +1044,19 @@
   font-size: 0.75rem;
   color: var(--text-tertiary);
 }
+
+.priceCell {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.priceCell strong {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.priceCell small {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}

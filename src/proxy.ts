@@ -9,7 +9,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Rotas da plataforma (Super Admin)
-  const platformRoutes = ['/platform-login', '/super-admin', '/platform', '/companies', '/users-platform', '/roles-platform', ];
+  const platformRoutes = ['/platform-login', '/super-admin', '/platform', '/companies', '/module-plans', '/users-platform', '/roles-platform', ];
   const isPlatformRoute = platformRoutes.some(route => pathname.startsWith(route));
 
   // Rotas das escolas (Company Users)

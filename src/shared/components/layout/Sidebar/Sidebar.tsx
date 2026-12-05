@@ -19,14 +19,54 @@ import {
   type ShellVariant,
 } from '../navigation';
 import type { HeaderUser } from '../Header/Header';
+import { usePendingSubmissions } from '@/shared/hooks/usePendingSubmissions';
+import { apiAssetUrl } from '@/shared/utils/api.utils';
 import styles from './Sidebar.module.css';
+
+// Palavras que se abreviam em nomes longos de escolas
+const ABBREVIATIONS: Record<string, string> = {
+  escola: 'E.', secundária: 'S.', secundaria: 'S.', primária: 'P.', primaria: 'P.', básica: 'B.', basica: 'B.',
+  completa: 'C.', geral: 'G.', colégio: 'C.', colegio: 'C.', instituto: 'I.', industrial: 'Ind.', comercial: 'Com.',
+  técnica: 'Téc.', tecnica: 'Téc.', profissional: 'Prof.', comunitária: 'Com.', comunitaria: 'Com.',
+};
+const STOP_WORDS = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+
+// Nome curto: até 22 caracteres fica igual; senão abrevia palavras comuns e tira "de/da/do"
+export function shortSchoolName(name: string): string {
+  const clean = name.trim().replace(/\s+/g, ' ');
+  if (clean.length <= 22) return clean;
+  const words = clean.split(' ').filter((w) => !STOP_WORDS.has(w.toLowerCase()));
+  // Palavras comuns viram iniciais; iniciais seguidas juntam-se numa sigla ("Escola Secundária Geral" → "ESG")
+  const parts: string[] = [];
+  let acronym = '';
+  for (const word of words) {
+    const abbr = ABBREVIATIONS[word.toLowerCase()];
+    if (abbr && /^[A-ZÀ-Ú].$/.test(abbr)) {
+      acronym += abbr.charAt(0);
+      continue;
+    }
+    if (acronym) {
+      parts.push(acronym);
+      acronym = '';
+    }
+    parts.push(abbr ?? word);
+  }
+  if (acronym) parts.push(acronym);
+  return parts.join(' ');
+}
+
+function schoolInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter((w) => !STOP_WORDS.has(w.toLowerCase()) && !['escola', 'colégio', 'colegio', 'instituto'].includes(w.toLowerCase()));
+  const pick = words.length ? words : name.trim().split(/\s+/);
+  return pick.slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('');
+}
 
 const toneStyle = (tone: string) => ({ '--tone': tone }) as React.CSSProperties;
 
 interface SidebarProps {
   variant: ShellVariant;
   access: NavAccess;
-  workspace?: { name: string; caption: string };
+  workspace?: { name: string; caption: string; logo?: string | null };
   user?: HeaderUser | null;
   collapsed: boolean;
   onToggle: () => void;
@@ -57,6 +97,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const isVisible = (item: NavItem) => isNavItemVisible(item, access);
   const unread = notifications?.unreadCount ?? 0;
 
+  // Pautas à espera da administração (validar/publicar)
+  const canReviewScores =
+    variant === 'company' &&
+    !access.isTeacher &&
+    access.permissions.some((code) => code === 'assessmentSubmissions.validate' || code === 'assessmentSubmissions.publish');
+  const pending = usePendingSubmissions(canReviewScores, pathname ?? undefined);
+  const pendingTotal = (pending?.submitted ?? 0) + (pending?.validated ?? 0);
+  const pendingHint = pending
+    ? [
+        pending.submitted ? `${pending.submitted} pauta(s) por validar` : null,
+        pending.validated ? `${pending.validated} pauta(s) por publicar` : null,
+      ].filter(Boolean).join(' · ')
+    : '';
+
   const toggleGroup = (groupId: string) => {
     setClosedGroups((prev) =>
       prev.includes(groupId) ? prev.filter((id) => id !== groupId) : [...prev, groupId]
@@ -66,9 +120,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const renderItem = (item: NavItem, tone = MAIN_TONES[item.href] ?? BRAND_TONE) => {
     if (!isVisible(item) || item.hideInSidebar) return null;
     const active = isItemActive(item, pathname);
+    const isScores = item.href === '/academic/assessments' && pendingTotal > 0;
     const badge = item.href === '/notifications'
       ? (unread > 0 ? (unread > 99 ? '99+' : String(unread)) : undefined)
-      : item.badge;
+      : isScores
+        ? String(pendingTotal)
+        : item.badge;
 
     return (
       <Link
@@ -76,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         href={item.href}
         className={`${styles.navItem} ${active ? styles.active : ''}`}
         onClick={onMobileClose}
-        title={collapsed ? item.label : undefined}
+        title={isScores ? `Pendente: ${pendingHint}` : collapsed ? item.label : undefined}
         aria-current={active ? 'page' : undefined}
         style={toneStyle(tone)}
       >
@@ -85,7 +142,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {active && <span className={styles.activeIndicator} />}
         </span>
         <span className={styles.label}>{item.label}</span>
-        {badge && <span className={styles.badge}>{badge}</span>}
+        {badge && <span className={`${styles.badge} ${isScores ? styles.badgePending : ''}`}>{badge}</span>}
+        {isScores && collapsed && <span className={styles.pendingDot} aria-hidden />}
       </Link>
     );
   };
@@ -141,16 +199,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside className={sidebarClasses} aria-label="Navegação principal">
         <div className={styles.header}>
           <Link href={variant === 'platform' ? '/super-admin' : '/dashboard'} className={styles.logo} onClick={onMobileClose}>
-            <div className={styles.logoIcon} aria-hidden>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                <circle cx="12" cy="12" r="5.2" stroke="currentColor" strokeWidth="2.4" />
-                <ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" strokeWidth="1.4" opacity="0.75" transform="rotate(-28 12 12)" />
-              </svg>
-            </div>
-            <div className={styles.logoText}>
-              <span className={styles.logoName}>Orbita</span>
-              <span className={styles.logoHighlight}>{variant === 'platform' ? 'Platform' : 'ERP'}</span>
-            </div>
+            {variant === 'company' && workspace ? (
+              <>
+                {workspace.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- logótipo vindo da API
+                  <img className={styles.schoolLogo} src={apiAssetUrl(workspace.logo)} alt="" />
+                ) : (
+                  <div className={styles.schoolMark} aria-hidden>{schoolInitials(workspace.name)}</div>
+                )}
+                <div className={styles.schoolText} title={workspace.name}>
+                  <span className={styles.schoolName}>{shortSchoolName(workspace.name)}</span>
+                  <span className={styles.schoolCaption}>{workspace.caption}</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={styles.logoIcon} aria-hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <circle cx="12" cy="12" r="5.2" stroke="currentColor" strokeWidth="2.4" />
+                    <ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" strokeWidth="1.4" opacity="0.75" transform="rotate(-28 12 12)" />
+                  </svg>
+                </div>
+                <div className={styles.logoText}>
+                  <span className={styles.logoName}>Orbita</span>
+                  <span className={styles.logoHighlight}>Platform</span>
+                </div>
+              </>
+            )}
           </Link>
           <button
             type="button"
@@ -165,7 +240,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
         </div>
 
-        {workspace && (
+        {workspace && variant !== 'company' && (
           <div className={styles.workspace} title={workspace.name}>
             <span className={styles.workspaceAvatar}>{workspace.name.charAt(0).toUpperCase()}</span>
             <span className={styles.workspaceText}>

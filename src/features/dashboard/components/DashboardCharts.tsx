@@ -40,7 +40,7 @@ export const DashboardCharts: React.FC = () => {
 
     if (!data) {
         return (
-            <div className={styles.charts}>
+            <div className={`${dash.root} ${styles.charts}`}>
                 <Skeleton height={260} />
                 <div className={styles.pair}>
                     <Skeleton height={240} />
@@ -57,7 +57,7 @@ export const DashboardCharts: React.FC = () => {
     const studentsTotal = data.gender.female + data.gender.male;
 
     return (
-        <div className={styles.charts}>
+        <div className={`${dash.root} ${styles.charts}`}>
             <Card
                 title="Matrículas por mês"
                 subtitle={`Últimos 12 meses · ${enrollTotal} matrícula(s)`}

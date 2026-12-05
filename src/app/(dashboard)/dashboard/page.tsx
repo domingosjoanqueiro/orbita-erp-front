@@ -19,7 +19,6 @@ import {
   CalendarClock,
   FileBarChart,
 } from 'lucide-react';
-import { GettingStarted } from '@/features/dashboard/components/GettingStarted';
 import { StatCard } from '@/shared/components/ui/StatCard/StatCard';
 import { SkeletonCard } from '@/shared/components/ui/Skeleton/SkeletonCard';
 import { useLoading } from '@/shared/contexts/LoadingContext';
@@ -36,11 +35,11 @@ import styles from './page.module.css';
 
 // Ações rápidas: cada uma abre a página (ou o formulário) e só aparece com a permissão
 const quickActions = [
-  { label: 'Novo Aluno', href: '/academic/students?new=1', permissions: ['students.create'], icon: <Users size={16} />, color: '#059669' },
-  { label: 'Nova Matrícula', href: '/academic/enrollments?new=1', permissions: ['enrollments.create'], icon: <BookOpen size={16} />, color: '#059669' },
-  { label: 'Lançar Notas', module: 'assessment' as CompanyModule, href: '/academic/assessments', permissions: ['assessmentScores.read', 'assessmentSubmissions.validate', 'assessmentSubmissions.publish'], icon: <BarChart3 size={16} />, color: '#EA580C' },
+  { label: 'Novo Aluno', module: 'school' as CompanyModule, href: '/academic/students?new=1', permissions: ['students.create'], icon: <Users size={16} />, color: '#059669' },
+  { label: 'Nova Matrícula', module: 'school' as CompanyModule, href: '/academic/enrollments?new=1', permissions: ['enrollments.create'], icon: <BookOpen size={16} />, color: '#059669' },
+  { label: 'Validar notas', module: 'assessment' as CompanyModule, href: '/academic/assessments?tab=review', permissions: ['assessmentScores.read', 'assessmentSubmissions.validate', 'assessmentSubmissions.publish'], icon: <BarChart3 size={16} />, color: '#EA580C' },
   { label: 'Receber Pagamento', module: 'finance' as CompanyModule, href: '/finance/cashier', permissions: ['finance.payments'], icon: <Wallet size={16} />, color: '#0284C7' },
-  { label: 'Horários', module: 'schedules' as CompanyModule, href: '/academic/schedules', permissions: ['schedules.read'], icon: <CalendarClock size={16} />, color: '#059669' },
+  { label: 'Horários', module: 'school' as CompanyModule, href: '/academic/schedules', permissions: ['schedules.read'], icon: <CalendarClock size={16} />, color: '#059669' },
   { label: 'Relatórios', href: '/reports', permissions: ['students.read', 'attendance.read', 'gradebooks.read', 'finance.read', 'hr.read'], icon: <FileBarChart size={16} />, color: '#7C3AED' },
   { label: 'Pautas e Boletins', module: 'assessment' as CompanyModule, href: '/academic-reports', permissions: ['gradebooks.read', 'classRankings.read', 'reportCards.read'], icon: <SquareActivity size={16} />, color: '#EA580C' },
 ];
@@ -58,6 +57,7 @@ function CompanyDashboard() {
   const router = useRouter();
   const { hasAnyPermission } = usePermission();
   const activeModules = resolveCompanyModules(user?.company?.modules);
+  const hasSchool = activeModules.includes('school');
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
 
 const loadDashboardData = async () => {
@@ -189,10 +189,9 @@ const loadDashboardData = async () => {
         </div>
       </div>
 
-      {/* Guia para escolas novas */}
-      <GettingStarted />
 
-      {/* Indicadores (abrem a página respetiva) */}
+      {/* Indicadores (abrem a página respetiva) — só com o módulo Escola */}
+      {hasSchool && (
       <div className={styles.statsGrid}>
         <StatCard
           title="Alunos"
@@ -223,7 +222,7 @@ const loadDashboardData = async () => {
         />
         <StatCard
           title="Aprovação"
-          value={`${stats?.approvalRate || 0}%`}
+          value={`${Number(stats?.approvalRate || 0).toLocaleString('pt-PT', { maximumFractionDigits: 1 })}%`}
           icon={<TrendingUp size={24} />}
           trend={stats?.trends?.approvalRate ? { value: stats.trends.approvalRate, label: 'face ao mês anterior' } : undefined}
           color="orange"
@@ -231,11 +230,12 @@ const loadDashboardData = async () => {
           onClick={activeModules.includes('assessment') ? () => router.push('/academic-reports') : undefined}
         />
       </div>
+      )}
 
       <div className={styles.layout}>
         {/* Gráficos */}
         <div className={styles.layoutMain}>
-          <DashboardCharts />
+          {hasSchool ? <DashboardCharts /> : null}
         </div>
 
         {/* Coluna lateral */}
