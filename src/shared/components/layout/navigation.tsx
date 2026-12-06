@@ -41,7 +41,7 @@ import {
  * Usada pela barra lateral, pelo título do cabeçalho e pela pesquisa rápida (Ctrl+K).
  */
 
-export type ShellVariant = 'company' | 'platform';
+export type ShellVariant = 'company' | 'platform' | 'student';
 
 export interface NavItem {
   icon: React.ReactNode;
@@ -207,7 +207,24 @@ const platformNav: NavConfig = {
   ],
 };
 
+// Portal do aluno: o mesmo painel da escola, só com as páginas do aluno
+const studentNav: NavConfig = {
+  main: [
+    { icon: <House size={18} />, label: 'Início', href: '/student' },
+    { icon: <GraduationCap size={18} />, label: 'Notas', href: '/student/grades', module: 'assessment' },
+    { icon: <CalendarCheck size={18} />, label: 'Presenças', href: '/student/attendance', module: 'school' },
+    { icon: <CalendarClock size={18} />, label: 'Horário', href: '/student/schedule', module: 'school' },
+    { icon: <Wallet size={18} />, label: 'Pagamentos', href: '/student/finance', module: 'finance' },
+    { icon: <BookOpen size={18} />, label: 'Disciplinas', href: '/student/subjects', module: 'school' },
+    { icon: <CalendarDays size={18} />, label: 'Agenda', href: '/student/calendar' },
+    { icon: <UserCircle size={18} />, label: 'Perfil', href: '/student/profile' },
+    { icon: <Bell size={18} />, label: 'Notificações', href: '/student/notifications', hideInSidebar: true },
+  ],
+  groups: [],
+};
+
 export function getNavConfig(variant: ShellVariant): NavConfig {
+  if (variant === 'student') return studentNav;
   return variant === 'platform' ? platformNav : companyNav;
 }
 
@@ -230,7 +247,7 @@ export function isNavItemVisible(item: NavItem, access: NavAccess): boolean {
 }
 
 // Painéis de área só ficam ativos na própria página (não nas subpáginas)
-const EXACT_MATCH = ['/finance', '/hr'];
+const EXACT_MATCH = ['/finance', '/hr', '/student'];
 
 export function isNavItemActive(href: string, pathname: string | null): boolean {
   if (!pathname) return false;
@@ -329,5 +346,6 @@ export function getPageTitle(variant: ShellVariant, pathname: string | null): st
   if (match) return match.label;
   const extra = EXTRA_TITLES.find((e) => pathname?.startsWith(e.prefix));
   if (extra) return extra.title;
+  if (variant === 'student') return 'Início';
   return variant === 'platform' ? 'Plataforma' : 'Dashboard';
 }

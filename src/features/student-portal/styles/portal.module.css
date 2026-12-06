@@ -512,3 +512,47 @@ a.listItem:active {
 .sectionTitle svg {
   display: none;
 }
+
+/* ============================================================
+   Alinhado com o painel da escola
+   ============================================================ */
+.heroChip,
+.listTitle {
+  font-weight: 500;
+}
+
+/* trimestres: separadores iguais aos do painel (fundo cinzento, ativo em branco) */
+.chips {
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+}
+
+.chip {
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+.chip:hover {
+  color: var(--text-primary);
+}
+
+.chipActive,
+.chipActive:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+/* cartões: planos com borda e cantos como no painel */
+.card,
+.statCard,
+.list {
+  border-radius: 16px;
+}

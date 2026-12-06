@@ -95,7 +95,7 @@ export default function StudentHomePage() {
             )}
             {enrollment.room && (
               <span className={styles.heroChip}>
-                <MapPin size={13} /> Sala {enrollment.room}
+                <MapPin size={13} /> {/^sala/i.test(String(enrollment.room)) ? enrollment.room : `Sala ${enrollment.room}`}
               </span>
             )}
           </div>

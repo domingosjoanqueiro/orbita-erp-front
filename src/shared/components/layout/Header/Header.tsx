@@ -189,7 +189,13 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
   const initials = `${user?.firstName?.charAt(0) || 'U'}${user?.lastName?.charAt(0) || ''}`.toUpperCase();
   const roleLabel = user?.roleLabel || (variant === 'platform' ? 'Super Admin' : 'Utilizador');
 
-  const menuItems = variant === 'platform'
+  const menuItems = variant === 'student'
+    ? [
+      { icon: <LayoutDashboard size={16} />, label: 'Início', href: '/student' },
+      { icon: <Users size={16} />, label: 'O meu perfil', href: '/student/profile' },
+      { icon: <KeyRound size={16} />, label: 'Alterar senha', href: '/change-password' },
+    ]
+    : variant === 'platform'
     ? [
       { icon: <LayoutDashboard size={16} />, label: 'Dashboard', href: '/super-admin' },
       { icon: <Building2 size={16} />, label: 'Escolas', href: '/companies' },
@@ -319,7 +325,7 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
                       className={styles.notificationViewAll}
                       onClick={() => {
                         setIsNotificationsOpen(false);
-                        router.push('/notifications');
+                        router.push(variant === 'student' ? '/student/notifications' : '/notifications');
                       }}
                     >
                       Ver todas as notificações
@@ -469,7 +475,7 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
         confirmText="Sair"
         cancelText="Cancelar"
       />
-      {variant !== 'platform' && (
+      {variant === 'company' && (
         <Modal isOpen={isCompanyOpen} onClose={() => setIsCompanyOpen(false)} title="Dados da escola" size="xl">
           {isCompanyOpen && <CompanyInfoView embedded />}
         </Modal>

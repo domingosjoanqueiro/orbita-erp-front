@@ -198,8 +198,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {mobileOpen && <div className={styles.overlay} onClick={onMobileClose} />}
       <aside className={sidebarClasses} aria-label="Navegação principal">
         <div className={styles.header}>
-          <Link href={variant === 'platform' ? '/super-admin' : '/dashboard'} className={styles.logo} onClick={onMobileClose}>
-            {variant === 'company' && workspace ? (
+          <Link href={variant === 'platform' ? '/super-admin' : variant === 'student' ? '/student' : '/dashboard'} className={styles.logo} onClick={onMobileClose}>
+            {variant !== 'platform' && workspace ? (
               <>
                 {workspace.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element -- logótipo vindo da API
@@ -212,7 +212,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className={styles.schoolCaption}>{workspace.caption}</span>
                 </div>
               </>
-            ) : variant === 'company' ? (
+            ) : variant !== 'platform' ? (
               // a carregar os dados da escola: espaço reservado (não mostra a marca da plataforma)
               <>
                 <div className={`${styles.schoolMark} ${styles.brandLoading}`} aria-hidden />
@@ -249,7 +249,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
         </div>
 
-        {workspace && variant !== 'company' && (
+        {workspace && variant === 'platform' && (
           <div className={styles.workspace} title={workspace.name}>
             <span className={styles.workspaceAvatar}>{workspace.name.charAt(0).toUpperCase()}</span>
             <span className={styles.workspaceText}>
