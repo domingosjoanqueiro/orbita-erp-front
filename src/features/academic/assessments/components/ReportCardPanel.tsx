@@ -99,7 +99,7 @@ export const ReportCardPanel: React.FC = () => {
             <div className={styles.panel}>
                 <h2 className={styles.panelTitle}>
                     <FileText size={18} />
-                    Boletim do aluno
+                    Escolha a turma e o aluno
                 </h2>
                 <div className={styles.filters}>
                     <Select

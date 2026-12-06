@@ -24,7 +24,8 @@ import {
     type AssessmentSubmissionFilters,
     type SubmissionStatus,
 } from '../types/assessment.types';
-import { statusBadge } from './ScoreEntryPanel';
+import { shortGrade } from './EvaluationUI';
+import { usePendingSubmissions } from '@/shared/hooks/usePendingSubmissions';
 import styles from '../styles/evaluation.module.css';
 
 type ReviewAction = 'validate' | 'publish';
@@ -52,6 +53,8 @@ export const SubmissionReviewPanel: React.FC = () => {
     const [reason, setReason] = useState('');
     const [reasonError, setReasonError] = useState<string | undefined>();
     const [isBusy, setIsBusy] = useState(false);
+    const [refresh, setRefresh] = useState(0);
+    const pending = usePendingSubmissions(true, String(refresh));
 
     const load = async () => {
         try {
@@ -94,6 +97,7 @@ export const SubmissionReviewPanel: React.FC = () => {
             setReturning(null);
             setReason('');
             await load();
+            setRefresh(value => value + 1);
         } catch (error) {
             showError('Erro', getApiErrorMessage(error));
         } finally {
@@ -111,31 +115,37 @@ export const SubmissionReviewPanel: React.FC = () => {
         runAction('return', returning, reason.trim());
     };
 
-    const statusOptions: { value: string; label: string }[] = [
-        { value: '', label: 'Todos os estados' },
-        ...(['SUBMITTED', 'VALIDATED', 'PUBLISHED', 'RETURNED'] as SubmissionStatus[]).map(s => ({
-            value: s,
-            label: SUBMISSION_STATUS_LABELS[s],
-        })),
+    const TABS: { status: SubmissionStatus; label: string; hint: string; count?: number }[] = [
+        { status: 'SUBMITTED', label: 'Por validar', hint: 'Entregues pelos professores. Confirme se estão corretas ou devolva com o motivo.', count: pending?.submitted },
+        { status: 'VALIDATED', label: 'Por publicar', hint: 'Já validadas. Ao publicar, os alunos passam a ver as notas.', count: pending?.validated },
+        { status: 'PUBLISHED', label: 'Publicadas', hint: 'Os alunos já veem estas notas.' },
+        { status: 'RETURNED', label: 'Devolvidas', hint: 'Voltaram ao professor para correção.' },
     ];
+    const activeTab = TABS.find(tab => tab.status === filters.status) ?? TABS[0];
+    const STATUS_TONE: Record<string, string> = { SUBMITTED: '#F59E0B', VALIDATED: '#6366F1', PUBLISHED: '#10B981', RETURNED: '#F43F5E' };
 
     return (
         <>
             <div className={styles.panel}>
-                <h2 className={styles.panelTitle}>
-                    <ClipboardCheck size={18} />
-                    Notas submetidas pelos professores
-                </h2>
-                <div className={styles.filters}>
+                <div className={styles.statusTabs} role="tablist">
+                    {TABS.map(tab => (
+                        <button
+                            key={tab.status}
+                            type="button"
+                            role="tab"
+                            aria-selected={tab.status === activeTab.status}
+                            className={`${styles.statusTab} ${tab.status === activeTab.status ? styles.statusTabOn : ''}`}
+                            onClick={() => updateFilters({ status: tab.status })}
+                        >
+                            {tab.label}
+                            {!!tab.count && <span className={styles.statusCount}>{tab.count}</span>}
+                        </button>
+                    ))}
+                </div>
+                <p className={styles.reviewHint}>{activeTab.hint}</p>
+
+                <div className={styles.reviewTools}>
                     <Select
-                        label="Estado"
-                        value={filters.status ?? ''}
-                        onChange={e => updateFilters({ status: (e.target.value || undefined) as SubmissionStatus | undefined })}
-                        options={statusOptions}
-                        fullWidth
-                    />
-                    <Select
-                        label="Período"
                         value={filters.academicPeriod ?? ''}
                         onChange={e => updateFilters({ academicPeriod: (e.target.value || undefined) as AcademicPeriod | undefined })}
                         options={[
@@ -145,8 +155,7 @@ export const SubmissionReviewPanel: React.FC = () => {
                         fullWidth
                     />
                     <Input
-                        label="Pesquisar"
-                        placeholder="Turma, disciplina ou professor"
+                        placeholder="Pesquisar turma, disciplina ou professor"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && updateFilters({ search: search.trim() || undefined })}
@@ -156,73 +165,66 @@ export const SubmissionReviewPanel: React.FC = () => {
             </div>
 
             <div className={styles.panel}>
-                {isLoading && <p className={styles.loadingText}>A carregar submissões...</p>}
+                {isLoading && <p className={styles.loadingText}>A carregar…</p>}
 
                 {!isLoading && items.length === 0 && (
                     <div className={styles.emptyState}>
                         <ClipboardCheck size={44} className={styles.emptyIcon} />
-                        <p className={styles.emptyTitle}>Sem submissões</p>
-                        <p>Não há notas submetidas com os filtros selecionados.</p>
+                        <p className={styles.emptyTitle}>
+                            {activeTab.status === 'SUBMITTED' ? 'Nada por validar' : activeTab.status === 'VALIDATED' ? 'Nada por publicar' : 'Sem notas aqui'}
+                        </p>
                     </div>
                 )}
 
                 {!isLoading && items.length > 0 && (
-                    <div className={styles.tableWrapper}>
-                        <table className={styles.table}>
-                            <thead>
-                                <tr>
-                                    <th>Turma</th>
-                                    <th>Disciplina</th>
-                                    <th>Professor</th>
-                                    <th>Período</th>
-                                    <th>Estado</th>
-                                    <th>Submetido em</th>
-                                    <th style={{ textAlign: 'right' }}>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {items.map(item => (
-                                    <tr key={item.uuid}>
-                                        <td>
-                                            {item.gradeName} {item.className}
-                                            <div className={styles.hint}>{item.academicYearName}</div>
-                                        </td>
-                                        <td>{item.subjectName}</td>
-                                        <td>{item.teacherName}</td>
-                                        <td>{ACADEMIC_PERIOD_LABELS[item.academicPeriod] ?? item.academicPeriod}</td>
-                                        <td>
-                                            {statusBadge(item.status)}
-                                            {item.status === 'RETURNED' && item.returnedReason && (
-                                                <div className={styles.hint}>{item.returnedReason}</div>
-                                            )}
-                                        </td>
-                                        <td className={styles.muted}>{formatDateTime(item.submittedAt)}</td>
-                                        <td>
-                                            <div className={styles.rowActions}>
-                                                {canValidate && item.status === 'SUBMITTED' && (
-                                                    <Button size="sm" variant="success" icon={<CheckCircle size={14} />}
-                                                        onClick={() => setConfirm({ action: 'validate', item })}>
-                                                        Validar
-                                                    </Button>
-                                                )}
-                                                {canPublish && (item.status === 'VALIDATED' || item.status === 'SUBMITTED') && (
-                                                    <Button size="sm" icon={<Send size={14} />}
-                                                        onClick={() => setConfirm({ action: 'publish', item })}>
-                                                        Publicar
-                                                    </Button>
-                                                )}
-                                                {canValidate && item.status !== 'RETURNED' && item.status !== 'DRAFT' && (
-                                                    <Button size="sm" variant="warning" icon={<Undo2 size={14} />}
-                                                        onClick={() => { setReturning(item); setReason(''); setReasonError(undefined); }}>
-                                                        Devolver
-                                                    </Button>
-                                                )}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                    <div className={styles.reviewList}>
+                        {items.map(item => {
+                            const primary =
+                                item.status === 'SUBMITTED' && canValidate ? 'validate'
+                                : (item.status === 'VALIDATED' || item.status === 'SUBMITTED') && canPublish ? 'publish'
+                                : null;
+                            const canReturn = canValidate && item.status !== 'RETURNED' && item.status !== 'DRAFT';
+                            return (
+                                <div key={item.uuid} className={styles.reviewItem}>
+                                    <span className={styles.reviewIcon} style={{ background: STATUS_TONE[item.status] ?? '#94A3B8' }}>
+                                        {item.subjectName.slice(0, 2).toUpperCase()}
+                                    </span>
+                                    <div className={styles.reviewBody}>
+                                        <span className={styles.reviewTitle}>
+                                            {item.subjectName} · {shortGrade(item.gradeName)}, Turma {item.className}
+                                        </span>
+                                        <span className={styles.reviewMeta}>
+                                            {item.teacherName} · {ACADEMIC_PERIOD_LABELS[item.academicPeriod] ?? item.academicPeriod}
+                                            {item.submittedAt ? ` · entregue a ${formatDateTime(item.submittedAt)}` : ''}
+                                        </span>
+                                        {item.status === 'RETURNED' && item.returnedReason && (
+                                            <span className={styles.reviewReason}>Motivo: {item.returnedReason}</span>
+                                        )}
+                                    </div>
+                                    <div className={styles.reviewActions}>
+                                        {canReturn && (
+                                            <button type="button" className={styles.linkButton}
+                                                onClick={() => { setReturning(item); setReason(''); setReasonError(undefined); }}>
+                                                <Undo2 size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                                                Devolver
+                                            </button>
+                                        )}
+                                        {primary === 'validate' && (
+                                            <Button size="sm" icon={<CheckCircle size={14} />}
+                                                onClick={() => setConfirm({ action: 'validate', item })}>
+                                                Validar
+                                            </Button>
+                                        )}
+                                        {primary === 'publish' && (
+                                            <Button size="sm" icon={<Send size={14} />}
+                                                onClick={() => setConfirm({ action: 'publish', item })}>
+                                                Publicar
+                                            </Button>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 )}
 
@@ -233,7 +235,7 @@ export const SubmissionReviewPanel: React.FC = () => {
                     limit={filters.limit || 10}
                     onPageChange={page => setFilters(prev => ({ ...prev, page }))}
                     onLimitChange={limit => updateFilters({ limit })}
-                    itemLabel="submissões"
+                    itemLabel="pautas"
                     disabled={isLoading}
                 />
             </div>
@@ -245,7 +247,7 @@ export const SubmissionReviewPanel: React.FC = () => {
                 title={confirm?.action === 'publish' ? 'Publicar notas' : 'Validar notas'}
                 message={
                     confirm?.action === 'publish'
-                        ? `As médias de ${confirm.item.subjectName} (${confirm.item.gradeName} ${confirm.item.className}) serão calculadas e a pauta será fechada. Continuar?`
+                        ? `As médias de ${confirm.item.subjectName} (${shortGrade(confirm.item.gradeName)}, Turma ${confirm.item.className}) serão calculadas e os alunos passam a ver as notas. Continuar?`
                         : `Confirma a validação das notas de ${confirm?.item.subjectName ?? ''} (${confirm?.item.gradeName ?? ''} ${confirm?.item.className ?? ''})?`
                 }
                 type={confirm?.action === 'publish' ? 'warning' : 'info'}

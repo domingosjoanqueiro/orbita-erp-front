@@ -135,7 +135,7 @@ export const CorrectionPanel: React.FC = () => {
       <div className={styles.panel}>
         <h2 className={styles.panelTitle}>
           <PenLine size={18} />
-          Correção de notas
+          Escolha a turma e a disciplina
         </h2>
         <p className={local.intro}>
           As notas são lançadas pelos professores. Aqui só se corrige uma nota já lançada — com motivo, que fica registado.

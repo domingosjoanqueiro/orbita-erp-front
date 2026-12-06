@@ -119,7 +119,7 @@ export const ClassRankingPanel: React.FC = () => {
             <div className={styles.panel}>
                 <h2 className={styles.panelTitle}>
                     <Trophy size={18} />
-                    Ranking da turma
+                    Escolha a turma
                 </h2>
                 <div className={styles.filters}>
                     <Select

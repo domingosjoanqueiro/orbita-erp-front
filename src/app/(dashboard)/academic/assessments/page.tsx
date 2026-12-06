@@ -57,11 +57,6 @@ export default function AssessmentsPage() {
                     </div>
                     <div>
                         <h1 className={styles.title}>Notas de Alunos</h1>
-                        <p className={styles.subtitle}>
-                            {isTeacher
-                                ? 'Lançamento e entrega das notas das suas turmas'
-                                : 'Validação, publicação e correção das pautas'}
-                        </p>
                     </div>
                 </div>
             </div>

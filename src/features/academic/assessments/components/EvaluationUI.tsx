@@ -63,8 +63,11 @@ export const ClassBadge: React.FC<{ gradeName: string; className: string; index:
     </span>
 );
 
-// Até este número de atribuições mostram-se cartões; acima, uma lista.
-const MAX_CARDS = 12;
+// "12ª Classe (CCS)" → "12ª Classe – CCS"
+export const shortGrade = (gradeName: string) => gradeName.replace(/\s*\(([^)]*)\)\s*$/, ' – $1');
+
+// Até este número de atribuições mostram-se botões por turma; acima, uma lista.
+const MAX_CARDS = 40;
 
 interface AssignmentPickerProps {
     assignments: TeacherAssignmentOption[];
@@ -94,7 +97,7 @@ export const AssignmentPicker: React.FC<AssignmentPickerProps> = ({
                     { value: '', label: 'Selecione...' },
                     ...assignments.map(a => ({
                         value: a.uuid,
-                        label: `${a.gradeName} ${a.className} — ${a.subjectName}${showTeacher ? ` · ${a.teacherName}` : ''} (${a.academicYearName})`,
+                        label: `${shortGrade(a.gradeName)} · Turma ${a.className} — ${a.subjectName}${showTeacher ? ` · ${a.teacherName}` : ''}`,
                     })),
                 ]}
                 fullWidth
@@ -102,30 +105,46 @@ export const AssignmentPicker: React.FC<AssignmentPickerProps> = ({
         );
     }
 
-    // Cor estável por turma
-    const classOrder = Array.from(new Set(assignments.map(a => a.classUuid)));
+    // Agrupado por turma: primeiro a turma, depois a disciplina
+    const groups = new Map<string, TeacherAssignmentOption[]>();
+    for (const a of assignments) {
+        const key = `${a.classUuid}|${a.academicYearUuid}`;
+        groups.set(key, [...(groups.get(key) ?? []), a]);
+    }
+    const years = new Set(assignments.map(a => a.academicYearUuid));
 
     return (
-        <div className={styles.assignmentGrid} role="radiogroup">
-            {assignments.map(a => (
-                <button
-                    key={a.uuid}
-                    type="button"
-                    role="radio"
-                    aria-checked={value === a.uuid}
-                    className={`${styles.assignmentCard} ${value === a.uuid ? styles.active : ''}`}
-                    onClick={() => onChange(a.uuid)}
-                >
-                    <ClassBadge gradeName={a.gradeName} className={a.className} index={classOrder.indexOf(a.classUuid)} />
-                    <span className={styles.assignmentInfo}>
-                        <span className={styles.assignmentSubject}>{a.subjectName}</span>
-                        <span className={styles.assignmentMeta}>
-                            {showTeacher ? `${a.teacherName} · ` : ''}{a.academicYearName}
-                            {a.isClassDirector ? ' · ★ Diretor' : ''}
-                        </span>
-                    </span>
-                </button>
-            ))}
+        <div className={styles.pickGroups} role="radiogroup">
+            {Array.from(groups.values()).map((items, index) => {
+                const first = items[0];
+                return (
+                    <div key={`${first.classUuid}|${first.academicYearUuid}`} className={styles.pickGroup}>
+                        <div className={styles.pickClass}>
+                            <span className={`${styles.pickDot} ${styles[`band${index % 6}`]}`} />
+                            <span className={styles.pickClassName}>
+                                {shortGrade(first.gradeName)} · Turma {first.className}
+                            </span>
+                            {years.size > 1 && <span className={styles.pickYear}>{first.academicYearName}</span>}
+                            {!!first.isClassDirector && <span className={styles.pickYear}>Diretor de turma</span>}
+                        </div>
+                        <div className={styles.pickSubjects}>
+                            {items.map(a => (
+                                <button
+                                    key={a.uuid}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={value === a.uuid}
+                                    className={`${styles.pickSubject} ${value === a.uuid ? styles.pickSubjectOn : ''}`}
+                                    onClick={() => onChange(a.uuid)}
+                                >
+                                    <span>{a.subjectName}</span>
+                                    {showTeacher && <small>{a.teacherName}</small>}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                );
+            })}
         </div>
     );
 };

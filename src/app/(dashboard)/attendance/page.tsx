@@ -187,7 +187,7 @@ export default function AttendancePage() {
                         <CalendarCheck size={26} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Presenças</h1>
+                        <h1 className={styles.title}>Presenças</h1>
                     </div>
                 </div>
                 {sheet && (
@@ -217,7 +217,7 @@ export default function AttendancePage() {
                     <div className={styles.panel}>
                         <h2 className={styles.panelTitle}>
                             <Users size={18} />
-                            {isTeacher ? 'Escolha a turma e a disciplina' : 'Atribuição'}
+                            Escolha a turma e a disciplina
                         </h2>
                         <AssignmentPicker
                             assignments={assignments}
@@ -273,8 +273,8 @@ export default function AttendancePage() {
                         <div className={styles.panel}>
                             <div className={styles.emptyState}>
                                 <CalendarCheck size={44} className={styles.emptyIcon} />
-                                <p className={styles.emptyTitle}>Selecione a turma e a disciplina</p>
-                                <p>Depois escolha a data para fazer a chamada.</p>
+                                <p className={styles.emptyTitle}>Escolha uma disciplina acima</p>
+                                <p>A lista de alunos aparece aqui para fazer a chamada.</p>
                             </div>
                         </div>
                     )}

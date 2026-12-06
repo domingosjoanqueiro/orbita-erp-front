@@ -2,7 +2,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Archive, CheckCircle, Search, Send } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Input } from '@/shared/components/ui/Input/Input';
@@ -44,7 +44,7 @@ export default function TranscriptsPage() {
     const handleSearch = async () => {
         const term = search.trim();
         if (term.length < 2) {
-            showError('Pesquisa', 'Escreva pelo menos 2 caracteres do nome ou número do aluno.');
+            setResults(null);
             return;
         }
         try {
@@ -57,6 +57,12 @@ export default function TranscriptsPage() {
             setIsSearching(false);
         }
     };
+
+    useEffect(() => {
+        const timer = setTimeout(handleSearch, 350);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [search]);
 
     const loadTranscript = async (student: StudentOption) => {
         setSelected(student);
@@ -112,24 +118,16 @@ export default function TranscriptsPage() {
             ) : (
                 <>
                     <div className={styles.panel}>
-                        <h2 className={styles.panelTitle}>
-                            <Search size={18} />
-                            Pesquisar aluno
-                        </h2>
-                        <div className={styles.filters}>
-                            <Input
-                                label="Nome ou número do aluno"
-                                value={search}
-                                onChange={e => setSearch(e.target.value)}
-                                onKeyDown={e => e.key === 'Enter' && handleSearch()}
-                                fullWidth
-                            />
-                            <div>
-                                <Button icon={<Search size={16} />} onClick={handleSearch} isLoading={isSearching} disabled={isSearching}>
-                                    Pesquisar
-                                </Button>
-                            </div>
-                        </div>
+                        <Input
+                            placeholder="Escreva o nome ou o número do aluno"
+                            leftIcon={<Search size={16} />}
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                            onKeyDown={e => e.key === 'Enter' && handleSearch()}
+                            autoFocus
+                            fullWidth
+                        />
+                        {isSearching && <p className={styles.hint}>A procurar…</p>}
                         {results && (
                             <div className={styles.searchResults}>
                                 {results.length === 0 && <p className={styles.hint}>Nenhum aluno encontrado.</p>}

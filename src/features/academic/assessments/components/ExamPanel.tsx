@@ -107,7 +107,7 @@ export const ExamPanel: React.FC = () => {
       <div className={styles.panel}>
         <h2 className={styles.panelTitle}>
           <FileCheck2 size={18} />
-          Exames
+          Escolha a turma e a disciplina
         </h2>
         <AssignmentPicker
           assignments={assignments}

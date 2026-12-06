@@ -166,7 +166,7 @@
 
 .step {
   display: grid;
-  grid-template-columns: 28px 32px minmax(0, 1fr) minmax(160px, 260px) 24px 16px;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(160px, 260px) 24px 16px;
   align-items: center;
   gap: var(--spacing-md);
   padding: 12px var(--spacing-lg);
@@ -190,7 +190,7 @@ a.step:hover .chevron {
 
 .stepLocked {
   opacity: 0.55;
-  grid-template-columns: 28px 32px minmax(0, 1fr) minmax(160px, 260px) 24px;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(160px, 260px) 24px;
 }
 
 .stepNumber {

@@ -101,7 +101,7 @@ export const GradebookPanel: React.FC = () => {
             <div className={styles.panel}>
                 <h2 className={styles.panelTitle}>
                     <FileSpreadsheet size={18} />
-                    Pauta por disciplina
+                    Escolha a turma e a disciplina
                 </h2>
                 <AssignmentPicker
                     assignments={assignments}

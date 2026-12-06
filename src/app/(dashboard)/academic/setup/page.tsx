@@ -133,18 +133,16 @@ export default function AcademicSetupPage() {
             <h1 className={styles.title}>Configuração académica</h1>
           </div>
         </div>
-        <button type="button" className={styles.refresh} onClick={load} disabled={refreshing}>
+        <button type="button" className={styles.refresh} onClick={load} disabled={refreshing} aria-label="Atualizar" title="Atualizar">
           <RefreshCw size={14} className={refreshing ? styles.spin : undefined} />
-          Atualizar
         </button>
       </div>
 
       {/* Resumo do progresso */}
       <section className={styles.summary}>
         <div className={styles.summaryText}>
-          <span className={styles.summaryLabel}>Progresso da configuração</span>
           <strong className={styles.summaryValue}>
-            {allLoaded ? `${doneCount} de ${required.length} passos concluídos` : 'A verificar…'}
+            {allLoaded ? `${doneCount} de ${required.length} passos` : 'A verificar…'}
           </strong>
         </div>
         <div className={styles.progressTrack} aria-hidden>
@@ -152,20 +150,16 @@ export default function AcademicSetupPage() {
         </div>
         {allLoaded && nextStep && (
           <Link href={nextStep.href} className={styles.nextAction}>
-            Próximo passo: {nextStep.label} <ArrowRight size={14} />
+            Continuar: {nextStep.label} <ArrowRight size={14} />
           </Link>
         )}
         {allLoaded && !nextStep && required.length > 0 && (
           <Link href="/academic/enrollments" className={styles.nextAction}>
-            <Sparkles size={14} /> Configuração concluída — já pode matricular alunos <ArrowRight size={14} />
+            <Sparkles size={14} /> Tudo pronto · Matricular alunos <ArrowRight size={14} />
           </Link>
         )}
       </section>
 
-      <p className={styles.tip}>
-        Novo ano letivo? Em <Link href="/academic/academic-years">Anos letivos</Link>, ao criar o ano é proposta
-        a <strong>transição</strong>, que copia turmas e plano curricular do ano anterior — não precisa de refazer tudo.
-      </p>
 
       {/* Lista de passos */}
       <ol className={styles.steps}>
@@ -185,12 +179,10 @@ export default function AcademicSetupPage() {
           const content = (
             <>
               <span className={styles.stepNumber}>{index + 1}</span>
-              <span className={styles.stepIcon}>{step.icon}</span>
               <span className={styles.stepBody}>
                 <span className={styles.stepTitle}>
                   {step.label}
                   {step.optional && <span className={styles.optional}>opcional</span>}
-                  {isNext && <span className={styles.nextBadge}>próximo</span>}
                 </span>
                 <span className={styles.stepDesc}>{step.description}</span>
               </span>

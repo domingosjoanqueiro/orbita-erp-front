@@ -121,7 +121,7 @@ const companyNav: NavConfig = {
         { icon: <Users size={18} />, label: 'Alunos', href: '/academic/students', module: 'school', permissions: ['students.read'] },
         { icon: <UserCheck size={18} />, label: 'Professores', href: '/academic/teachers', module: 'school', permissions: ['teachers.read'], hideForTeacher: true },
         { icon: <Briefcase size={18} />, label: 'Atribuições', href: '/academic/teacher-assignments', module: 'school', permissions: ['teacherAssignments.read'] },
-        { icon: <CalendarClock size={18} />, label: 'Horários', href: '/academic/schedules', module: 'school', permissions: ['schedules.read'], hideForTeacher: true },
+        { icon: <CalendarClock size={18} />, label: 'Horários', href: '/academic/schedules', module: 'school', permissions: ['schedules.read'], hideForTeacher: true, hideInSidebar: true },
       ],
     },
     {
