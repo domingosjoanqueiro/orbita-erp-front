@@ -1,11 +1,11 @@
-/* Login: uma só área — fotografias em ecrã inteiro e o formulário num cartão por cima */
+/* Login: uma só área — órbitas e cartões do sistema ao fundo, formulário ao centro */
 
 .container {
   position: relative;
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: #1E1B4B;
+  background: var(--bg-app, var(--bg-secondary));
 }
 
 /* ---------- Painel da marca ---------- */
@@ -152,14 +152,9 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 80px clamp(24px, 6vw, 96px) 56px;
-  pointer-events: none; /* deixa clicar nos pontos do slider */
-}
-
-.formSide > * {
-  pointer-events: auto;
+  padding: 80px 16px 56px;
 }
 
 .themeToggle {
@@ -189,19 +184,15 @@
   max-width: 420px;
   padding: 36px 34px 30px;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--bg-primary) 94%, transparent);
-  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  border: 1px solid var(--border-color);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 30px 70px -30px rgba(15, 23, 42, 0.65);
-}
-
-[data-theme="dark"] .formCard {
-  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 70px -32px rgba(49, 46, 129, 0.45);
 }
 
 .mobileBrand {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 28px;
@@ -307,24 +298,14 @@
 
 .footer {
   position: absolute;
-  right: clamp(24px, 6vw, 96px);
   bottom: 18px;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-tertiary);
 }
 
 /* ---------- Ecrãs pequenos: cartão ao centro ---------- */
 @media (max-width: 960px) {
-  .formSide {
-    align-items: center;
-    padding: 88px 16px 56px;
-  }
-
   .formCard {
     padding: 28px 22px 24px;
-  }
-
-  .footer {
-    right: auto;
   }
 }

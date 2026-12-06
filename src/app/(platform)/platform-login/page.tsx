@@ -12,7 +12,7 @@ import { Input } from '@/shared/components/ui/Input/Input';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { env } from '@/shared/config/env';
 // Mesmo desenho do login da escola
-import { LoginSlider, type LoginSlide } from '@/shared/components/auth/LoginSlider/LoginSlider';
+import { LoginScene } from '@/shared/components/auth/LoginScene/LoginScene';
 import styles from '../../(auth)/login/page.module.css';
 
 const loginSchema = z.object({
@@ -22,11 +22,6 @@ const loginSchema = z.object({
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
-
-const SLIDES: LoginSlide[] = [
-  { image: '/login/login2.jpeg', tag: 'Escolas', title: 'Todas as escolas num só sítio.', text: 'Criar, ativar e acompanhar as escolas que usam o Orbita.' },
-  { image: '/login/login1.jpeg', tag: 'Módulos', title: 'Cada escola com os módulos que precisa.', text: 'Escola, Avaliação, Financeiro e RH, com preço por módulo.' },
-];
 
 function BrandMark({ size = 22 }: { size?: number }) {
   return (
@@ -67,15 +62,7 @@ export default function PlatformLoginPage() {
 
   return (
     <div className={styles.container}>
-      <LoginSlider
-        slides={SLIDES}
-        brand={
-          <div className={styles.brandTop}>
-            <span className={styles.brandMark}><BrandMark /></span>
-            <span className={styles.brandName}>Orbita <span>Platform</span></span>
-          </div>
-        }
-      />
+      <LoginScene variant="platform" />
 
       <main className={styles.formSide}>
         <button

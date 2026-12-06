@@ -20,7 +20,7 @@ import { Button } from '@/shared/components/ui/Button/Button';
 import { Input } from '@/shared/components/ui/Input/Input';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { env } from '@/shared/config/env';
-import { LoginSlider, type LoginSlide } from '@/shared/components/auth/LoginSlider/LoginSlider';
+import { LoginScene } from '@/shared/components/auth/LoginScene/LoginScene';
 import styles from './page.module.css';
 
 const loginSchema = z.object({
@@ -29,12 +29,6 @@ const loginSchema = z.object({
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
-
-// Imagens em /public/login (podem ser trocadas por fotografias da escola)
-const SLIDES: LoginSlide[] = [
-  { image: '/login/login1.jpeg', tag: 'Alunos', title: 'Notas, presenças e horário no telemóvel.', text: 'Cada aluno acompanha o seu percurso escolar, quando quiser.' },
-  { image: '/login/login2.jpeg', tag: 'Escola', title: 'Secretaria e professores no mesmo sistema.', text: 'Matrículas, notas, pautas e propinas, tudo ligado.' },
-];
 
 // Símbolo da marca (o mesmo da barra lateral)
 function BrandMark({ size = 22 }: { size?: number }) {
@@ -76,16 +70,7 @@ export default function LoginPage() {
 
   return (
     <div className={styles.container}>
-      {/* Fotografias com cartões de texto */}
-      <LoginSlider
-        slides={SLIDES}
-        brand={
-          <div className={styles.brandTop}>
-            <span className={styles.brandMark}><BrandMark /></span>
-            <span className={styles.brandName}>Orbita</span>
-          </div>
-        }
-      />
+      <LoginScene variant="school" />
 
       {/* Formulário */}
       <main className={styles.formSide}>
