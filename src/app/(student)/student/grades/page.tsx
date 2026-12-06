@@ -40,7 +40,7 @@ function SubjectCard({ subject }: { subject: StudentGradeSubject }) {
           size={52}
           stroke={5}
           tone={pending ? 'neutral' : tone}
-          label={pending ? '—' : formatScore(subject.finalScore)}
+          label={pending || subject.finalScore === null ? '' : formatScore(subject.finalScore)}
         />
         <span className={styles.listBody}>
           <span className={styles.listTitle}>{subject.subjectName}</span>
@@ -172,7 +172,7 @@ function GradesContent() {
           size={96}
           stroke={8}
           tone={scoreTone(summary.average)}
-          label={formatScore(summary.average)}
+          label={summary.average === null ? '' : formatScore(summary.average)}
           caption="MÉDIA"
         />
         <div className={local.summaryStats}>
@@ -207,7 +207,20 @@ function GradesContent() {
             <EmptyState icon={<GraduationCap size={26} />} title="Sem disciplinas" text="A sua turma ainda não tem disciplinas no plano curricular." />
           </div>
         ) : (
-          data.subjects.map(subject => <SubjectCard key={subject.subjectUuid} subject={subject} />)
+          <>
+            {/* primeiro as que já têm nota; as restantes ficam juntas num só cartão */}
+            {data.subjects.filter(subject => subject.visibility !== 'PENDING').map(subject => <SubjectCard key={subject.subjectUuid} subject={subject} />)}
+            {data.subjects.some(subject => subject.visibility === 'PENDING') && (
+              <div className={`${styles.card} ${local.pendingCard}`}>
+                <span className={local.pendingTitle}>Aguardam publicação</span>
+                <div className={local.pendingList}>
+                  {data.subjects.filter(subject => subject.visibility === 'PENDING').map(subject => (
+                    <span key={subject.subjectUuid} className={local.pendingChip}>{subject.subjectName}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
         )}
       </section>
 

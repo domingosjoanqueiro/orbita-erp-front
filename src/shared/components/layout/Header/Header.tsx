@@ -34,6 +34,7 @@ import {
 } from '../navigation';
 import { Modal } from '@/shared/components/ui/Modal/Modal';
 import { CompanyInfoView } from '@/features/identity/companies/components/CompanyInfoView';
+import { StudentProfileView } from '@/features/student-portal/components/StudentProfileView/StudentProfileView';
 import styles from './Header.module.css';
 
 export interface HeaderUser {
@@ -192,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
   const menuItems = variant === 'student'
     ? [
       { icon: <LayoutDashboard size={16} />, label: 'Início', href: '/student' },
-      { icon: <Users size={16} />, label: 'O meu perfil', href: '/student/profile' },
+      { icon: <Users size={16} />, label: 'O meu perfil', href: '/student/profile', modal: true },
       { icon: <KeyRound size={16} />, label: 'Alterar senha', href: '/change-password' },
     ]
     : variant === 'platform'
@@ -478,6 +479,11 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
       {variant === 'company' && (
         <Modal isOpen={isCompanyOpen} onClose={() => setIsCompanyOpen(false)} title="Dados da escola" size="xl">
           {isCompanyOpen && <CompanyInfoView embedded />}
+        </Modal>
+      )}
+      {variant === 'student' && (
+        <Modal isOpen={isCompanyOpen} onClose={() => setIsCompanyOpen(false)} title="O meu perfil" size="lg">
+          {isCompanyOpen && <StudentProfileView />}
         </Modal>
       )}
     </>

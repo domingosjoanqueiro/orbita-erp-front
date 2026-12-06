@@ -33,7 +33,7 @@ export default function StudentFinancePage() {
                 </div>
                 <div className={finance.kpi}>
                     <span className={finance.kpiLabel}>Próximo pagamento</span>
-                    <span className={finance.kpiValue}>{data.totals.nextDue ? formatMoney(data.totals.nextDue.totalDue) : '—'}</span>
+                    <span className={finance.kpiValue}>{data.totals.nextDue ? formatMoney(data.totals.nextDue.totalDue) : 'Nada a pagar'}</span>
                     <span className={finance.kpiHint}>
                         {data.totals.nextDue ? `${data.totals.nextDue.description} · até ${formatDisplayDate(data.totals.nextDue.dueDate)}` : 'Nada a vencer'}
                     </span>

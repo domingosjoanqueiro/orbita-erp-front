@@ -195,3 +195,10 @@
     transition: none;
   }
 }
+
+/* valor em texto (ex.: "Sem registos"): mais pequeno e discreto */
+.valueText {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}

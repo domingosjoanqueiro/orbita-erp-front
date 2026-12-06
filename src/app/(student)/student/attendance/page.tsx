@@ -82,8 +82,8 @@ export default function StudentAttendancePage() {
               size={92}
               stroke={8}
               tone={rateTone(summary.rate)}
-              label={summary.rate === null ? '—' : `${Math.round(summary.rate)}%`}
-              caption="ASSIDUIDADE"
+              label={summary.rate === null ? '' : `${Math.round(summary.rate)}%`}
+              caption="PRESENÇA"
             />
             <div className={local.summaryText}>
               <strong>{summary.total} {summary.total === 1 ? 'aula registada' : 'aulas registadas'}</strong>
@@ -114,7 +114,7 @@ export default function StudentAttendancePage() {
                   <span className={local.subjectName}>{subject.subjectName}</span>
                   <span className={local.subjectMeta}>
                     {subject.absent > 0 && <span style={{ color: 'var(--tone-danger)' }}>{subject.absent} falta{subject.absent > 1 ? 's' : ''} · </span>}
-                    <strong>{subject.rate === null ? '—' : `${Math.round(subject.rate)}%`}</strong>
+                    <strong>{subject.rate === null ? 'Sem registos' : `${Math.round(subject.rate)}%`}</strong>
                   </span>
                 </div>
                 <ProgressBar value={subject.rate} tone={rateTone(subject.rate)} label={subject.subjectName} />

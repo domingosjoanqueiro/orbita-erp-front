@@ -211,16 +211,33 @@ const platformNav: NavConfig = {
 const studentNav: NavConfig = {
   main: [
     { icon: <House size={18} />, label: 'Início', href: '/student' },
-    { icon: <GraduationCap size={18} />, label: 'Notas', href: '/student/grades', module: 'assessment' },
-    { icon: <CalendarCheck size={18} />, label: 'Presenças', href: '/student/attendance', module: 'school' },
-    { icon: <CalendarClock size={18} />, label: 'Horário', href: '/student/schedule', module: 'school' },
-    { icon: <Wallet size={18} />, label: 'Pagamentos', href: '/student/finance', module: 'finance' },
-    { icon: <BookOpen size={18} />, label: 'Disciplinas', href: '/student/subjects', module: 'school' },
-    { icon: <CalendarDays size={18} />, label: 'Agenda', href: '/student/calendar' },
-    { icon: <UserCircle size={18} />, label: 'Perfil', href: '/student/profile' },
+    { icon: <UserCircle size={18} />, label: 'Perfil', href: '/student/profile', hideInSidebar: true },
     { icon: <Bell size={18} />, label: 'Notificações', href: '/student/notifications', hideInSidebar: true },
   ],
-  groups: [],
+  groups: [
+    {
+      id: 'student-study',
+      section: 'Estudos',
+      label: 'Estudos',
+      icon: <GraduationCap size={16} />,
+      items: [
+        { icon: <GraduationCap size={18} />, label: 'Notas', href: '/student/grades', module: 'assessment' },
+        { icon: <CalendarCheck size={18} />, label: 'Presenças', href: '/student/attendance', module: 'school' },
+        { icon: <BookOpen size={18} />, label: 'Disciplinas', href: '/student/subjects', module: 'school' },
+        { icon: <CalendarClock size={18} />, label: 'Horário', href: '/student/schedule', module: 'school', hideInSidebar: true },
+      ],
+    },
+    {
+      id: 'student-school',
+      section: 'Escola',
+      label: 'Escola',
+      icon: <School size={16} />,
+      items: [
+        { icon: <CalendarDays size={18} />, label: 'Agenda', href: '/student/calendar' },
+        { icon: <Wallet size={18} />, label: 'Pagamentos', href: '/student/finance', module: 'finance' },
+      ],
+    },
+  ],
 };
 
 export function getNavConfig(variant: ShellVariant): NavConfig {
@@ -272,6 +289,8 @@ export const GROUP_TONES: Record<string, string> = {
   hr: '#DB2777',
   settings: '#64748B',
   platform: '#7C3AED',
+  'student-study': '#EA580C',
+  'student-school': '#0284C7',
 };
 
 export const MAIN_TONES: Record<string, string> = {

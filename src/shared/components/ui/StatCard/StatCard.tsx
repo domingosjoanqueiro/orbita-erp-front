@@ -60,7 +60,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div className={styles.body}>
-        <span className={styles.value}>{value}</span>
+        <span className={`${styles.value} ${typeof value === 'string' && /[a-zà-ú]{3}/i.test(value) ? styles.valueText : ''}`}>{value}</span>
         {trend && (
           <span className={`${styles.chip} ${trendClass}`} title={trend.label || 'Face ao mês anterior'}>
             <TrendIcon size={12} />

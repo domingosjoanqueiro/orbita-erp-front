@@ -46,7 +46,7 @@ type TabKey = 'students' | 'attendance' | 'performance';
 
 const TABS: { key: TabKey; label: string; icon: React.ReactNode; tone: Tone; permission: string }[] = [
     { key: 'students', label: 'Alunos por turma', icon: <Users size={15} />, tone: 'blue', permission: 'students.read' },
-    { key: 'attendance', label: 'Assiduidade', icon: <CalendarCheck size={15} />, tone: 'green', permission: 'attendance.read' },
+    { key: 'attendance', label: 'Presença', icon: <CalendarCheck size={15} />, tone: 'green', permission: 'attendance.read' },
     { key: 'performance', label: 'Aproveitamento', icon: <BarChart3 size={15} />, tone: 'purple', permission: 'gradebooks.read' },
 ];
 
@@ -92,7 +92,7 @@ function ReportsContent() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    // Assiduidade e aproveitamento são por turma: escolhe a primeira por defeito
+    // Presença e aproveitamento são por turma: escolhe a primeira por defeito
     useEffect(() => {
         if (!classUuid && classes.length && tab !== 'students') setClassUuid(classes[0].uuid);
     }, [classes, classUuid, tab]);
@@ -131,7 +131,7 @@ function ReportsContent() {
         }
         if (tab === 'attendance' && attendance) {
             downloadCsv(
-                `assiduidade-${stamp}.csv`,
+                `presencas-${stamp}.csv`,
                 ['Nº aluno', 'Nome', 'Presenças', 'Atrasos', 'Faltas', 'Justificadas', 'Registos', 'Taxa de presença (%)'],
                 attendance.rows.map(row => [row.studentNumber, row.name, row.present, row.late, row.absent, row.excused, row.total, decimal(row.rate)])
             );
@@ -305,9 +305,9 @@ function ReportsContent() {
                         <KpiTile tone="orange" label="Faltas" icon={<CalendarOff size={18} />} value={attendance ? String(attendance.totals.absent) : '…'} foot={<span>{attendance ? `${attendance.totals.excused} justificada(s) · ${attendance.totals.late} atraso(s)` : ' '}</span>} />
                         <KpiTile tone="red" label="Alunos em risco" icon={<AlertTriangle size={18} />} value={attendance ? String(attendance.totals.atRisk) : '…'} alert={!!attendance?.totals.atRisk} foot={<span>Presença abaixo de 75%</span>} />
                     </div>
-                    <TableCard title="Assiduidade por aluno" hint={attendance ? `${scope} · ${formatDisplayDate(attendance.period.from)} a ${formatDisplayDate(attendance.period.to)}` : scope}>
+                    <TableCard title="Presença por aluno" hint={attendance ? `${scope} · ${formatDisplayDate(attendance.period.from)} a ${formatDisplayDate(attendance.period.to)}` : scope}>
                         <h2 className={styles.printTitle}>
-                            Assiduidade — {scope}
+                            Presença — {scope}
                             {attendance ? ` · ${formatDisplayDate(attendance.period.from)} a ${formatDisplayDate(attendance.period.to)}` : ''}
                         </h2>
                         {!classUuid ? (

@@ -198,7 +198,7 @@ export default function AttendancePage() {
                         </div>
                         <div className={styles.headerStat}>
                             <span className={styles.headerStatValue}>{attendanceRate === null ? '—' : `${attendanceRate}%`}</span>
-                            <span className={styles.headerStatLabel}>Assiduidade</span>
+                            <span className={styles.headerStatLabel}>Presença</span>
                         </div>
                     </div>
                 )}

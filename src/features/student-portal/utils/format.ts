@@ -15,14 +15,14 @@ export function toDate(value: string): Date {
 }
 
 export function formatDate(value: string | null | undefined, options?: Intl.DateTimeFormatOptions): string {
-    if (!value) return '—';
+    if (!value) return '';
     const date = toDate(value);
-    if (Number.isNaN(date.getTime())) return '—';
+    if (Number.isNaN(date.getTime())) return '';
     return date.toLocaleDateString(LOCALE, options ?? { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export function formatScore(value: number | null | undefined): string {
-    if (value === null || value === undefined) return '—';
+    if (value === null || value === undefined) return 'Sem nota';
     return value.toLocaleString(LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: 1 });
 }
 
