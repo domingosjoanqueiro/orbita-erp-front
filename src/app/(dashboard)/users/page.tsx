@@ -15,8 +15,7 @@ import {
   Power,
   PowerOff,
   UserRound,
-  Users as UsersIcon,
-} from 'lucide-react';
+  Users as UsersIcon, Briefcase, UserCheck, GraduationCap } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Badge } from '@/shared/components/ui/Badge/Badge';
 import { Table } from '@/shared/components/ui/Table/Table';
@@ -31,7 +30,7 @@ import { usePermission } from '@/shared/hooks/usePermission';
 import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { userService } from '@/features/identity/users/services/user.service';
 import { UserForm } from '@/features/identity/users/components/UserForm';
-import type { User, UserFilters } from '@/features/identity/users/types/user.types';
+import type { User, UserFilters, UserType } from '@/features/identity/users/types/user.types';
 import styles from './page.module.css';
 
 const formatDate = (date: string | null) => {
@@ -50,6 +49,12 @@ const StatusBadge = ({ active }: { active: boolean }) => (
 
 type ConfirmState = { isOpen: boolean; type: 'delete' | 'toggle'; user?: User };
 
+const USER_TABS: { type: UserType; label: string; icon: React.ReactNode }[] = [
+  { type: 'staff', label: 'Equipa', icon: <Briefcase size={15} /> },
+  { type: 'teacher', label: 'Professores', icon: <UserCheck size={15} /> },
+  { type: 'student', label: 'Alunos', icon: <GraduationCap size={15} /> },
+];
+
 export default function UsersPage() {
   const { showSuccess, showError } = useToast();
   const { user: currentUser } = useAuth();
@@ -63,7 +68,12 @@ export default function UsersPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [filters, setFilters] = useState<UserFilters>({ page: 1, limit: 10 });
+  const [filters, setFilters] = useState<UserFilters>({ page: 1, limit: 10, type: 'staff' });
+  const [counts, setCounts] = useState<Record<UserType, number> | null>(null);
+  const loadCounts = useCallback(() => {
+    userService.counts().then(setCounts).catch(() => setCounts(null));
+  }, []);
+  useEffect(() => { loadCounts(); }, [loadCounts]);
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearch = useDebounce(searchTerm, 400);
   const [showFilters, setShowFilters] = useState(false);
@@ -80,6 +90,7 @@ export default function UsersPage() {
       });
       setUsers(result.data);
       setTotal(result.total);
+      loadCounts();
       setTotalPages(Math.max(1, result.totalPages));
       // página vazia depois de eliminar o último da página: recua uma
       if (result.data.length === 0 && (filters.page ?? 1) > 1) {
@@ -93,7 +104,7 @@ export default function UsersPage() {
       setLoading(false);
       setLoaded(true);
     }
-  }, [filters, debouncedSearch, showError]);
+  }, [filters, debouncedSearch, showError, loadCounts]);
 
   useEffect(() => {
     loadUsers();
@@ -145,7 +156,7 @@ export default function UsersPage() {
 
   const isSelf = (user: User) => user.uuid === currentUser?.uuid;
 
-  const columns = [
+  const allColumns = [
     {
       key: 'name',
       header: 'Utilizador',
@@ -219,6 +230,8 @@ export default function UsersPage() {
     },
   ];
 
+  const columns = filters.type === 'staff' ? allColumns : allColumns.filter((column) => column.key !== 'email');
+
   const hasFilters = !!debouncedSearch || filters.isActive !== undefined;
 
   if (!loaded) {
@@ -251,9 +264,8 @@ export default function UsersPage() {
           <div>
             <h1 className={styles.title}>Utilizadores</h1>
           </div>
-          <span className={styles.totalCount}>{total} {total === 1 ? 'utilizador' : 'utilizadores'}</span>
         </div>
-        {canCreate && (
+        {canCreate && filters.type === 'staff' && (
           <div className={styles.headerActions}>
             <Button icon={<Plus size={18} />} onClick={openCreate} className={styles.createButton}>
               Novo Utilizador
@@ -262,13 +274,37 @@ export default function UsersPage() {
         )}
       </div>
 
+      <div className={styles.typeTabs} role="tablist">
+        {USER_TABS.map((tab) => (
+          <button
+            key={tab.type}
+            type="button"
+            role="tab"
+            aria-selected={filters.type === tab.type}
+            className={`${styles.typeTab} ${filters.type === tab.type ? styles.typeTabOn : ''}`}
+            onClick={() => setFilters((prev) => ({ ...prev, type: tab.type, page: 1 }))}
+          >
+            {tab.icon}
+            {tab.label}
+            {counts && <span className={styles.typeCount}>{counts[tab.type]}</span>}
+          </button>
+        ))}
+      </div>
+      {filters.type !== 'staff' && (
+        <p className={styles.typeHint}>
+          {filters.type === 'student'
+            ? 'O acesso dos alunos é criado na ficha de cada aluno.'
+            : 'O acesso dos professores é criado na ficha de cada professor.'}
+        </p>
+      )}
+
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
           <div className={styles.searchWrapper}>
             <Search size={16} className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Pesquisar por nome ou email..."
+              placeholder="Pesquisar por nome, número ou email…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}

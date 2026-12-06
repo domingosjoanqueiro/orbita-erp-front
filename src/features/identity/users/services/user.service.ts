@@ -4,7 +4,7 @@ import type {
   CreateUserDTO,
   UpdateUserDTO,
   User,
-  UserFilters,
+  UserFilters, UserType,
   UserListResult,
   UserRoleSummary,
 } from '../types/user.types';
@@ -29,6 +29,12 @@ class UserService extends ApiService {
       limit: extracted.limit || filters?.limit || 10,
       totalPages: extracted.totalPages || 1,
     };
+  }
+
+  // Quantos utilizadores há em cada separador
+  async counts(): Promise<Record<UserType, number>> {
+    const response = await this.get<unknown>(`${this.basePath}/counts`);
+    return extractApiData<Record<UserType, number>>(response);
   }
 
   async create(data: CreateUserDTO): Promise<User> {

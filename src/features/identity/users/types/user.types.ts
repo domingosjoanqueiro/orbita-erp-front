@@ -36,9 +36,13 @@ export interface UpdateUserDTO {
   phone?: string;
 }
 
+export type UserType = 'staff' | 'teacher' | 'student';
+
 export interface UserFilters {
   search?: string;
   isActive?: boolean;
+  /** equipa da escola, professores ou alunos */
+  type?: UserType;
   page?: number;
   limit?: number;
 }
