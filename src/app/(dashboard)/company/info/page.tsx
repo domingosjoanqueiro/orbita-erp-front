@@ -610,35 +610,6 @@ export default function CompanyInfoPage() {
           </div>
         </div>
 
-        {/* System Info */}
-        <div className={styles.systemInfo}>
-          <div className={styles.systemInfoHeader}>
-            <Shield size={14} />
-            <span>Informações do Sistema</span>
-          </div>
-          <div className={styles.systemInfoGrid}>
-            <div className={styles.systemInfoItem}>
-              <span className={styles.systemInfoLabel}>UUID</span>
-              <span className={styles.systemInfoValue}>{company?.uuid || '-'}</span>
-            </div>
-            <div className={styles.systemInfoItem}>
-              <span className={styles.systemInfoLabel}>ID da Escola</span>
-              <span className={styles.systemInfoValue}>{company?.id || '-'}</span>
-            </div>
-            <div className={styles.systemInfoItem}>
-              <span className={styles.systemInfoLabel}>Criado em</span>
-              <span className={styles.systemInfoValue}>
-                {company?.createdAt ? new Date(company.createdAt).toLocaleString('pt-BR') : '-'}
-              </span>
-            </div>
-            <div className={styles.systemInfoItem}>
-              <span className={styles.systemInfoLabel}>Última atualização</span>
-              <span className={styles.systemInfoValue}>
-                {company?.updatedAt ? new Date(company.updatedAt).toLocaleString('pt-BR') : '-'}
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
