@@ -212,6 +212,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className={styles.schoolCaption}>{workspace.caption}</span>
                 </div>
               </>
+            ) : variant === 'company' ? (
+              // a carregar os dados da escola: espaço reservado (não mostra a marca da plataforma)
+              <>
+                <div className={`${styles.schoolMark} ${styles.brandLoading}`} aria-hidden />
+                <div className={styles.schoolText} aria-hidden>
+                  <span className={styles.brandLoadingLine} />
+                  <span className={styles.brandLoadingLine} style={{ width: 56 }} />
+                </div>
+              </>
             ) : (
               <>
                 <div className={styles.logoIcon} aria-hidden>

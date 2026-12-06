@@ -1388,3 +1388,24 @@
   color: var(--primary);
   box-shadow: none;
 }
+
+/* Orbita: marca da escola enquanto carrega */
+.brandLoading,
+.brandLoadingLine {
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--bg-secondary), var(--bg-tertiary));
+  background-size: 200% 100%;
+  animation: brandShimmer 1.4s linear infinite;
+}
+
+.brandLoadingLine {
+  display: block;
+  width: 110px;
+  height: 10px;
+  margin: 3px 0;
+  border-radius: 6px;
+}
+
+@keyframes brandShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
