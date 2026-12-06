@@ -32,6 +32,8 @@ import {
   type NavAccess,
   type ShellVariant,
 } from '../navigation';
+import { Modal } from '@/shared/components/ui/Modal/Modal';
+import { CompanyInfoView } from '@/features/identity/companies/components/CompanyInfoView';
 import styles from './Header.module.css';
 
 export interface HeaderUser {
@@ -75,6 +77,7 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isCompanyOpen, setIsCompanyOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -194,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
     ]
     : [
       { icon: <LayoutDashboard size={16} />, label: 'Dashboard', href: '/dashboard' },
-      ...(!access.isTeacher ? [{ icon: <Building2 size={16} />, label: 'Dados da escola', href: '/company/info' }] : []),
+      ...(!access.isTeacher ? [{ icon: <Building2 size={16} />, label: 'Dados da escola', href: '/company/info', modal: true }] : []),
       { icon: <KeyRound size={16} />, label: 'Alterar senha', href: '/change-password' },
     ];
 
@@ -360,7 +363,18 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
                 </div>
                 <hr className={styles.dropdownDivider} />
 
-                {menuItems.map((item) => (
+                {menuItems.map((item) => 'modal' in item && item.modal ? (
+                  <button
+                    key={item.href}
+                    type="button"
+                    className={styles.dropdownItem}
+                    onClick={() => { setIsUserMenuOpen(false); setIsCompanyOpen(true); }}
+                    role="menuitem"
+                  >
+                    {item.icon}
+                    {item.label}
+                  </button>
+                ) : (
                   <Link
                     key={item.href}
                     href={item.href}
@@ -455,6 +469,11 @@ export const Header: React.FC<HeaderProps> = ({ variant, access, user, onMenuCli
         confirmText="Sair"
         cancelText="Cancelar"
       />
+      {variant !== 'platform' && (
+        <Modal isOpen={isCompanyOpen} onClose={() => setIsCompanyOpen(false)} title="Dados da escola" size="xl">
+          {isCompanyOpen && <CompanyInfoView embedded />}
+        </Modal>
+      )}
     </>
   );
 };
