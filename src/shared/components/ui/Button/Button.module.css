@@ -156,3 +156,35 @@
   outline: none;
   box-shadow: 0 0 0 3px var(--primary-ring);
 }
+
+/* Variantes que faltavam (ficavam com o aspeto por defeito do navegador: botão branco) */
+.success {
+  background-color: #059669;
+  color: #fff;
+  border: 1px solid transparent;
+}
+
+.success:hover:not(:disabled) {
+  background-color: #047857;
+}
+
+.warning {
+  background-color: #D97706;
+  color: #fff;
+  border: 1px solid transparent;
+}
+
+.warning:hover:not(:disabled) {
+  background-color: #B45309;
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.tertiary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}

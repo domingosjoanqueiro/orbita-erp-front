@@ -22,6 +22,7 @@ export const Modal: React.FC<ModalProps> = ({
   showCloseButton = true,
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -31,7 +32,9 @@ export const Modal: React.FC<ModalProps> = ({
     };
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+      // Só fecha ao clicar no fundo desta janela. Cliques noutras janelas por cima
+      // (confirmações abertas em portal) não a podem fechar.
+      if (event.target === overlayRef.current) {
         onClose();
       }
     };
@@ -52,7 +55,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className={styles.overlay}>
+    <div ref={overlayRef} className={styles.overlay}>
       <div ref={modalRef} className={`${styles.modal} ${styles[size]}`}>
         <div className={styles.header}>
           {title && <h2 className={styles.title}>{title}</h2>}
