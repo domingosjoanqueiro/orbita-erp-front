@@ -809,3 +809,11 @@
     border-radius: 50%;
   }
 }
+
+/* Orbita: iniciais com cor sólida suave (sem gradiente) */
+.avatar,
+.dropdownAvatar {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-primary));
+  color: var(--primary);
+  box-shadow: none;
+}

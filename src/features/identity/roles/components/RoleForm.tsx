@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -22,20 +22,19 @@ import { useLoading } from '@/shared/contexts/LoadingContext';
 import { roleService } from '../services/role.service';
 import type { Role } from '../types/role.types';
 import type { Permission } from '@/features/identity/permissions/types/permission.types';
+import { useAuth } from '@/shared/contexts/AuthContext';
+import { permissionModule, resolveCompanyModules } from '@/shared/constants/company-modules';
 import styles from './RoleForm.module.css';
 
 // Nomes dos grupos de permissões em português
 const MODULE_LABELS: Record<string, string> = {
-  Academic: 'Académico',
-  'Academic Years': 'Anos letivos',
-  Companies: 'Escola',
-  Finance: 'Financeiro',
-  HR: 'Recursos Humanos',
-  Permissions: 'Permissões',
-  Roles: 'Perfis de acesso',
-  Users: 'Utilizadores',
-  geral: 'Geral',
+  school: 'Escola',
+  assessment: 'Avaliação',
+  finance: 'Financeiro',
+  hr: 'Recursos Humanos',
+  admin: 'Administração',
 };
+const GROUP_ORDER = ['school', 'assessment', 'finance', 'hr', 'admin'];
 
 interface RoleFormProps {
   role?: Role | null;
@@ -63,11 +62,19 @@ type RoleFormData = z.infer<typeof roleSchema>;
 
 export const RoleForm: React.FC<RoleFormProps> = ({
   role,
-  permissions = [],
+  permissions: allPermissions = [],
   onSuccess,
   onCancel,
 }) => {
   const isEditing = !!role;
+  const { user } = useAuth();
+  const activeModules = resolveCompanyModules(user?.company?.modules);
+  // Só as permissões dos módulos que a escola usa (e as de administração)
+  const modulesKey = activeModules.join(",");
+  const permissions = useMemo(() => allPermissions.filter(perm => {
+    const module = permissionModule(perm.code);
+    return module !== 'obsolete' && (module === null || modulesKey.split(",").includes(module));
+  }), [allPermissions, modulesKey]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
   const [searchTerm, setSearchTerm] = useState('');
@@ -98,7 +105,7 @@ export const RoleForm: React.FC<RoleFormProps> = ({
 
   // Agrupar permissões por módulo
   const groupedPermissions = permissions.reduce((acc, perm) => {
-    const moduleName = perm.module || 'geral';
+    const moduleName = (permissionModule(perm.code) as string | null) ?? 'admin';
     if (!acc[moduleName]) {
       acc[moduleName] = [];
     }
@@ -107,7 +114,9 @@ export const RoleForm: React.FC<RoleFormProps> = ({
   }, {} as Record<string, Permission[]>);
 
   // Filtrar grupos pela busca
-  const filteredGroups = Object.entries(groupedPermissions).reduce((acc, [module, perms]) => {
+  const filteredGroups = Object.entries(groupedPermissions)
+    .sort(([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b))
+    .reduce((acc, [module, perms]) => {
     const filtered = perms.filter(perm =>
       perm.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (perm.code || '').toLowerCase().includes(searchTerm.toLowerCase())
@@ -290,7 +299,8 @@ export const RoleForm: React.FC<RoleFormProps> = ({
     onSubmit(data);
   };
 
-  const totalSelected = (watchedPermissionIds || []).length;
+  const visibleIds = new Set(permissions.map(p => String(p.id)));
+  const totalSelected = (watchedPermissionIds || []).filter(id => visibleIds.has(String(id))).length;
   const totalPermissions = permissions.length;
 
   return (

@@ -180,7 +180,7 @@ const companyNav: NavConfig = {
           permissions: ACADEMIC_SETUP_STEPS.flatMap((s) => s.permissions),
           matches: ACADEMIC_SETUP_STEPS.map((s) => s.href),
         },
-        { icon: <Building2 size={18} />, label: 'Dados da Escola', href: '/company/info', hideForTeacher: true },
+        { icon: <Building2 size={18} />, label: 'Dados da Escola', href: '/company/info', hideForTeacher: true, hideInSidebar: true },
         { icon: <UserCircle size={18} />, label: 'Utilizadores', href: '/users', permissions: ['users.read'] },
         { icon: <Shield size={18} />, label: 'Perfis de acesso', href: '/roles', permissions: ['roles.read'] },
       ],

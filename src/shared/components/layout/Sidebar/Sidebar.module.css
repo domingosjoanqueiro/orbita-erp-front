@@ -1380,3 +1380,11 @@
 [data-theme="dark"] .navItem.active {
   font-weight: 500;
 }
+
+/* Orbita: iniciais com cor sólida suave (sem gradiente) */
+.schoolMark,
+.profileAvatar {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-primary));
+  color: var(--primary);
+  box-shadow: none;
+}

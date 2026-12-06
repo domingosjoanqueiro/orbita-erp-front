@@ -35,3 +35,38 @@ export function resolveCompanyModules(raw: unknown): CompanyModule[] {
   const normalized = new Set((value as unknown[]).map((m) => LEGACY[String(m)] ?? String(m)));
   return COMPANY_MODULES.filter((module) => normalized.has(module));
 }
+
+// Prefixo do código da permissão → módulo que a escola tem de ter ativo
+const PERMISSION_MODULES: Record<string, CompanyModule> = {
+  'academic-years': 'school',
+  grades: 'school',
+  classes: 'school',
+  students: 'school',
+  enrollments: 'school',
+  subjects: 'school',
+  gradeSubjects: 'school',
+  teachers: 'school',
+  teacherAssignments: 'school',
+  attendance: 'school',
+  schedules: 'school',
+  programAcademicSettings: 'assessment',
+  assessmentRules: 'assessment',
+  assessmentScores: 'assessment',
+  assessmentSubmissions: 'assessment',
+  gradebooks: 'assessment',
+  reportCards: 'assessment',
+  classRankings: 'assessment',
+  academicTranscripts: 'assessment',
+  finance: 'finance',
+  hr: 'hr',
+};
+
+// Permissões de funcionalidades que já não existem
+const OBSOLETE_PERMISSIONS = new Set<string>();
+
+/** Módulo da permissão; null = administração (sempre disponível); 'obsolete' = esconder. */
+export function permissionModule(code: string | null | undefined): CompanyModule | null | 'obsolete' {
+  const prefix = String(code ?? '').split('.')[0];
+  if (OBSOLETE_PERMISSIONS.has(prefix)) return 'obsolete';
+  return PERMISSION_MODULES[prefix] ?? null;
+}
