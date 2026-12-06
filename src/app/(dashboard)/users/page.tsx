@@ -31,6 +31,8 @@ import { getApiErrorMessage } from '@/shared/utils/api.utils';
 import { userService } from '@/features/identity/users/services/user.service';
 import { UserForm } from '@/features/identity/users/components/UserForm';
 import type { User, UserFilters, UserType } from '@/features/identity/users/types/user.types';
+import { Person } from '@/features/finance/components/FinancePageKit';
+import finance from '@/features/finance/components/finance.module.css';
 import styles from './page.module.css';
 
 const formatDate = (date: string | null) => {
@@ -161,20 +163,10 @@ export default function UsersPage() {
       key: 'name',
       header: 'Utilizador',
       render: (item: User) => (
-        <div className={styles.subjectCell}>
-          <div className={styles.subjectIcon}>
-            <span className={styles.avatarInitials}>
-              {`${item.firstName.charAt(0)}${item.lastName.charAt(0)}`.toUpperCase()}
-            </span>
-          </div>
-          <div className={styles.userMeta}>
-            <span className={styles.subjectName}>
-              {item.firstName} {item.lastName}
-              {isSelf(item) && <span className={styles.userSub}> (a sua conta)</span>}
-            </span>
-            <span className={styles.userSub}>@{item.username}</span>
-          </div>
-        </div>
+        <Person
+          name={`${item.firstName} ${item.lastName}`.trim()}
+          sub={isSelf(item) ? `@${item.username} · a sua conta` : `@${item.username}`}
+        />
       ),
     },
     {

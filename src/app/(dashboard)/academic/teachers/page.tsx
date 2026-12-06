@@ -44,6 +44,8 @@ import { teacherService } from '@/features/academic/teachers/services/teacher.se
 import { TeacherForm } from '@/features/academic/teachers/components/TeacherForm';
 import { TeacherDetails } from '@/features/academic/teachers/components/TeacherDetails';
 import type { TeacherWithUser, TeacherFilters } from '@/features/academic/teachers/types/teacher.types';
+import { Person } from '@/features/finance/components/FinancePageKit';
+import finance from '@/features/finance/components/finance.module.css';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -240,18 +242,7 @@ export default function TeachersPage() {
       key: 'name',
       header: 'Professor',
       render: (item: TeacherWithUser) => (
-        <div className={styles.teacherCell}>
-          <div className={styles.teacherIcon}>
-            <User size={16} />
-          </div>
-          <div>
-            <div className={styles.teacherName}>{item.fullName}</div>
-            <div className={styles.teacherNumber}>
-              <FileText size={12} />
-              {item.teacherNumber}
-            </div>
-          </div>
-        </div>
+        <Person name={item.fullName} sub={`Nº ${item.teacherNumber}`} />
       ),
     },
     {

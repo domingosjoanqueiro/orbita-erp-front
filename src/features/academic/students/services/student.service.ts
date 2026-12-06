@@ -20,6 +20,12 @@ class StudentService extends ApiService {
     super('company');
   }
 
+  // Quantos alunos há em cada estado
+  async counts(): Promise<Record<string, number>> {
+    const response = await this.get<any>(`${this.basePath}/counts`);
+    return response?.data ?? response ?? {};
+  }
+
   async getAll(filters?: StudentFilters): Promise<{
     data: StudentWithUser[];
     total: number;

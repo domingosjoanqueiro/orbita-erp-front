@@ -74,3 +74,30 @@ tbody tr:hover {
 .table tbody tr:hover {
   background: var(--bg-secondary);
 }
+
+/* Orbita: padrão único das tabelas (igual aos relatórios) */
+.tableWrapper {
+  border-radius: 16px;
+  background: var(--bg-primary);
+}
+
+.header {
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.cell {
+  padding: 12px 16px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-hover);
+}

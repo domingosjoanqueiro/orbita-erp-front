@@ -45,6 +45,8 @@ import { studentService } from '@/features/academic/students/services/student.se
 import { StudentForm } from '@/features/academic/students/components/StudentForm';
 import { StudentDetails } from '@/features/academic/students/components/StudentDetails';
 import type { StudentWithUser, StudentFilters } from '@/features/academic/students/types/student.types';
+import { Person } from '@/features/finance/components/FinancePageKit';
+import finance from '@/features/finance/components/finance.module.css';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -84,6 +86,15 @@ const getGenderBadge = (gender: string) => {
     );
 };
 
+// Separadores por estado; os que estão vazios não aparecem (exceto Ativos)
+const STATUS_TABS: { status: NonNullable<StudentFilters['studentStatus']>; label: string }[] = [
+    { status: 'ACTIVE', label: 'Ativos' },
+    { status: 'GRADUATED', label: 'Concluíram' },
+    { status: 'TRANSFERRED', label: 'Transferidos' },
+    { status: 'SUSPENDED', label: 'Suspensos' },
+    { status: 'INACTIVE', label: 'Inativos' },
+];
+
 export default function StudentsPage() {
     const { startLoading, stopLoading, isLoading } = useLoading();
     const { showSuccess, showError } = useToast();
@@ -100,7 +111,12 @@ export default function StudentsPage() {
     const [filters, setFilters] = useState<StudentFilters>({
         page: 1,
         limit: 10,
+        studentStatus: 'ACTIVE',
     });
+    const [counts, setCounts] = useState<Record<string, number> | null>(null);
+    const loadCounts = useCallback(() => {
+        studentService.counts().then(setCounts).catch(() => setCounts(null));
+    }, []);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingStudent, setEditingStudent] = useState<StudentWithUser | null>(null);
     const [detailsStudent, setDetailsStudent] = useState<StudentWithUser | null>(null);
@@ -138,6 +154,7 @@ export default function StudentsPage() {
             const list = response.data.map(s => ({ ...s, isActive: isActiveBoolean(s.isActive) }));
             setStudents(list);
             setTotal(response.total);
+            loadCounts();
             setTotalPages(Math.max(1, response.totalPages));
             // página vazia depois de eliminar o último da página: recua uma
             if (list.length === 0 && (filters.page ?? 1) > 1) {
@@ -259,27 +276,15 @@ export default function StudentsPage() {
             key: 'name',
             header: 'Aluno',
             render: (item: StudentWithUser) => (
-                <div className={styles.studentCell}>
-                    <div className={styles.studentIcon}>
-                        <User size={16} />
-                    </div>
-                    <div>
-                        <div className={styles.studentName}>{item.fullName}</div>
-                        <div className={styles.studentNumber}>
-                            <FileText size={12} />
-                            {item.studentNumber}
-                        </div>
-                    </div>
-                </div>
+                <Person name={item.fullName} sub={`Nº ${item.studentNumber}`} />
             ),
         },
         {
             key: 'class',
             header: 'Turma',
             render: (item: StudentWithUser) => (
-                <div className={styles.classCell}>
-                    <GraduationCap size={14} />
-                    <span>{item.currentEnrollment ? `${item.currentEnrollment.grade?.name} · Turma ${item.currentEnrollment.class?.name}` : 'Sem matrícula ativa'}</span>
+                <div>
+                    <span>{item.currentEnrollment ? `${item.currentEnrollment.grade?.name} · Turma ${item.currentEnrollment.class?.name}` : <span className={finance.cellSub}>Sem matrícula ativa</span>}</span>
                 </div>
             ),
         },
@@ -547,7 +552,6 @@ export default function StudentsPage() {
                     <div>
                         <h1 className={styles.title}>Alunos</h1>
                     </div>
-                    <span className={styles.totalCount}>{total} alunos</span>
                 </div>
                 {canCreate && (
                     <div className={styles.headerActions}>
@@ -559,6 +563,22 @@ export default function StudentsPage() {
             </div>
 
             {/* Toolbar */}
+            <div className={styles.typeTabs} role="tablist">
+                {STATUS_TABS.filter(tab => tab.status === 'ACTIVE' || (counts?.[tab.status] ?? 0) > 0 || filters.studentStatus === tab.status).map(tab => (
+                    <button
+                        key={tab.status}
+                        type="button"
+                        role="tab"
+                        aria-selected={filters.studentStatus === tab.status}
+                        className={`${styles.typeTab} ${filters.studentStatus === tab.status ? styles.typeTabOn : ''}`}
+                        onClick={() => setFilters(prev => ({ ...prev, studentStatus: tab.status, page: 1 }))}
+                    >
+                        {tab.label}
+                        {counts && <span className={styles.typeCount}>{counts[tab.status] ?? 0}</span>}
+                    </button>
+                ))}
+            </div>
+
             <div className={styles.toolbar}>
                 <div className={styles.toolbarLeft}>
                     <div className={styles.searchWrapper}>

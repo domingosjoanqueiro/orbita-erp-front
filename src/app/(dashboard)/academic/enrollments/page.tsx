@@ -38,6 +38,8 @@ import { studentService } from '@/features/academic/students/services/student.se
 import type { Enrollment, EnrollmentFilters } from '@/features/academic/enrollments/types/enrollment.types';
 import type { Class } from '@/features/academic/students/types/student.types';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
+import { Person } from '@/features/finance/components/FinancePageKit';
+import finance from '@/features/finance/components/finance.module.css';
 import styles from './page.module.css';
 
 type ViewMode = 'cards' | 'table';
@@ -206,26 +208,19 @@ export default function EnrollmentsPage() {
       key: 'student',
       header: 'Aluno',
       render: (item: Enrollment) => (
-        <div className={styles.studentCell}>
-          <User size={14} />
-          <div>
-            <div className={styles.studentName}>{item.studentName || ''}</div>
-            <div className={styles.studentNumber}>{item.student?.studentNumber || ''}</div>
-          </div>
-        </div>
+        <Person name={item.studentName || ''} sub={item.student?.studentNumber ? `Nº ${item.student.studentNumber}` : undefined} />
       ),
     },
     {
       key: 'enrollment',
       header: 'Matrícula',
       render: (item: Enrollment) => (
-        <div className={styles.enrollmentCell}>
-          <GraduationCap size={14} />
+        <div>
           <div>
             <div className={styles.enrollmentNumber}>{item.enrollmentNumber}</div>
-            <div className={styles.enrollmentClass}>
-              Turma: {item.className || '-'} - {item.gradeName || '-'}
-            </div>
+            <span className={finance.cellSub}>
+              {item.gradeName || '—'} · Turma {item.className || '—'}
+            </span>
           </div>
         </div>
       ),
@@ -237,7 +232,7 @@ export default function EnrollmentsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: 'Estado',
       render: (item: Enrollment) => getStatusBadge(item.isActive),
     },
     {

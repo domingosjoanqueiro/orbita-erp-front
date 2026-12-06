@@ -473,7 +473,7 @@ export default function GradeSubjectsPage() {
         },
         {
             key: 'status',
-            header: 'Status',
+            header: 'Estado',
             render: (item: GradeSubjectWithDetails) => getStatusBadge(item.isActive),
         },
         {

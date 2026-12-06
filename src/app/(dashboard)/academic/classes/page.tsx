@@ -257,7 +257,7 @@ export default function ClassesPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: 'Estado',
       render: (item: ClassWithDetails) => getStatusBadge(item.isActive),
     },
     {
@@ -428,7 +428,7 @@ export default function ClassesPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Turmas</h1>
+            <h1 className={styles.title}>Turmas</h1>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -452,7 +452,7 @@ export default function ClassesPage() {
             <Users size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Turmas</h1>
+            <h1 className={styles.title}>Turmas</h1>
           </div>
           <span className={styles.totalCount}>{total} turmas</span>
         </div>

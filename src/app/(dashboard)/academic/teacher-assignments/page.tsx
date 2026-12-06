@@ -255,7 +255,7 @@ export default function TeacherAssignmentsPage() {
         },
         {
             key: 'status',
-            header: 'Status',
+            header: 'Estado',
             render: (item: TeacherAssignment) => getStatusBadge(item.isActive),
         },
         {
@@ -437,7 +437,7 @@ export default function TeacherAssignmentsPage() {
             <div className={styles.page}>
                 <div className={styles.header}>
                     <div>
-                        <h1 className={styles.title}>Atribuições de Professores</h1>
+                        <h1 className={styles.title}>Atribuições de Professores</h1>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -461,7 +461,7 @@ export default function TeacherAssignmentsPage() {
                         <BookOpen size={24} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Atribuições de Professores</h1>
+                        <h1 className={styles.title}>Atribuições de Professores</h1>
                     </div>
                     <span className={styles.totalCount}>{total} atribuições</span>
                 </div>

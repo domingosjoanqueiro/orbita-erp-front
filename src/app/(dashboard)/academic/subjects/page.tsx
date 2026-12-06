@@ -206,7 +206,7 @@ export default function SubjectsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: 'Estado',
       render: (item: Subject) => getStatusBadge(item.isActive),
     },
     {
@@ -356,7 +356,7 @@ export default function SubjectsPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Disciplinas</h1>
+            <h1 className={styles.title}>Disciplinas</h1>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -380,7 +380,7 @@ export default function SubjectsPage() {
             <BookOpen size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Disciplinas</h1>
+            <h1 className={styles.title}>Disciplinas</h1>
           </div>
           <span className={styles.totalCount}>{total} disciplinas</span>
         </div>
