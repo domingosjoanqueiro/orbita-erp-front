@@ -399,7 +399,8 @@ export function CompanyInfoView({ embedded = false }: { embedded?: boolean }) {
                   <Input
                     value={formData?.name || ''}
                     onChange={(e) => handleInputChange('name', e.target.value)}
-                    disabled={!isEditing}
+                    disabled
+                    title="Só a plataforma pode alterar o nome da escola"
                     placeholder="Introduza o nome da escola"
                     className={styles.fieldInput}
                     fullWidth
@@ -410,7 +411,8 @@ export function CompanyInfoView({ embedded = false }: { embedded?: boolean }) {
                   <Input
                     value={formData?.legalName || ''}
                     onChange={(e) => handleInputChange('legalName', e.target.value)}
-                    disabled={!isEditing}
+                    disabled
+                    title="Só a plataforma pode alterar o nome legal"
                     placeholder="Introduza o nome legal"
                     className={styles.fieldInput}
                     fullWidth
