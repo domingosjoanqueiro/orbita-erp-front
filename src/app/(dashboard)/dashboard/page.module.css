@@ -241,7 +241,7 @@
 }
 
 .achievementPercent {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -569,7 +569,7 @@
 
 .title {
   font-size: 1.4286rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -802,7 +802,7 @@
 
 .heroDate {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
   opacity: 0.8;
   text-transform: capitalize;
@@ -811,7 +811,7 @@
 .heroTitle {
   margin: 4px 0 2px;
   font-size: 1.875rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: #fff;
 }
@@ -912,7 +912,7 @@
   align-items: center;
   gap: 3px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary);
   text-decoration: none;
 }
@@ -967,7 +967,7 @@
 
 .actionLabel {
   font-size: 0.8438rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
 }
 
@@ -1010,12 +1010,12 @@
 
 .eventDate strong {
   font-size: 1.125rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .eventDate small {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
 }
 
@@ -1035,7 +1035,7 @@
 .eventText strong,
 .activityText strong {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;

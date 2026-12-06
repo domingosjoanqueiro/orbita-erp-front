@@ -256,7 +256,7 @@
 
 .workloadInputLabel {
   font-size: 0.8929rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -409,7 +409,7 @@
 
 .subjectName {
   font-size: 0.9286rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -566,7 +566,7 @@
 
 .footerInfo span {
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .footerActions {
@@ -938,7 +938,7 @@
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .badgeWarning {
@@ -947,7 +947,7 @@
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .badgeInfo {
@@ -956,13 +956,13 @@
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Destaque para o total de horas */
 .totalHours {
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.1em;
 }
 

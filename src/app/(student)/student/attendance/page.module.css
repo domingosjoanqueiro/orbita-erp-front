@@ -20,7 +20,7 @@
 
 .summaryText strong {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .counters {
@@ -40,13 +40,13 @@
 
 .counter strong {
   font-size: 1.25rem;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.1;
 }
 
 .counter span {
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.9;
 }
 
@@ -71,7 +71,7 @@
 
 .subjectName {
   font-size: 0.9286rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -96,7 +96,7 @@
 .dayLabel {
   padding: 0 4px;
   font-size: 0.8214rem;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--sp-text-3);

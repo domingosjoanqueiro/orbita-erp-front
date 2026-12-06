@@ -132,7 +132,7 @@
 
 .progressStep.current .progressStepLabel {
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ============================================================
@@ -330,7 +330,7 @@
 
 .accessRoleName {
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -799,7 +799,7 @@
   color: var(--text-tertiary);
   box-shadow: none;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Número da etapa no lugar do ícone */
@@ -815,7 +815,7 @@
   display: flex;
   flex-direction: column;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   color: var(--text-secondary);
   white-space: normal;
@@ -826,7 +826,7 @@
 .form > .progressContainer .progressStepLabel::before {
   content: "Etapa " counter(orbitaStep);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-tertiary);
@@ -873,7 +873,7 @@
 
 .form > .progressContainer .progressStep.current .progressStepLabel {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .form > .progressContainer .progressStep.current .progressStepLabel::before {

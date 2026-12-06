@@ -63,7 +63,7 @@
 
 .totalCount {
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
     padding: 4px 14px;
     background: var(--bg-secondary);
@@ -83,7 +83,7 @@
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
     border: none;
     padding: 0.5rem 1.25rem;
-    font-weight: 600;
+    font-weight: 500;
     transition: all var(--transition-base);
 }
 
@@ -247,7 +247,7 @@
 
 .filterLabel {
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -342,7 +342,7 @@
 
 .itemName {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
     margin: 0;
 }
@@ -419,7 +419,7 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .infoValue {
@@ -484,7 +484,7 @@
 
 .tableContainer :global(th) {
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -1229,7 +1229,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lastUpdate {

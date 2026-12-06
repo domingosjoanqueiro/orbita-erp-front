@@ -318,14 +318,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   flex-shrink: 0;
 }
 
 .companyName {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -926,7 +926,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lastUpdate {
@@ -1034,7 +1034,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 0.71875rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 11%, transparent);

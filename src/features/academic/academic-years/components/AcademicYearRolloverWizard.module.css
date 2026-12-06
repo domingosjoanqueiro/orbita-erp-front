@@ -22,7 +22,7 @@
     gap: 6px;
     flex-shrink: 0;
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-tertiary);
 }
 
@@ -35,7 +35,7 @@
     justify-content: center;
     border: 2px solid var(--border-color);
     background: var(--bg-primary);
-    font-weight: 650;
+    font-weight: 500;
 }
 
 .step.done .stepNumber {
@@ -160,7 +160,7 @@
 .statValue {
     display: block;
     font-size: 1.35rem;
-    font-weight: 650;
+    font-weight: 600;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
 }
@@ -222,14 +222,14 @@
     justify-content: center;
     flex-shrink: 0;
     color: #FFFFFF;
-    font-weight: 650;
+    font-weight: 500;
     line-height: 1;
     background: linear-gradient(135deg, #8B5CF6, #6D28D9);
 }
 
 .classBadgeSmall {
     font-size: 0.7143rem;
-    font-weight: 600;
+    font-weight: 500;
     opacity: 0.85;
     margin-bottom: 2px;
 }
@@ -242,7 +242,7 @@
 }
 
 .className {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.9286rem;
     color: var(--text-primary);
 }
@@ -259,7 +259,7 @@
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 0.7857rem;
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
 }
 
@@ -271,7 +271,7 @@
     background: none;
     color: var(--primary);
     font-size: 0.8929rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     padding: 0;
 }
@@ -368,7 +368,7 @@
 .successTitle {
     margin: 0;
     font-size: 1.15rem;
-    font-weight: 650;
+    font-weight: 600;
     color: var(--text-primary);
 }
 

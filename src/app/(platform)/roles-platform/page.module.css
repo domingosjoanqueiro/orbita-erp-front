@@ -317,7 +317,7 @@
 
 .roleName {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -880,7 +880,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lastUpdate {

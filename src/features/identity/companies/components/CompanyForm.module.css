@@ -263,7 +263,7 @@
 /* === Orbita: secções de formulário === */
 .sectionTitle {
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--text-tertiary);
@@ -358,7 +358,7 @@
 
 .moduleText strong {
   font-size: 0.9375rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .moduleText small {
@@ -386,7 +386,7 @@
 
 .moduleFixedTag {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   padding: 3px 9px;
   border-radius: 999px;
   color: var(--primary);
@@ -412,13 +412,13 @@
 
 .moduleNeeds {
   color: #D97706 !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .modulesError {
   margin: 0;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #DC2626;
 }
 
@@ -440,7 +440,7 @@
   border-radius: 9px;
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
   color: var(--text-secondary);
   background: transparent;
@@ -458,7 +458,7 @@
   align-items: flex-end;
   flex-shrink: 0;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
 }

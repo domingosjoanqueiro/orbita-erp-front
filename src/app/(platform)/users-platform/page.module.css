@@ -312,14 +312,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   flex-shrink: 0;
 }
 
 .userName {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
 }
@@ -879,7 +879,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lastUpdate {

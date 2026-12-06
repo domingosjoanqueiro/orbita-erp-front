@@ -257,7 +257,7 @@
   align-items: center;
   gap: 3px;
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   transition: all 0.3s ease;
@@ -291,7 +291,7 @@
 }
 
 .trendValue {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trendLabel {
@@ -453,7 +453,7 @@
 
 .value {
   font-size: 1.7143rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 

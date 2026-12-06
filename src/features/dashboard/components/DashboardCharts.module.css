@@ -62,7 +62,7 @@
 
 .emptyAction {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary);
   text-decoration: none;
 }
@@ -75,4 +75,48 @@
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* resumo das notas: média grande + anel de aprovação */
+.gradeSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  background: var(--bg-secondary);
+}
+
+.average {
+  display: flex;
+  flex-direction: column;
+}
+
+.averageValue {
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.averageLabel {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.averageLabel small {
+  color: var(--text-tertiary);
+}
+
+.sectionLabel {
+  margin: 20px 0 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
 }

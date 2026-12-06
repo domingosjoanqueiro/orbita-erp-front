@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, ChevronRight, Minus } from 'lucide-react';
 import styles from './dashboard.module.css';
@@ -197,6 +197,7 @@ export const MonthColumns: React.FC<{
 }> = ({ data, series, format, compact = v => v.toLocaleString('pt-PT'), footer }) => {
     const [hover, setHover] = useState<number | null>(null);
     const [table, setTable] = useState(false);
+    const gid = useId().replace(/:/g, '');
     const width = 720;
     const height = 230;
     const pad = { top: 10, right: 6, bottom: 26, left: 50 };
@@ -208,14 +209,14 @@ export const MonthColumns: React.FC<{
     const ticks = [0, 0.5, 1].map(f => f * max);
     const band = innerW / Math.max(1, data.length);
     const n = series.length;
-    const barW = Math.max(4, Math.min(n > 1 ? 16 : 24, (band - 12 - (n - 1) * 2) / n));
+    const barW = Math.max(4, Math.min(n > 1 ? 18 : 32, (band - 12 - (n - 1) * 2) / n));
     const y = (value: number) => pad.top + innerH - (value / max) * innerH;
     const colors = ['var(--series-1)', 'var(--series-2)'];
     const bar = (x: number, value: number) => {
         const top = y(value);
         const h = pad.top + innerH - top;
         if (h <= 0) return '';
-        const r = Math.min(4, h, barW / 2);
+        const r = Math.min(8, h, barW / 2);
         return `M${x},${pad.top + innerH} V${top + r} Q${x},${top} ${x + r},${top} H${x + barW - r} Q${x + barW},${top} ${x + barW},${top + r} V${pad.top + innerH} Z`;
     };
 
@@ -266,6 +267,14 @@ export const MonthColumns: React.FC<{
             ) : (
                 <>
                     <svg viewBox={`0 0 ${width} ${height}`} className={styles.chartSvg} role="img" aria-label={`${series.join(' e ')} por mês`} onMouseLeave={() => setHover(null)}>
+                        <defs>
+                            {colors.map((color, i) => (
+                                <linearGradient key={i} id={`${gid}-g${i}`} x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stopColor={i === 0 ? '#818CF8' : color} />
+                                    <stop offset="100%" stopColor={color} stopOpacity={0.85} />
+                                </linearGradient>
+                            ))}
+                        </defs>
                         {ticks.map(tick => (
                             <g key={tick}>
                                 <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke="var(--border-color)" strokeDasharray={tick === 0 ? undefined : '3 5'} />
@@ -281,7 +290,7 @@ export const MonthColumns: React.FC<{
                                 <g key={point.month}>
                                     {hover === index && <rect x={pad.left + index * band + 2} y={pad.top} width={band - 4} height={innerH} rx={6} fill="var(--bg-hover)" />}
                                     {point.values.map((value, s) => (
-                                        <path key={s} d={bar(x0 + s * (barW + 2), value)} fill={colors[s]} />
+                                        <path key={s} d={bar(x0 + s * (barW + 2), value)} fill={`url(#${gid}-g${s})`} />
                                     ))}
                                     <text x={pad.left + index * band + band / 2} y={height - 7} textAnchor="middle" fontSize={11} fill="var(--text-secondary)">
                                         {monthLabel(point.month).short}
@@ -318,6 +327,140 @@ export const MonthColumns: React.FC<{
                     )}
                 </>
             )}
+        </div>
+    );
+};
+
+/* ---------- Gráficos modernos (anel, anel de progresso, colunas) ---------- */
+
+export type Slice = { label: string; value: number; color: string };
+
+const pct = (value: number, total: number) => (total ? Math.round((value / total) * 100) : 0);
+
+// Anel com o total ao centro e legenda ao lado
+export const Donut: React.FC<{ slices: Slice[]; centerLabel: string; size?: number }> = ({ slices, centerLabel, size = 132 }) => {
+    const [hover, setHover] = useState<number | null>(null);
+    const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+    const stroke = 16;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const parts = slices.filter(slice => slice.value > 0).length;
+    const gap = parts > 1 ? 3 : 0;
+    let offset = 0;
+    const active = hover !== null ? slices[hover] : null;
+    return (
+        <div className={styles.donut}>
+            <div className={styles.donutChart} style={{ width: size, height: size }}>
+                <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={slices.map(s => `${s.label} ${s.value}`).join(', ')}>
+                    <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--bg-secondary)" strokeWidth={stroke} />
+                    {total > 0 &&
+                        slices.map((slice, index) => {
+                            const len = (slice.value / total) * c;
+                            const start = offset;
+                            offset += len;
+                            if (slice.value <= 0) return null;
+                            return (
+                                <circle
+                                    key={slice.label}
+                                    cx={size / 2}
+                                    cy={size / 2}
+                                    r={r}
+                                    fill="none"
+                                    stroke={slice.color}
+                                    strokeWidth={hover === index ? stroke + 3 : stroke}
+                                    strokeDasharray={`${Math.max(0.01, len - gap)} ${c}`}
+                                    strokeDashoffset={-start}
+                                    transform={`rotate(-90 ${size / 2} ${size / 2})`}
+                                    className={styles.donutSeg}
+                                    onMouseEnter={() => setHover(index)}
+                                    onMouseLeave={() => setHover(null)}
+                                />
+                            );
+                        })}
+                </svg>
+                <div className={styles.donutCenter}>
+                    <strong>{active ? active.value : total}</strong>
+                    <span>{active ? active.label : centerLabel}</span>
+                </div>
+            </div>
+            <ul className={styles.legend}>
+                {slices.map((slice, index) => (
+                    <li
+                        key={slice.label}
+                        onMouseEnter={() => setHover(index)}
+                        onMouseLeave={() => setHover(null)}
+                        className={hover === index ? styles.legendOn : ''}
+                    >
+                        <span className={styles.legendDot} style={{ background: slice.color }} />
+                        <span className={styles.legendLabel}>{slice.label}</span>
+                        <span className={styles.legendValue}>{slice.value}</span>
+                        <span className={styles.legendPct}>{pct(slice.value, total)}%</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
+
+// Anel de progresso (0–100) com o valor ao centro
+export const RingStat: React.FC<{ value: number | null; label: string; hint?: string; color?: string; size?: number }> = ({
+    value,
+    label,
+    hint,
+    color = '#10B981',
+    size = 72,
+}) => {
+    const stroke = 8;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const v = Math.max(0, Math.min(100, value ?? 0));
+    return (
+        <div className={styles.ring}>
+            <div className={styles.ringChart} style={{ width: size, height: size }}>
+                <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden>
+                    <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={`color-mix(in srgb, ${color} 16%, transparent)`} strokeWidth={stroke} />
+                    <circle
+                        cx={size / 2}
+                        cy={size / 2}
+                        r={r}
+                        fill="none"
+                        stroke={color}
+                        strokeWidth={stroke}
+                        strokeLinecap="round"
+                        strokeDasharray={`${(v / 100) * c} ${c}`}
+                        transform={`rotate(-90 ${size / 2} ${size / 2})`}
+                        className={styles.ringArc}
+                    />
+                </svg>
+                <strong className={styles.ringValue}>{value === null ? '—' : `${Math.round(v)}%`}</strong>
+            </div>
+            <div>
+                <span className={styles.ringLabel}>{label}</span>
+                {hint && <span className={styles.ringHint}>{hint}</span>}
+            </div>
+        </div>
+    );
+};
+
+// Colunas verticais por categoria, cada uma com a sua cor
+export const CategoryColumns: React.FC<{ items: Slice[]; height?: number }> = ({ items, height = 140 }) => {
+    const max = Math.max(1, ...items.map(item => item.value));
+    const total = items.reduce((sum, item) => sum + item.value, 0);
+    return (
+        <div className={styles.cols} style={{ ['--h' as string]: `${height}px` }}>
+            {items.map(item => (
+                <div key={item.label} className={styles.col} title={`${item.label}: ${item.value} (${pct(item.value, total)}%)`}>
+                    <span className={styles.colValue}>{item.value}</span>
+                    <div className={styles.colTrack}>
+                        <div
+                            className={styles.colFill}
+                            style={{ height: `${item.value ? Math.max(6, (item.value / max) * 100) : 0}%`, ['--c' as string]: item.color }}
+                        />
+                    </div>
+                    <span className={styles.colLabel}>{item.label}</span>
+                    <span className={styles.colPct}>{pct(item.value, total)}%</span>
+                </div>
+            ))}
         </div>
     );
 };

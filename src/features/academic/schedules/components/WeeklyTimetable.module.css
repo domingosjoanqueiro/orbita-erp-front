@@ -16,7 +16,7 @@
   top: 0;
   padding: 10px 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -42,7 +42,7 @@
 
 .timeName {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -67,7 +67,7 @@
   grid-column: 1 / -1;
   padding: 6px 12px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
   background: repeating-linear-gradient(135deg, var(--bg-secondary), var(--bg-secondary) 8px, var(--bg-tertiary) 8px, var(--bg-tertiary) 16px);
   border-bottom: 1px solid var(--border-color);

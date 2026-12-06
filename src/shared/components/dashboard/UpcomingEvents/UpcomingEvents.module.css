@@ -160,7 +160,7 @@
 
 .day {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   line-height: 1.1;
 }
@@ -250,7 +250,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   font-size: 0.7143rem;
-  font-weight: 600;
+  font-weight: 500;
   color: white;
   text-transform: uppercase;
   letter-spacing: 0.04em;

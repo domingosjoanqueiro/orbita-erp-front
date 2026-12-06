@@ -132,7 +132,7 @@
   border: none;
   border-radius: 9px;
   font: inherit;
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
   color: var(--text-secondary);
   background: transparent;
@@ -155,7 +155,7 @@
   flex-direction: column;
   gap: 4px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
 }
 
@@ -192,7 +192,7 @@
   min-width: 56px;
   text-align: right;
   font-size: 1.5rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #EA580C;
 }
 
@@ -217,7 +217,7 @@
 
 .label {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-tertiary);
@@ -234,14 +234,14 @@
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #EA580C;
   background: color-mix(in srgb, #EA580C 10%, transparent);
 }
 
 .chipLink {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary);
 }
 
@@ -272,7 +272,7 @@
 .weightWarn {
   margin: -4px 0 0;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .weightOk {
@@ -316,14 +316,14 @@
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-secondary);
 }
 
 .ruleName {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -340,7 +340,7 @@
 .ruleWeight {
   text-align: right;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--text-primary);
 }
 

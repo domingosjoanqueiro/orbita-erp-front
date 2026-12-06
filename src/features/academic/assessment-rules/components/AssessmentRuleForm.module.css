@@ -90,7 +90,7 @@
     align-items: center;
     gap: var(--spacing-sm);
     font-size: 0.8929rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
 }
 
@@ -115,12 +115,12 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .weightSummaryValue {
     font-size: 0.9286rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
     display: flex;
     align-items: center;

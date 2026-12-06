@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BarChart3, BookOpen, CalendarCheck, PieChart, TrendingUp, Users } from 'lucide-react';
-import { Card, dashboardStyles as dash, HBars, MonthColumns, ShareBar, Skeleton } from '@/features/dashboard-kit/DashboardKit';
+import { BookOpen, PieChart, Users } from 'lucide-react';
+import { Card, CategoryColumns, dashboardStyles as dash, Donut, HBars, MonthColumns, RingStat, Skeleton } from '@/features/dashboard-kit/DashboardKit';
 import Link from 'next/link';
 import { usePermission } from '@/shared/hooks/usePermission';
 import styles from './DashboardCharts.module.css';
@@ -19,11 +19,14 @@ const ChartEmpty: React.FC<{ text: string; action?: { href: string; label: strin
     </div>
 );
 
+// Negativa, Suficiente, Bom, Muito bom
+const GRADE_COLORS = ['#F43F5E', '#F59E0B', '#6366F1', '#10B981'];
+
 const one = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('pt-PT', { maximumFractionDigits: 1 }));
 
 /*
- * Gráficos do painel da escola: matrículas, alunos por classe e género,
- * assiduidade mensal, distribuição de notas e médias por disciplina.
+ * Gráficos do painel da escola: matrículas, alunos (género e classe) e
+ * distribuição de notas.
  */
 export const DashboardCharts: React.FC = () => {
     const { hasPermission } = usePermission();
@@ -52,8 +55,6 @@ export const DashboardCharts: React.FC = () => {
 
     const yearLabel = data.academicYear ? `Ano letivo ${data.academicYear.name}` : 'Sem ano letivo';
     const enrollTotal = data.enrollmentsByMonth.reduce((sum, point) => sum + point.total, 0);
-    const attendanceMonths = data.attendanceByMonth.filter(point => point.rate !== null);
-    const lastAttendance = attendanceMonths[attendanceMonths.length - 1];
     const studentsTotal = data.gender.female + data.gender.male;
 
     return (
@@ -80,10 +81,15 @@ export const DashboardCharts: React.FC = () => {
                 <Card title="Alunos ativos" subtitle={yearLabel} icon={<Users size={16} />} tone="purple" link={{ href: '/reports', label: 'Relatório' }}>
                     {studentsTotal > 0 ? (
                         <>
-                            <ShareBar title="Por género" a={{ label: 'Masculino', value: data.gender.male }} b={{ label: 'Feminino', value: data.gender.female }} />
-                            <div style={{ marginTop: 16 }}>
-                                <HBars items={data.studentsByGrade.map(row => ({ label: row.name, value: row.total }))} empty="Sem alunos por classe." showShare />
-                            </div>
+                            <Donut
+                                centerLabel={studentsTotal === 1 ? 'aluno' : 'alunos'}
+                                slices={[
+                                    { label: 'Masculino', value: data.gender.male, color: '#6366F1' },
+                                    { label: 'Feminino', value: data.gender.female, color: '#EC4899' },
+                                ]}
+                            />
+                            <p className={styles.sectionLabel}>Por classe</p>
+                            <HBars items={data.studentsByGrade.map(row => ({ label: row.name, value: row.total }))} empty="Sem alunos por classe." showShare />
                         </>
                     ) : (
                         <ChartEmpty text="Ainda não há alunos matriculados neste ano." />
@@ -92,17 +98,20 @@ export const DashboardCharts: React.FC = () => {
                 <Card title="Distribuição de notas" subtitle={`${yearLabel} · ${data.grades.total} média(s) final(is)`} icon={<PieChart size={16} />} tone="orange">
                     {data.grades.total > 0 ? (
                         <>
-                            <div className={dash.statGrid} style={{ marginBottom: 14 }}>
-                                <div className={dash.stat}>
-                                    <span className={dash.statLabel}>Média geral</span>
-                                    <span className={dash.statValue}>{one(data.grades.average)}</span>
+                            <div className={styles.gradeSummary}>
+                                <div className={styles.average}>
+                                    <span className={styles.averageValue}>{one(data.grades.average)}</span>
+                                    <span className={styles.averageLabel}>Média geral <small>/ 20</small></span>
                                 </div>
-                                <div className={dash.stat}>
-                                    <span className={dash.statLabel}>Aprovação</span>
-                                    <span className={dash.statValue}>{data.grades.approvalRate === null ? '—' : `${one(data.grades.approvalRate)}%`}</span>
-                                </div>
+                                <RingStat value={data.grades.approvalRate} label="Aprovação" hint="Notas ≥ 10" />
                             </div>
-                            <HBars items={data.grades.distribution.map(row => ({ label: row.label, value: row.total }))} empty="" showShare />
+                            <CategoryColumns
+                                items={data.grades.distribution.map((row, index) => ({
+                                    label: row.label.replace(/\s*\(.*\)$/, ''),
+                                    value: row.total,
+                                    color: GRADE_COLORS[index] ?? '#6366F1',
+                                }))}
+                            />
                         </>
                     ) : (
                         <ChartEmpty text="As notas aparecem aqui quando as pautas tiverem média final." />
@@ -110,50 +119,6 @@ export const DashboardCharts: React.FC = () => {
                 </Card>
             </div>
 
-            <Card
-                title="Assiduidade mensal"
-                subtitle={lastAttendance ? `Último mês com registos: ${one(lastAttendance.rate)}% de presença` : 'Últimos 6 meses'}
-                icon={<CalendarCheck size={16} />}
-                tone="green"
-                link={{ href: '/attendance', label: 'Presenças' }}
-            >
-                {attendanceMonths.length > 0 ? (
-                    <MonthColumns
-                        data={data.attendanceByMonth.map(point => ({ month: point.month, values: [point.rate ?? 0] }))}
-                        series={['Taxa de presença']}
-                        format={value => (value ? `${one(value)}%` : 'Sem registos')}
-                        compact={value => `${value}%`}
-                    />
-                ) : (
-                    <ChartEmpty text="Ainda não há presenças registadas nos últimos 6 meses." />
-                )}
-            </Card>
-
-            <Card
-                title="Média por disciplina"
-                subtitle={`${yearLabel} · escala 0–20`}
-                icon={<BarChart3 size={16} />}
-                tone="teal"
-                link={{ href: '/reports?tab=performance', label: 'Aproveitamento' }}
-            >
-                {data.subjects.length > 0 ? (
-                    <>
-                        <HBars
-                            items={data.subjects.map(row => ({
-                                label: row.name,
-                                value: row.average,
-                                display: `${one(row.average)} · ${row.approvalRate === null ? '—' : `${one(row.approvalRate)}%`} aprov.`,
-                            }))}
-                            empty=""
-                        />
-                        <p className={styles.note}>
-                            <TrendingUp size={13} /> Média final das pautas e percentagem de alunos com nota ≥ 10.
-                        </p>
-                    </>
-                ) : (
-                    <ChartEmpty text="Ainda não há médias lançadas." />
-                )}
-            </Card>
         </div>
     );
 };

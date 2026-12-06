@@ -18,7 +18,7 @@
 
 .fieldLabel {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -95,7 +95,7 @@
 }
 
 .workloadName {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -213,7 +213,7 @@
 .optionWarn {
   font-size: 12px;
   color: var(--error);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .dialogActions {
@@ -324,7 +324,7 @@
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #fff;
   background: var(--primary);
   text-decoration: none;

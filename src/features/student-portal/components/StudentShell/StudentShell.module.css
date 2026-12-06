@@ -130,7 +130,7 @@
   border-radius: 10px;
   background: var(--sp-gradient);
   color: #FFFFFF;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 0.95rem;
   flex-shrink: 0;
 }
@@ -168,7 +168,7 @@
   background: #EF4444;
   color: #FFFFFF;
   font-size: 0.7143rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 13px;
   text-align: center;
 }
@@ -183,7 +183,7 @@
   background: var(--sp-gradient);
   color: #FFFFFF;
   font-size: 0.8929rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -230,7 +230,7 @@
 
 .tabLabel {
   font-size: 0.7857rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -347,7 +347,7 @@
     border-radius: 14px;
     background: #FFFFFF;
     color: #4F46E5;
-    font-weight: 650;
+    font-weight: 500;
   }
 
   .railProfileText {
@@ -375,7 +375,7 @@
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.14);
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .railNav {
@@ -393,7 +393,7 @@
     border-radius: 14px;
     color: rgba(255, 255, 255, 0.82);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
@@ -418,7 +418,7 @@
     background: #EF4444;
     color: #FFFFFF;
     font-size: 0.7857rem;
-    font-weight: 600;
+    font-weight: 500;
     text-align: center;
   }
 
@@ -442,7 +442,7 @@
     color: rgba(255, 255, 255, 0.85);
     font: inherit;
     font-size: 0.9286rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     text-align: left;
   }
@@ -481,12 +481,12 @@
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 1.75rem;
-  font-weight: 650;
+  font-weight: 600;
   animation: pulse 1.4s ease-in-out infinite;
 }
 
 .splashText {
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
   opacity: 0.9;
 }

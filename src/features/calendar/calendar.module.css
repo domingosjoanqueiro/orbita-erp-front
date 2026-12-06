@@ -22,7 +22,7 @@
 
 .monthTitle {
   font-size: 18px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text-primary);
   text-transform: capitalize;
 }
@@ -61,7 +61,7 @@
 .weekday {
   padding: 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   text-transform: uppercase;
   text-align: center;
@@ -107,7 +107,7 @@ button.day:hover {
 
 .dayNumber {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   width: 24px;
   height: 24px;
@@ -132,7 +132,7 @@ button.day:hover {
   border-radius: 4px;
   padding: 2px 6px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
@@ -189,7 +189,7 @@ button.item:hover {
 
 .itemDay {
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -197,7 +197,7 @@ button.item:hover {
   font-size: 11px;
   text-transform: uppercase;
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .itemTitle {
@@ -248,7 +248,7 @@ button.item:hover {
 .monthTitle {
   display: inline-block;
   font-size: 1.25rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
 }
@@ -312,7 +312,7 @@ button.item:hover {
   align-items: center;
   justify-content: center;
   font-size: 0.8125rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .today {

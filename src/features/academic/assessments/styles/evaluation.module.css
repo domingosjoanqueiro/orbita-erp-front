@@ -81,7 +81,7 @@
     background: transparent;
     color: var(--text-secondary);
     font-size: 0.9286rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -143,7 +143,7 @@
 
 .contextValue {
     font-size: 0.9286rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
 }
 
@@ -159,7 +159,7 @@
 .chipLabel {
     width: 100%;
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -187,7 +187,7 @@
     border-color: var(--primary);
     background: rgba(79, 70, 229, 0.1);
     color: var(--primary);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .chipMeta {
@@ -245,7 +245,7 @@
     background: var(--bg-secondary);
     color: var(--text-secondary);
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     white-space: nowrap;
@@ -316,12 +316,12 @@
 
 .approved {
     color: #047857;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .failed {
     color: #B91C1C;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 /* ---------------- Ações ---------------- */
@@ -506,7 +506,7 @@
 .headerStatValue {
     display: block;
     font-size: 1.35rem;
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
@@ -585,7 +585,7 @@
 }
 
 .assignmentSubject {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.9286rem;
     white-space: nowrap;
     overflow: hidden;
@@ -611,13 +611,13 @@
     justify-content: center;
     flex-shrink: 0;
     color: #FFFFFF;
-    font-weight: 650;
+    font-weight: 500;
     line-height: 1;
 }
 
 .classBadgeSmall {
     font-size: 0.7143rem;
-    font-weight: 600;
+    font-weight: 500;
     opacity: 0.85;
     margin-bottom: 2px;
 }
@@ -662,7 +662,7 @@
 .summaryValue {
     display: block;
     font-size: 1.2rem;
-    font-weight: 650;
+    font-weight: 500;
     color: var(--text-primary);
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -698,7 +698,7 @@
     flex-shrink: 0;
     color: #FFFFFF;
     font-size: 0.8214rem;
-    font-weight: 650;
+    font-weight: 500;
 }
 
 .studentText {
@@ -708,7 +708,7 @@
 }
 
 .studentNameText {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
 }
 
@@ -768,7 +768,7 @@
     padding: 5px 10px;
     border-radius: var(--radius-md);
     color: #FFFFFF;
-    font-weight: 650;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 
@@ -838,7 +838,7 @@
     background: var(--bg-primary);
     color: var(--text-secondary);
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     transition: all var(--transition-fast);
 }
@@ -905,7 +905,7 @@
     background: rgba(79, 70, 229, 0.08);
     color: var(--primary);
     font-size: 0.8929rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
 }
 
@@ -926,7 +926,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 650;
+    font-weight: 500;
     font-size: 0.9286rem;
     color: #FFFFFF;
 }

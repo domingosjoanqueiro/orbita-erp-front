@@ -16,7 +16,7 @@
 .groupLabel {
     margin: 0 0 var(--spacing-sm);
     font-size: 0.7857rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-tertiary);
@@ -118,7 +118,7 @@
     background: var(--bg-primary);
     color: var(--text-secondary);
     font-size: 0.8214rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     transition: all var(--transition-fast);
 }

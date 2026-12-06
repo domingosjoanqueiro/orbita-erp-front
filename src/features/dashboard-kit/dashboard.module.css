@@ -211,7 +211,7 @@ a.kpi:hover {
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -522,7 +522,7 @@ a.item:hover .itemTitle {
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   flex-shrink: 0;
   color: var(--primary);
   background: rgba(79, 70, 229, 0.1);
@@ -555,7 +555,7 @@ a.item:hover .itemTitle {
 
 .itemValue {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -572,7 +572,7 @@ a.item:hover .itemTitle {
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   background: var(--bg-secondary);
   color: var(--text-secondary);
   white-space: nowrap;
@@ -643,7 +643,7 @@ a.item:hover .itemTitle {
 
 .miniTable th {
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 12px;
 }
 
@@ -821,7 +821,7 @@ a.item:hover .itemTitle {
 
 .heroTitle {
   font-size: 1.4286rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -874,7 +874,7 @@ a.kpi:hover,
   font-size: 0.8214rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .kpiValue {
@@ -1017,4 +1017,261 @@ a.kpi:hover,
   color: var(--area-tone, #4F46E5);
   background: color-mix(in srgb, var(--area-tone, #4F46E5) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-tone, #4F46E5) 18%, transparent);
+}
+
+/* ============================================================
+   Orbita: gráficos modernos
+   ============================================================ */
+
+/* barras horizontais mais cheias, com gradiente */
+.hbars {
+  gap: 14px;
+}
+
+.hbarHead {
+  font-size: 13.5px;
+}
+
+.hbarTrack {
+  height: 10px;
+  background: color-mix(in srgb, var(--series-1) 9%, var(--bg-secondary));
+}
+
+.hbarFill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--series-1) 60%, #8B5CF6), var(--series-1));
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--series-1) 55%, transparent);
+  transform-origin: left;
+  animation: hbarIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hbarIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* anel */
+.donut {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.donutChart {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donutSeg {
+  cursor: pointer;
+  transition: stroke-width 0.2s ease;
+  animation: chartFade 0.6s ease both;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donutCenter strong {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.donutCenter span {
+  margin-top: 4px;
+  max-width: 84px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 10px 1fr auto 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  transition: background 0.15s ease;
+}
+
+.legend li:hover,
+.legend li.legendOn {
+  background: var(--bg-secondary);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legendLabel {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legendValue {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.legendPct {
+  font-size: 12.5px;
+  text-align: right;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* anel de progresso */
+.ring {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ringChart {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ringArc {
+  transition: stroke-dasharray 0.8s ease;
+}
+
+.ringValue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ringLabel {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.ringHint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* colunas por categoria */
+.cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.colValue {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.colTrack {
+  width: 100%;
+  max-width: 60px;
+  height: var(--h);
+  display: flex;
+  align-items: flex-end;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+}
+
+.colFill {
+  width: 100%;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 50%, transparent));
+  box-shadow: 0 10px 22px -12px var(--c);
+  transform-origin: bottom;
+  animation: colIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.col:nth-child(2) .colFill { animation-delay: 0.08s; }
+.col:nth-child(3) .colFill { animation-delay: 0.16s; }
+.col:nth-child(4) .colFill { animation-delay: 0.24s; }
+
+.col:hover .colFill {
+  filter: brightness(1.06);
+}
+
+.colLabel {
+  max-width: 100%;
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colPct {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+@keyframes colIn {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes chartFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hbarFill,
+  .colFill,
+  .donutSeg {
+    animation: none;
+  }
 }
