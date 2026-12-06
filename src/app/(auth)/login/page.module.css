@@ -1,11 +1,11 @@
-/* Login: painel da marca à esquerda, formulário à direita */
+/* Login: uma só área — fotografias em ecrã inteiro e o formulário num cartão por cima */
 
 .container {
+  position: relative;
   width: 100%;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  background: var(--bg-primary);
+  overflow: hidden;
+  background: #1E1B4B;
 }
 
 /* ---------- Painel da marca ---------- */
@@ -148,11 +148,18 @@
 /* ---------- Formulário ---------- */
 .formSide {
   position: relative;
+  z-index: 2;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 48px 24px 32px;
+  padding: 80px clamp(24px, 6vw, 96px) 56px;
+  pointer-events: none; /* deixa clicar nos pontos do slider */
+}
+
+.formSide > * {
+  pointer-events: auto;
 }
 
 .themeToggle {
@@ -179,7 +186,18 @@
 
 .formCard {
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  padding: 36px 34px 30px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg-primary) 94%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px -30px rgba(15, 23, 42, 0.65);
+}
+
+[data-theme="dark"] .formCard {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .mobileBrand {
@@ -289,28 +307,24 @@
 
 .footer {
   position: absolute;
+  right: clamp(24px, 6vw, 96px);
   bottom: 18px;
   font-size: 0.8125rem;
-  color: var(--text-tertiary);
+  color: rgba(255, 255, 255, 0.75);
 }
 
-/* ---------- Ecrãs pequenos: só o formulário ---------- */
+/* ---------- Ecrãs pequenos: cartão ao centro ---------- */
 @media (max-width: 960px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-
-  .brand {
-    display: none;
-  }
-
-  .mobileBrand {
-    display: flex;
-  }
-
   .formSide {
-    min-height: 100vh;
-    justify-content: flex-start;
-    padding-top: 72px;
+    align-items: center;
+    padding: 88px 16px 56px;
+  }
+
+  .formCard {
+    padding: 28px 22px 24px;
+  }
+
+  .footer {
+    right: auto;
   }
 }

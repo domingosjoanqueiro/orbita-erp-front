@@ -1,15 +1,13 @@
+/* ocupa o ecrã inteiro, por trás do formulário */
 .slider {
-  position: relative;
-  flex: 1.1;
-  min-width: 0;
-  margin: 12px 0 12px 12px;
-  border-radius: 24px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   background: #1E1B4B;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 32px;
+  padding: 36px 48px;
   color: #fff;
 }
 
@@ -51,7 +49,7 @@
 }
 
 .card {
-  max-width: 440px;
+  max-width: 460px;
   padding: 20px 22px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.14);
@@ -132,8 +130,13 @@
   background: #fff;
 }
 
+/* ecrãs pequenos: só a imagem de fundo (o formulário fica por cima) */
 @media (max-width: 960px) {
   .slider {
+    padding: 24px;
+  }
+
+  .bottom {
     display: none;
   }
 }
