@@ -34,7 +34,7 @@ import { companyPermissionService } from '@/features/identity/permissions/servic
 import type { Role, RoleFilters } from '@/features/identity/roles/types/role.types';
 import type { Permission } from '@/features/identity/permissions/types/permission.types';
 import { Pagination } from '@/shared/components/ui/Pagination/Pagination';
-import { AcademicAccessCard } from '@/features/identity/roles/components/AcademicAccessCard';
+import { AcademicAccessButton } from '@/features/identity/roles/components/AcademicAccessCard';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { usePermission } from '@/shared/hooks/usePermission';
 import styles from './page.module.css';
@@ -422,6 +422,7 @@ export default function RolesPage() {
           </span>
         </div>
         <div className={styles.headerActions}>
+          <AcademicAccessButton roles={roles} canEdit={hasPermission('roles.update')} />
           <Button
             icon={<Plus size={18} />}
             onClick={handleCreate}
@@ -432,8 +433,6 @@ export default function RolesPage() {
         </div>
       </div>
 
-      {/* Perfil dado automaticamente a alunos e professores */}
-      <AcademicAccessCard roles={roles} canEdit={hasPermission('roles.update')} />
 
       {/* Toolbar */}
       <div className={styles.toolbar}>
