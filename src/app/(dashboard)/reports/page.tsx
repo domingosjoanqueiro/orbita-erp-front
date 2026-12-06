@@ -152,7 +152,6 @@ function ReportsContent() {
         <div className={dash.root}>
             <FinanceHeader
                 title="Relatórios"
-                subtitle="Listagens e indicadores da escola, prontos a imprimir ou exportar para Excel"
                 icon={<FileBarChart size={24} />}
                 actions={
                     tab ? (

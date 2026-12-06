@@ -263,9 +263,6 @@ export default function CompanyInfoPage() {
           </div>
           <div>
             <h1 className={styles.title}>Dados da Escola</h1>
-            <p className={styles.subtitle}>
-              Dados e identidade da escola
-            </p>
           </div>
           <div className={styles.headerBadge}>
             <CheckCircle size={12} />
@@ -653,7 +650,6 @@ function CompanyInfoSkeleton() {
       <div className={styles.header}>
         <div>
           <h1 className={styles.title}>Dados da Escola</h1>
-          <p className={styles.subtitle}>A carregar...</p>
         </div>
       </div>
       <div className={styles.content}>

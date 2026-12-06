@@ -469,7 +469,6 @@ export default function CompaniesPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Escolas</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -494,9 +493,6 @@ export default function CompaniesPage() {
           </div>
           <div>
             <h1 className={styles.title}>Escolas</h1>
-            <p className={styles.subtitle}>
-              Escolas registadas na plataforma
-            </p>
           </div>
           <span className={styles.totalCount}>
             {total} {total === 1 ? 'escola' : 'escolas'}
@@ -553,10 +549,6 @@ export default function CompaniesPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} encontradas
-          </span>
         </div>
       </div>
 

@@ -11,7 +11,7 @@ export const DashboardHero: React.FC<{
     eyebrow: string;
     icon: React.ReactNode;
     title: string;
-    subtitle: string;
+    subtitle?: string;
     actions?: React.ReactNode;
 }> = ({ icon, title, subtitle, actions }) => (
     <header className={styles.hero}>
@@ -19,7 +19,7 @@ export const DashboardHero: React.FC<{
             <div className={styles.heroIcon}>{icon}</div>
             <div>
                 <h1 className={styles.heroTitle}>{title}</h1>
-                <p className={styles.heroSubtitle}>{subtitle}</p>
+                {subtitle && <p className={styles.heroSubtitle}>{subtitle}</p>}
             </div>
         </div>
         {actions && <div className={styles.heroActions}>{actions}</div>}

@@ -61,7 +61,6 @@ export default function ContractsPage() {
         <div className={dash.root}>
             <FinanceHeader
                 title="Contratos"
-                subtitle="Contratos de trabalho e renovações"
                 icon={<FileSignature size={24} />}
                 actions={
                     canManage && (

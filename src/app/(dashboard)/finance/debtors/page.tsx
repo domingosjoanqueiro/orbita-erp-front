@@ -92,7 +92,6 @@ export default function DebtorsPage() {
     return (
         <FinancePage
             title="Devedores"
-            subtitle="Alunos com pagamentos em atraso, com a multa estimada a hoje"
             icon={<AlertTriangle size={24} />}
             actions={
                 <Button variant="secondary" icon={<Download size={16} />} onClick={download} isLoading={exporting} disabled={!result?.meta.total}>

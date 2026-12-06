@@ -174,13 +174,13 @@ export const StudentPicker: React.FC<{ onSelect: (student: PickedStudent) => voi
     );
 };
 
-export const FinanceHeader: React.FC<{ title: string; subtitle: string; icon?: React.ReactNode; actions?: React.ReactNode }> = ({ title, subtitle, icon, actions }) => (
+export const FinanceHeader: React.FC<{ title: string; subtitle?: string; icon?: React.ReactNode; actions?: React.ReactNode }> = ({ title, subtitle, icon, actions }) => (
     <div className={`${styles.pageHeader} ${schedules.noPrint}`}>
         <div className={styles.pageHeaderLeft}>
             <div className={styles.pageHeaderIcon}>{icon ?? <FileText size={24} />}</div>
             <div>
                 <h1 className={styles.pageHeaderTitle}>{title}</h1>
-                <p className={styles.pageHeaderSubtitle}>{subtitle}</p>
+                {subtitle && <p className={styles.pageHeaderSubtitle}>{subtitle}</p>}
             </div>
         </div>
         {actions && <div className={styles.pageHeaderActions}>{actions}</div>}

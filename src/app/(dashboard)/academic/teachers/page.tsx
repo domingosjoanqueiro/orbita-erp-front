@@ -418,7 +418,6 @@ export default function TeachersPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Professores</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -445,7 +444,6 @@ export default function TeachersPage() {
           </div>
           <div>
             <h1 className={styles.title}>Professores</h1>
-            <p className={styles.subtitle}>Gestão dos professores da instituição</p>
           </div>
           <span className={styles.totalCount}>{total} professores</span>
         </div>
@@ -495,10 +493,6 @@ export default function TeachersPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} professores encontrados
-          </span>
         </div>
       </div>
 

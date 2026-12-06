@@ -385,8 +385,7 @@ const loadAcademicYears = async () => {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Anos Académicos</h1>
-            <p className={styles.subtitle}>A carregar...</p>
+            <h1 className={styles.title}>Anos Académicos</h1>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -410,10 +409,7 @@ const loadAcademicYears = async () => {
             <Calendar size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Anos Académicos</h1>
-            <p className={styles.subtitle}>
-              Gestão dos anos académicos da instituição
-            </p>
+            <h1 className={styles.title}>Anos Académicos</h1>
           </div>
           <span className={styles.totalCount}>
             {total} anos
@@ -470,10 +466,6 @@ const loadAcademicYears = async () => {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} anos encontrados
-          </span>
         </div>
       </div>
 

@@ -67,7 +67,6 @@ export default function ExpensesPage() {
     return (
         <FinancePage
             title="Despesas"
-            subtitle="Saídas de dinheiro da escola"
             icon={<Banknote size={24} />}
             actions={
                 canManage && (

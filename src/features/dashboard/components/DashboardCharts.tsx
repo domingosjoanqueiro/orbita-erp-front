@@ -61,7 +61,7 @@ export const DashboardCharts: React.FC = () => {
         <div className={`${dash.root} ${styles.charts}`}>
             <Card
                 title="Matrículas por mês"
-                subtitle={`Últimos 12 meses · ${enrollTotal} matrícula(s)`}
+                subtitle="Últimos 12 meses"
                 icon={<BookOpen size={16} />}
                 tone="blue"
                 link={{ href: '/academic/enrollments', label: 'Matrículas' }}
@@ -78,7 +78,7 @@ export const DashboardCharts: React.FC = () => {
             </Card>
 
             <div className={styles.pair}>
-                <Card title="Alunos ativos" subtitle={yearLabel} icon={<Users size={16} />} tone="purple" link={{ href: '/reports', label: 'Relatório' }}>
+                <Card title="Alunos ativos" icon={<Users size={16} />} tone="purple" link={{ href: '/reports', label: 'Relatório' }}>
                     {studentsTotal > 0 ? (
                         <>
                             <Donut
@@ -95,7 +95,7 @@ export const DashboardCharts: React.FC = () => {
                         <ChartEmpty text="Ainda não há alunos matriculados neste ano." />
                     )}
                 </Card>
-                <Card title="Distribuição de notas" subtitle={`${yearLabel} · ${data.grades.total} média(s) final(is)`} icon={<PieChart size={16} />} tone="orange">
+                <Card title="Distribuição de notas" icon={<PieChart size={16} />} tone="orange">
                     {data.grades.total > 0 ? (
                         <>
                             <div className={styles.gradeSummary}>
@@ -103,7 +103,7 @@ export const DashboardCharts: React.FC = () => {
                                     <span className={styles.averageValue}>{one(data.grades.average)}</span>
                                     <span className={styles.averageLabel}>Média geral <small>/ 20</small></span>
                                 </div>
-                                <RingStat value={data.grades.approvalRate} label="Aprovação" hint="Notas ≥ 10" />
+                                <RingStat value={data.grades.approvalRate} label="Aprovação" />
                             </div>
                             <CategoryColumns
                                 items={data.grades.distribution.map((row, index) => ({

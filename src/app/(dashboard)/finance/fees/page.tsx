@@ -93,7 +93,6 @@ export default function FeesPage() {
     return (
         <FinancePage
             title="Propinas"
-            subtitle="Tipos de cobrança e preços por ano letivo e classe"
             icon={<Table2 size={24} />}
             actions={
                 canManage &&

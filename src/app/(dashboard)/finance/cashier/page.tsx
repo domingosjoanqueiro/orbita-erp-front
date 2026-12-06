@@ -109,7 +109,7 @@ function CashierContent() {
     const pick = (uuid: string) => router.push(`/finance/cashier?student=${uuid}`);
 
     return (
-        <FinancePage title="Caixa" subtitle="Conta do aluno, pagamentos e recibos" icon={<Wallet size={24} />}>
+        <FinancePage title="Caixa" icon={<Wallet size={24} />}>
             <div className={styles.filterBar} style={{ alignItems: 'center' }}>
                 <StudentPicker autoFocus={!studentUuid} onSelect={student => pick(student.uuid)} />
                 {account && (

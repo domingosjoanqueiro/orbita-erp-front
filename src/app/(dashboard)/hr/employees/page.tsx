@@ -102,7 +102,6 @@ export default function EmployeesPage() {
         <div className={dash.root}>
             <FinanceHeader
                 title="Funcionários"
-                subtitle="Fichas do pessoal da escola, incluindo professores"
                 icon={<Users size={24} />}
                 actions={
                     canManage && (

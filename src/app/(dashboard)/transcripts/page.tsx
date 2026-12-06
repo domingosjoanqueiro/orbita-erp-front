@@ -96,8 +96,7 @@ export default function TranscriptsPage() {
                         <Archive size={24} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Histórico Escolar</h1>
-                        <p className={styles.subtitle}>Resultados do aluno por ano letivo, disciplina e período</p>
+                        <h1 className={styles.title}>Histórico Escolar</h1>
                     </div>
                 </div>
             </div>

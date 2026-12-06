@@ -608,7 +608,6 @@ export default function GradeSubjectsPage() {
                 <div className={styles.header}>
                     <div>
                         <h1 className={styles.title}>Associações Classe-Disciplina</h1>
-                        <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -633,9 +632,6 @@ export default function GradeSubjectsPage() {
                     </div>
                     <div>
                         <h1 className={styles.title}>Associações Classe-Disciplina</h1>
-                        <p className={styles.subtitle}>
-                            Defina quais disciplinas estão associadas a cada classe
-                        </p>
                     </div>
                     <span className={styles.totalCount}>{total} associações</span>
                 </div>
@@ -704,10 +700,6 @@ export default function GradeSubjectsPage() {
                     </div>
                 </div>
                 <div className={styles.toolbarRight}>
-                    <span className={styles.lastUpdate}>
-                        <Clock size={12} />
-                        {total} associações encontradas
-                    </span>
                 </div>
             </div>
 

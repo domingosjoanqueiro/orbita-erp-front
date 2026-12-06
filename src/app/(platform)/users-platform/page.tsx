@@ -466,7 +466,6 @@ export default function PlatformUsersPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Utilizadores da Plataforma</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -491,9 +490,6 @@ export default function PlatformUsersPage() {
           </div>
           <div>
             <h1 className={styles.title}>Utilizadores da Plataforma</h1>
-            <p className={styles.subtitle}>
-              Gestão dos administradores da plataforma
-            </p>
           </div>
           <span className={styles.totalCount}>
             {total} utilizadores
@@ -550,10 +546,6 @@ export default function PlatformUsersPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} utilizadores encontrados
-          </span>
         </div>
       </div>
 

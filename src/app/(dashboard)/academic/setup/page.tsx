@@ -131,9 +131,6 @@ export default function AcademicSetupPage() {
           <div className={styles.headerIcon}><Settings2 size={20} /></div>
           <div>
             <h1 className={styles.title}>Configuração académica</h1>
-            <p className={styles.subtitle}>
-              Tudo o que a escola precisa de parametrizar antes de matricular alunos, pela ordem certa.
-            </p>
           </div>
         </div>
         <button type="button" className={styles.refresh} onClick={load} disabled={refreshing}>

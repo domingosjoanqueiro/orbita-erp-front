@@ -147,7 +147,6 @@ const loadDashboardData = async () => {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>{getGreeting()}, {user?.firstName || 'Utilizador'}</h1>
-            <p className={styles.subtitle}>A carregar…</p>
           </div>
         </div>
         <div className={styles.statsGrid}>
@@ -174,16 +173,9 @@ const loadDashboardData = async () => {
           <h1 className={styles.heroTitle}>
             {getGreeting()}, {user?.firstName || 'Utilizador'}
           </h1>
-          <p className={styles.heroSubtitle}>
-            Resumo de hoje na {user?.company?.name || 'escola'}.
-          </p>
         </div>
         <div className={styles.heroActions}>
-          <span className={styles.heroUpdated}>
-            <Clock size={13} />
-            Atualizado às {lastUpdated.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}
-          </span>
-          <button type="button" className={styles.heroRefresh} onClick={handleRefresh} aria-label="Atualizar dados" title="Atualizar">
+          <button type="button" className={styles.heroRefresh} onClick={handleRefresh} aria-label="Atualizar dados" title={`Atualizado às ${lastUpdated.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}`}>
             <RefreshCw size={16} />
           </button>
         </div>
@@ -197,36 +189,33 @@ const loadDashboardData = async () => {
           title="Alunos"
           value={formatNumber(stats?.totalStudents || 0)}
           icon={<Users size={24} />}
-          trend={stats?.trends?.students ? { value: stats.trends.students, label: 'face ao mês anterior' } : undefined}
+          trend={stats?.trends?.students ? { value: stats.trends.students, label: '' } : undefined}
           color="green"
-          subtitle={stats?.newStudentsThisMonth ? `+${stats.newStudentsThisMonth} este mês` : 'Registados na escola'}
+          subtitle={stats?.newStudentsThisMonth ? `+${stats.newStudentsThisMonth} este mês` : undefined}
           onClick={() => router.push('/academic/students')}
         />
         <StatCard
           title="Professores"
           value={formatNumber(stats?.totalTeachers || 0)}
           icon={<GraduationCap size={24} />}
-          trend={stats?.trends?.teachers ? { value: stats.trends.teachers, label: 'face ao mês anterior' } : undefined}
+          trend={stats?.trends?.teachers ? { value: stats.trends.teachers, label: '' } : undefined}
           color="teal"
-          subtitle={stats?.newTeachersThisMonth ? `+${stats.newTeachersThisMonth} este mês` : 'Corpo docente'}
+          subtitle={stats?.newTeachersThisMonth ? `+${stats.newTeachersThisMonth} este mês` : undefined}
           onClick={() => router.push('/academic/teachers')}
         />
         <StatCard
           title="Matrículas ativas"
           value={formatNumber(stats?.activeEnrollments || 0)}
           icon={<BookOpen size={24} />}
-          trend={stats?.trends?.enrollments ? { value: stats.trends.enrollments, label: 'face ao mês anterior' } : undefined}
+          trend={stats?.trends?.enrollments ? { value: stats.trends.enrollments, label: '' } : undefined}
           color="blue"
-          subtitle={`${formatNumber(stats?.totalEnrollments || 0)} no total`}
           onClick={() => router.push('/academic/enrollments')}
         />
         <StatCard
           title="Aprovação"
           value={`${Number(stats?.approvalRate || 0).toLocaleString('pt-PT', { maximumFractionDigits: 1 })}%`}
           icon={<TrendingUp size={24} />}
-          trend={stats?.trends?.approvalRate ? { value: stats.trends.approvalRate, label: 'face ao mês anterior' } : undefined}
-          color="orange"
-          subtitle="Alunos com média ≥ 10"
+                    color="orange"
           onClick={activeModules.includes('assessment') ? () => router.push('/academic-reports') : undefined}
         />
       </div>
@@ -273,12 +262,9 @@ const loadDashboardData = async () => {
                       </span>
                       <span className={styles.eventText}>
                         <strong>{event.title}</strong>
-                        <small>
-                          {event.type === 'holiday' ? 'Feriado' : 'Evento'}
-                          {' · '}
-                          {date.toLocaleDateString('pt-PT', { weekday: 'long' })}
-                          {event.time && event.time !== '00:00' ? ` · ${event.time}` : ''}
-                        </small>
+                        {(event.type === 'holiday' || (event.time && event.time !== '00:00')) && (
+                          <small>{[event.type === 'holiday' ? 'Feriado' : '', event.time && event.time !== '00:00' ? event.time : ''].filter(Boolean).join(' · ')}</small>
+                        )}
                       </span>
                     </li>
                   );
@@ -309,14 +295,6 @@ const loadDashboardData = async () => {
             )}
           </section>
         </aside>
-      </div>
-
-      {/* Footer */}
-      <div className={styles.footer}>
-        <span className={styles.footerText}>
-          © {new Date().getFullYear()} Orbita ERP
-        </span>
-        <span className={styles.footerVersion}>v2.0.1</span>
       </div>
     </div>
   );

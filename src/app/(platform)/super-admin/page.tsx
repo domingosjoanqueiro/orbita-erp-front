@@ -131,7 +131,6 @@ export default function SuperAdminDashboard() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Super Admin</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.statsGrid}>

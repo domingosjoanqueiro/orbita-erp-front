@@ -464,7 +464,6 @@ export default function PlatformRolesPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Roles da Plataforma</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -489,9 +488,6 @@ export default function PlatformRolesPage() {
           </div>
           <div>
             <h1 className={styles.title}>Roles da Plataforma</h1>
-            <p className={styles.subtitle}>
-              Perfis de administração da plataforma
-            </p>
           </div>
           <span className={styles.totalCount}>
             {total} roles
@@ -548,10 +544,6 @@ export default function PlatformRolesPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} roles encontradas
-          </span>
         </div>
       </div>
 

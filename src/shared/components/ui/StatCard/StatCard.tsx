@@ -1,7 +1,12 @@
 'use client';
 
+/*
+ * Indicador do painel: ícone com gradiente, título, número grande e,
+ * quando existe, a variação ou uma nota curta (ex.: "+2 este mês").
+ */
+
 import React from 'react';
-import { ArrowUp, ArrowDown, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { ArrowUpRight, TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import styles from './StatCard.module.css';
 
 interface StatCardProps {
@@ -10,7 +15,7 @@ interface StatCardProps {
   icon?: React.ReactNode;
   trend?: {
     value: number;
-    label: string;
+    label?: string;
   };
   color?: 'blue' | 'green' | 'purple' | 'orange' | 'red' | 'pink' | 'teal';
   subtitle?: string;
@@ -28,73 +33,50 @@ export const StatCard: React.FC<StatCardProps> = ({
   loading = false,
   onClick,
 }) => {
-  const isPositive = trend ? trend.value > 0 : false;
-  const isZero = trend ? trend.value === 0 : false;
-
-  const getTrendIcon = () => {
-    if (isZero) return <Minus size={12} />;
-    return isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />;
-  };
-
-  const getTrendColor = () => {
-    if (isZero) return styles.neutral;
-    return isPositive ? styles.positive : styles.negative;
-  };
-
   if (loading) {
     return (
-      <div className={`${styles.card} ${styles[color]} ${styles.loading}`}>
-        <div className={styles.shimmer} />
-        <div className={styles.header}>
+      <div className={`${styles.card} ${styles[color]}`}>
+        <div className={styles.head}>
+          <span className={styles.iconPlaceholder} />
           <span className={styles.title}>{title}</span>
-          <div className={styles.iconPlaceholder} />
         </div>
-        <div className={styles.valuePlaceholder} />
-        <div className={styles.trendPlaceholder} />
+        <span className={styles.valuePlaceholder} />
       </div>
     );
   }
 
-  return (
-    <div 
-      className={`${styles.card} ${styles[color]} ${onClick ? styles.clickable : ''}`}
-      onClick={onClick}
-    >
-      {/* Glow effect */}
-      <div className={styles.glow} />
-      
-      {/* Decorative line */}
-      <div className={styles.decorativeLine} />
+  const trendClass = !trend || trend.value === 0 ? styles.neutral : trend.value > 0 ? styles.positive : styles.negative;
+  const TrendIcon = !trend || trend.value === 0 ? Minus : trend.value > 0 ? TrendingUp : TrendingDown;
 
-      <div className={styles.header}>
-        <div className={styles.titleWrapper}>
-          <span className={styles.title}>{title}</span>
-          {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
-        </div>
-        {icon && (
-          <div className={`${styles.iconWrapper} ${styles[color]}`}>
-            <span className={styles.icon}>{icon}</span>
-          </div>
-        )}
+  const content = (
+    <>
+      <span className={styles.blob} aria-hidden />
+      {icon && <span className={styles.watermark} aria-hidden>{icon}</span>}
+
+      <div className={styles.head}>
+        {icon && <span className={styles.icon}>{icon}</span>}
+        <span className={styles.title}>{title}</span>
+        {onClick && <ArrowUpRight size={16} className={styles.arrow} aria-hidden />}
       </div>
 
-      <div className={styles.valueWrapper}>
+      <div className={styles.body}>
         <span className={styles.value}>{value}</span>
         {trend && (
-          <div className={`${styles.trend} ${getTrendColor()}`}>
-            {getTrendIcon()}
-            <span className={styles.trendValue}>
-              {Math.abs(trend.value).toLocaleString('pt-PT', { maximumFractionDigits: 1 })}%
-            </span>
-          </div>
+          <span className={`${styles.chip} ${trendClass}`} title={trend.label || 'Face ao mês anterior'}>
+            <TrendIcon size={12} />
+            {Math.abs(trend.value).toLocaleString('pt-PT', { maximumFractionDigits: 1 })}%
+          </span>
         )}
+        {!trend && subtitle && <span className={`${styles.chip} ${styles.note}`}>{subtitle}</span>}
       </div>
+    </>
+  );
 
-      {trend && (
-        <div className={styles.trendLabel}>
-          <span>{trend.label}</span>
-        </div>
-      )}
-    </div>
+  return onClick ? (
+    <button type="button" className={`${styles.card} ${styles[color]} ${styles.clickable}`} onClick={onClick}>
+      {content}
+    </button>
+  ) : (
+    <div className={`${styles.card} ${styles[color]}`}>{content}</div>
   );
 };

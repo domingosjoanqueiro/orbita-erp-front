@@ -522,7 +522,6 @@ export default function StudentsPage() {
                 <div className={styles.header}>
                     <div>
                         <h1 className={styles.title}>Alunos</h1>
-                        <p className={styles.subtitle}>A carregar...</p>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -547,9 +546,6 @@ export default function StudentsPage() {
                     </div>
                     <div>
                         <h1 className={styles.title}>Alunos</h1>
-                        <p className={styles.subtitle}>
-                            Gestão dos alunos da instituição
-                        </p>
                     </div>
                     <span className={styles.totalCount}>{total} alunos</span>
                 </div>
@@ -602,10 +598,6 @@ export default function StudentsPage() {
                     </div>
                 </div>
                 <div className={styles.toolbarRight}>
-                    <span className={styles.lastUpdate}>
-                        <Clock size={12} />
-                        {total} alunos encontrados
-                    </span>
                 </div>
             </div>
 

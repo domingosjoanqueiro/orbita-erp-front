@@ -408,7 +408,6 @@ export default function EnrollmentsPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Matrículas</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -432,9 +431,6 @@ export default function EnrollmentsPage() {
           </div>
           <div>
             <h1 className={styles.title}>Matrículas</h1>
-            <p className={styles.subtitle}>
-              Gestão das matrículas dos alunos
-            </p>
           </div>
           <span className={styles.totalCount}>{total} matrículas</span>
         </div>
@@ -484,10 +480,6 @@ export default function EnrollmentsPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} matrículas encontradas
-          </span>
         </div>
       </div>
 

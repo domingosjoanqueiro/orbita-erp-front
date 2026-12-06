@@ -428,8 +428,7 @@ export default function ClassesPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Turmas</h1>
-            <p className={styles.subtitle}>A carregar...</p>
+            <h1 className={styles.title}>Turmas</h1>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -453,10 +452,7 @@ export default function ClassesPage() {
             <Users size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Turmas</h1>
-            <p className={styles.subtitle}>
-              Gestão das turmas da instituição
-            </p>
+            <h1 className={styles.title}>Turmas</h1>
           </div>
           <span className={styles.totalCount}>{total} turmas</span>
         </div>
@@ -507,10 +503,6 @@ export default function ClassesPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} turmas encontradas
-          </span>
         </div>
       </div>
 

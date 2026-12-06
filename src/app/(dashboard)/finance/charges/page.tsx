@@ -72,7 +72,6 @@ export default function ChargesPage() {
     return (
         <FinancePage
             title="Cobranças"
-            subtitle="Propinas e outros valores devidos pelos alunos"
             icon={<ListChecks size={24} />}
             actions={
                 canManage && (

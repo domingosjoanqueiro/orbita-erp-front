@@ -127,7 +127,6 @@ export default function AcademicStructurePage() {
           <span className={styles.titleIcon}><Layers size={18} /></span>
           <div>
             <h1 className={styles.title}>Estrutura de ensino</h1>
-            <p className={styles.subtitle}>As classes da escola, com a área (quando existe) e as que têm exame.</p>
           </div>
         </div>
         <div className={styles.headerActions}>

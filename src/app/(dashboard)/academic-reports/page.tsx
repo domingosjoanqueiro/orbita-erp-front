@@ -35,8 +35,7 @@ export default function AcademicReportsPage() {
                         <FileText size={24} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Pautas e Boletins</h1>
-                        <p className={styles.subtitle}>Médias por disciplina, ranking das turmas e boletins dos alunos</p>
+                        <h1 className={styles.title}>Pautas e Boletins</h1>
                     </div>
                 </div>
             </div>

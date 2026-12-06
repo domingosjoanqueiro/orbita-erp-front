@@ -140,7 +140,6 @@ export default function AssessmentSettingsPage() {
         <span className={styles.headerIcon}><BarChart3 size={20} /></span>
         <div>
           <h1 className={styles.title}>Avaliação</h1>
-          <p className={styles.subtitle}>Como a escola avalia: trimestres, componentes da nota, exames e publicação das pautas.</p>
         </div>
       </header>
 

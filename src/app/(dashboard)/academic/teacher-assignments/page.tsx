@@ -437,8 +437,7 @@ export default function TeacherAssignmentsPage() {
             <div className={styles.page}>
                 <div className={styles.header}>
                     <div>
-                        <h1 className={styles.title}>Atribuições de Professores</h1>
-                        <p className={styles.subtitle}>A carregar...</p>
+                        <h1 className={styles.title}>Atribuições de Professores</h1>
                     </div>
                 </div>
                 <div className={styles.toolbar}>
@@ -462,10 +461,7 @@ export default function TeacherAssignmentsPage() {
                         <BookOpen size={24} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Atribuições de Professores</h1>
-                        <p className={styles.subtitle}>
-                            Gestão da atribuição de professores às disciplinas
-                        </p>
+                        <h1 className={styles.title}>Atribuições de Professores</h1>
                     </div>
                     <span className={styles.totalCount}>{total} atribuições</span>
                 </div>
@@ -516,10 +512,6 @@ export default function TeacherAssignmentsPage() {
                     </div>
                 </div>
                 <div className={styles.toolbarRight}>
-                    <span className={styles.lastUpdate}>
-                        <Clock size={12} />
-                        {total} atribuições encontradas
-                    </span>
                 </div>
             </div>
 

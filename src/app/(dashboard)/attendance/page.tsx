@@ -187,8 +187,7 @@ export default function AttendancePage() {
                         <CalendarCheck size={26} />
                     </div>
                     <div>
-                        <h1 className={styles.title}>Presenças</h1>
-                        <p className={styles.subtitle}>Chamada diária por turma e disciplina</p>
+                        <h1 className={styles.title}>Presenças</h1>
                     </div>
                 </div>
                 {sheet && (

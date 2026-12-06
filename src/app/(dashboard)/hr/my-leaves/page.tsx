@@ -51,7 +51,6 @@ export default function MyLeavesPage() {
         <div className={dash.root}>
             <FinanceHeader
                 title="As minhas férias"
-                subtitle="Pedidos de férias e ausências"
                 icon={<CalendarOff size={24} />}
                 actions={
                     data && (

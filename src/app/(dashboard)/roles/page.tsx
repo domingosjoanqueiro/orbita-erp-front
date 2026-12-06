@@ -392,7 +392,6 @@ export default function RolesPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Perfis de acesso</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -417,9 +416,6 @@ export default function RolesPage() {
           </div>
           <div>
             <h1 className={styles.title}>Perfis de acesso</h1>
-            <p className={styles.subtitle}>
-              Perfis e permissões de acesso ao sistema
-            </p>
           </div>
           <span className={styles.totalCount}>
             {total} {total === 1 ? 'perfil' : 'perfis'}

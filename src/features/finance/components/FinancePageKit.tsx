@@ -10,7 +10,7 @@ import styles from './finance.module.css';
 // Estrutura comum das páginas do financeiro: cabeçalho, navegação e conteúdo
 export const FinancePage: React.FC<{
     title: string;
-    subtitle: string;
+    subtitle?: string;
     icon: React.ReactNode;
     actions?: React.ReactNode;
     children: React.ReactNode;

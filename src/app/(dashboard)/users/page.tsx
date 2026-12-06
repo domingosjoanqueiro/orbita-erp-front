@@ -227,7 +227,6 @@ export default function UsersPage() {
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>Utilizadores</h1>
-            <p className={styles.subtitle}>A carregar...</p>
           </div>
         </div>
         <div className={styles.cardsGrid}>
@@ -251,7 +250,6 @@ export default function UsersPage() {
           </div>
           <div>
             <h1 className={styles.title}>Utilizadores</h1>
-            <p className={styles.subtitle}>Contas de acesso ao sistema da escola</p>
           </div>
           <span className={styles.totalCount}>{total} {total === 1 ? 'utilizador' : 'utilizadores'}</span>
         </div>
@@ -287,10 +285,6 @@ export default function UsersPage() {
           </button>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {loading ? 'A atualizar...' : `${total} encontrados`}
-          </span>
         </div>
       </div>
 

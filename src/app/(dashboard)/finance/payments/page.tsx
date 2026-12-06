@@ -57,7 +57,6 @@ export default function PaymentsPage() {
     return (
         <FinancePage
             title="Recibos"
-            subtitle="Pagamentos recebidos e recibos emitidos"
             icon={<ReceiptIcon size={24} />}
             actions={
                 hasPermission('finance.payments') && (

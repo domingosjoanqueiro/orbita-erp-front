@@ -356,8 +356,7 @@ export default function SubjectsPage() {
       <div className={styles.page}>
         <div className={styles.header}>
           <div>
-            <h1 className={styles.title}>Disciplinas</h1>
-            <p className={styles.subtitle}>A carregar...</p>
+            <h1 className={styles.title}>Disciplinas</h1>
           </div>
         </div>
         <div className={styles.toolbar}>
@@ -381,10 +380,7 @@ export default function SubjectsPage() {
             <BookOpen size={24} />
           </div>
           <div>
-            <h1 className={styles.title}>Disciplinas</h1>
-            <p className={styles.subtitle}>
-              Gestão das disciplinas da instituição
-            </p>
+            <h1 className={styles.title}>Disciplinas</h1>
           </div>
           <span className={styles.totalCount}>{total} disciplinas</span>
         </div>
@@ -435,10 +431,6 @@ export default function SubjectsPage() {
           </div>
         </div>
         <div className={styles.toolbarRight}>
-          <span className={styles.lastUpdate}>
-            <Clock size={12} />
-            {total} disciplinas encontradas
-          </span>
         </div>
       </div>
 
